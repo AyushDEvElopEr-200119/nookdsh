@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { ShieldCheck, Ticket, Clock4, Headset } from "lucide-react";
 import { TopNav, type ServiceTab } from "@/components/layout/TopNav";
-import { GenieMark } from "@/components/brand/Logo";
 
 export type Benefit = { title: string; sub: string; icon: "policy" | "fare" | "flex" | "support" };
 
@@ -14,7 +13,7 @@ const icons = {
 
 export function BenefitTiles({ items }: { items: Benefit[] }) {
   return (
-    <div className="mx-auto grid w-full max-w-[1340px] gap-4 px-4 pb-10 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="stagger mx-auto grid w-full max-w-[1340px] gap-4 px-4 pb-10 sm:grid-cols-2 xl:grid-cols-4">
       {items.map((b) => {
         const Icon = icons[b.icon];
         return (
@@ -65,18 +64,14 @@ export function SearchShell({
           <img
             src={image}
             alt=""
-            className="size-full object-cover"
-          />
-          <GenieMark
-            gradientId="hero-genie"
-            className="absolute top-[22%] right-[12%] h-[300px] opacity-90"
+            className="slow-zoom size-full object-cover"
           />
         </div>
 
         <TopNav active={tab} user={user} floating />
 
         <div className="relative mx-auto max-w-[1340px] px-4">
-          <div className="pt-16 pb-[70px] pl-2 sm:pl-[90px]">
+          <div className="stagger pt-16 pb-[70px] pl-2 sm:pl-[90px]">
             <p className="text-[30px] text-navy">{kicker}</p>
             <h1 className="text-[52px] leading-[1.05] font-bold text-navy">
               {headline}
@@ -84,7 +79,7 @@ export function SearchShell({
             <p className="mt-2 text-[22px] font-light text-navy/85">{tagline}</p>
           </div>
 
-          <div className="rounded-[18px] bg-card p-6 shadow-float">{children}</div>
+          <div className="rise rounded-[18px] bg-card p-6 shadow-float [animation-delay:200ms]">{children}</div>
         </div>
       </div>
 

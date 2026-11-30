@@ -59,13 +59,13 @@ export const Route = createFileRoute("/trips")({
   }),
   head: () => ({
     meta: [
-      { title: "My Trips | TravGenie — Corporate Business Travel" },
+      { title: "My Trips | nook — Your Private Escape" },
       {
         name: "description",
         content:
           "Manage all your corporate business trips, flights, and hotel bookings in one place.",
       },
-      { property: "og:title", content: "My Trips | TravGenie" },
+      { property: "og:title", content: "My Trips | nook" },
       {
         property: "og:description",
         content: "Manage all your business trips in one place.",
@@ -139,7 +139,7 @@ interface TripItem {
 
 const upcomingTripsList: TripItem[] = [
   {
-    id: "TG264875",
+    id: "NK264875",
     destination: "Dubai, UAE",
     dateRange: "12 Nov 2026 – 15 Nov 2026",
     travellerCount: "1 Traveller",
@@ -182,7 +182,7 @@ const upcomingTripsList: TripItem[] = [
       checkOut: "15 Nov 2026, 12:00 PM",
       address: "312 Al Mustaqbal Street, Downtown Dubai, Dubai, UAE",
       confirmationCode: "RD-998241",
-      voucherId: "HTG24874",
+      voucherId: "HNK24874",
       propertyBrand: "ROVE HOTELS",
       rating: 5,
       guestCount: "1 Adult",
@@ -200,7 +200,7 @@ const upcomingTripsList: TripItem[] = [
     amount: "USD 442",
   },
   {
-    id: "TG264876",
+    id: "NK264876",
     destination: "Bangalore, India",
     dateRange: "03 Dec 2026 – 06 Dec 2026",
     travellerCount: "1 Traveller",
@@ -236,7 +236,7 @@ const upcomingTripsList: TripItem[] = [
     amount: "USD 680",
   },
   {
-    id: "TG264877",
+    id: "NK264877",
     destination: "London, UK",
     dateRange: "10 Jan 2027 – 12 Jan 2027",
     travellerCount: "1 Traveller",
@@ -313,7 +313,7 @@ const upcomingTripsList: TripItem[] = [
     amount: "USD 1,280",
   },
   {
-    id: "TG264878",
+    id: "NK264878",
     destination: "Singapore",
     dateRange: "18 Feb 2027 – 22 Feb 2027",
     travellerCount: "1 Traveller",
@@ -363,7 +363,7 @@ const upcomingTripsList: TripItem[] = [
     amount: "USD 1,024",
   },
   {
-    id: "TG264879",
+    id: "NK264879",
     destination: "Abu Dhabi & Bangkok",
     dateRange: "08 Mar 2027 – 14 Mar 2027",
     travellerCount: "1 Traveller",
@@ -443,7 +443,7 @@ const upcomingTripsList: TripItem[] = [
 
 const pastTripsList: TripItem[] = [
   {
-    id: "TG264850",
+    id: "NK264850",
     destination: "Singapore",
     dateRange: "14 Aug 2026 – 18 Aug 2026",
     travellerCount: "1 Traveller",
@@ -479,7 +479,7 @@ const pastTripsList: TripItem[] = [
     amount: "USD 1,450",
   },
   {
-    id: "TG264842",
+    id: "NK264842",
     destination: "Paris, France",
     dateRange: "02 Jul 2026 – 07 Jul 2026",
     travellerCount: "1 Traveller",
@@ -518,7 +518,7 @@ const pastTripsList: TripItem[] = [
 
 const cancelledTripsList: TripItem[] = [
   {
-    id: "TG264830",
+    id: "NK264830",
     destination: "Doha, Qatar",
     dateRange: "15 Sep 2026 – 18 Sep 2026",
     travellerCount: "1 Traveller",
@@ -599,14 +599,14 @@ export function MyTripsPage() {
         onBack={() => navigate({ to: "/trips", search: { ticket: undefined, view: "flight" } })}
       />
     ) : (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#F6F4F0] p-6 text-center">
-        <h1 className="text-2xl font-bold text-[#0D1B3E]">Trip not found</h1>
-        <p className="text-sm text-[#5B6478]">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#F8F7F3] p-6 text-center">
+        <h1 className="text-2xl font-bold text-[#14221E]">Trip not found</h1>
+        <p className="text-sm text-[#60736E]">
           This trip may have been removed or the link is invalid.
         </p>
         <button
           onClick={() => navigate({ to: "/trips", search: { ticket: undefined, view: "flight" } })}
-          className="rounded-xl bg-[#BC8732] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#A37123]"
+          className="rounded-xl bg-[#02634E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#014536]"
         >
           Back to My Trips
         </button>
@@ -622,35 +622,35 @@ export function MyTripsPage() {
         : cancelledTripsList;
 
   return (
-    <div className="min-h-screen bg-[#F6F4F0] font-sans antialiased text-[#0D1B3E]">
+    <div className="min-h-screen bg-[#F8F7F3] font-sans antialiased text-[#14221E]">
       {/* 1. TOP NAVBAR */}
-      <header className="sticky top-0 z-40 bg-white border-b border-[#EBE7DF]/80 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+      <header className="sticky top-0 z-40 bg-white border-b border-[#C6E0D6]/80 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
         <div className="mx-auto flex max-w-[1340px] items-center justify-between px-4 sm:px-6 h-[72px]">
           {/* Logo */}
           <Link
             to="/dashboard"
             search={{ variant: "A" }}
-            aria-label="TravGenie home"
+            aria-label="nook home"
             className="transition-opacity hover:opacity-90"
           >
-            <Logo width={155} />
+            <Logo width={96} />
           </Link>
 
           {/* Top Right Utilities */}
           <div className="flex items-center gap-5 sm:gap-7">
             <Link
               to="/policies"
-              className="hidden md:flex items-center gap-2 text-[14.5px] font-medium text-[#0D1B3E] transition-colors hover:text-[#C9963B]"
+              className="hidden md:flex items-center gap-2 text-[14.5px] font-medium text-[#14221E] transition-colors hover:text-[#02634E]"
             >
-              <ShieldCheck className="size-[19px] text-[#0D1B3E]" />
+              <ShieldCheck className="size-[19px] text-[#14221E]" />
               <span>Corporate Policies</span>
             </Link>
 
             <Link
               to="/trips"
-              className="flex items-center gap-2 text-[14.5px] font-semibold text-[#8A5A12] transition-colors"
+              className="flex items-center gap-2 text-[14.5px] font-semibold text-[#014536] transition-colors"
             >
-              <TicketCheck className="size-[19px] text-[#C9963B]" />
+              <TicketCheck className="size-[19px] text-[#02634E]" />
               <span>My Trips</span>
             </Link>
 
@@ -663,38 +663,38 @@ export function MyTripsPage() {
         </div>
 
         {/* Centered Service Tab Navigation Notch */}
-        <div className="relative border-t border-[#F2EEE6] bg-[#FCFBF8]/90 backdrop-blur-xs">
+        <div className="relative border-t border-[#EAF4F0] bg-[#FCFBF8]/90 backdrop-blur-xs">
           <div className="mx-auto flex max-w-[1340px] items-center justify-center overflow-x-auto no-scrollbar py-2 px-4">
-            <div className="flex items-center gap-6 sm:gap-10 text-[14px] font-medium text-[#1E293B]">
+            <div className="flex items-center gap-6 sm:gap-10 text-[14px] font-medium text-[#10241F]">
               <Link
                 to="/flights"
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all"
+                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all"
               >
                 <Plane className="size-4 -rotate-45" />
                 <span>Flight</span>
               </Link>
               <Link
                 to="/hotels"
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all"
+                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all"
               >
                 <Hotel className="size-4" />
                 <span>Hotel</span>
               </Link>
               <button
                 onClick={() => alert("Train bookings coming soon!")}
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all text-[#475569]"
+                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
               >
                 <TramFront className="size-4" />
                 <span>Train</span>
               </button>
               <button
                 onClick={() => alert("Corporate car rentals coming soon!")}
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all text-[#475569]"
+                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
               >
                 <Car className="size-4" />
                 <span>Car</span>
               </button>
-              <button className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all text-[#475569]">
+              <button className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]">
                 <MoreHorizontal className="size-4" />
                 <span>More</span>
               </button>
@@ -704,7 +704,7 @@ export function MyTripsPage() {
       </header>
 
       {/* 2. HERO SECTION */}
-      <section className="relative h-[290px] sm:h-[320px] md:h-[350px] w-full overflow-hidden bg-[#0A162B]">
+      <section className="relative h-[290px] sm:h-[320px] md:h-[350px] w-full overflow-hidden bg-[#06261F]">
         {/* Background Image: Luxury hotel room overlooking illuminated skyline */}
         <img
           src={hotelRoom}
@@ -730,10 +730,10 @@ export function MyTripsPage() {
       </section>
 
       {/* 3. FLOATING MAIN TRIPS CONTAINER */}
-      <main className="relative -mt-20 sm:-mt-24 pb-20 px-4 sm:px-6">
-        <div className="mx-auto max-w-[1260px] rounded-[24px] sm:rounded-[28px] bg-white p-5 sm:p-7 md:p-8 shadow-[0_12px_40px_rgba(13,27,62,0.08)] border border-[#EDE8E1] animate-in fade-in slide-in-from-bottom-6 duration-600">
+      <main className="rise relative -mt-20 sm:-mt-24 pb-20 px-4 sm:px-6">
+        <div className="mx-auto max-w-[1260px] rounded-[24px] sm:rounded-[28px] bg-white p-5 sm:p-7 md:p-8 shadow-[0_12px_40px_rgba(16,36,31,0.08)] border border-[#EAF4F0] animate-in fade-in slide-in-from-bottom-6 duration-600">
           {/* Top Bar inside Card: Trip status tabs on left, New Booking on right */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-[#F0ECE4]">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-[#EAF4F0]">
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 onClick={() => setActiveTab("upcoming")}
@@ -741,8 +741,8 @@ export function MyTripsPage() {
                 className={cn(
                   "rounded-xl px-4 sm:px-5 py-2.5 text-[14px] sm:text-[15px] transition-all duration-200 cursor-pointer",
                   activeTab === "upcoming"
-                    ? "border border-[#C8963B] bg-[#FDF9F0] font-semibold text-[#8A5A12] shadow-xs ring-1 ring-[#C8963B]/30"
-                    : "bg-[#F3F5F8] font-medium text-[#5B6478] hover:bg-[#EAEEF4] hover:text-[#0D1B3E]",
+                    ? "border border-[#02634E] bg-[#EAF4F0] font-semibold text-[#014536] shadow-xs ring-1 ring-[#02634E]/30"
+                    : "bg-[#F4F7F5] font-medium text-[#60736E] hover:bg-[#ECF2EF] hover:text-[#14221E]",
                 )}
               >
                 Upcoming Trips ({upcomingTripsList.length})
@@ -754,8 +754,8 @@ export function MyTripsPage() {
                 className={cn(
                   "rounded-xl px-4 sm:px-5 py-2.5 text-[14px] sm:text-[15px] transition-all duration-200 cursor-pointer",
                   activeTab === "past"
-                    ? "border border-[#C8963B] bg-[#FDF9F0] font-semibold text-[#8A5A12] shadow-xs ring-1 ring-[#C8963B]/30"
-                    : "bg-[#F3F5F8] font-medium text-[#5B6478] hover:bg-[#EAEEF4] hover:text-[#0D1B3E]",
+                    ? "border border-[#02634E] bg-[#EAF4F0] font-semibold text-[#014536] shadow-xs ring-1 ring-[#02634E]/30"
+                    : "bg-[#F4F7F5] font-medium text-[#60736E] hover:bg-[#ECF2EF] hover:text-[#14221E]",
                 )}
               >
                 Past Trips (12)
@@ -767,8 +767,8 @@ export function MyTripsPage() {
                 className={cn(
                   "rounded-xl px-4 sm:px-5 py-2.5 text-[14px] sm:text-[15px] transition-all duration-200 cursor-pointer",
                   activeTab === "cancelled"
-                    ? "border border-[#C8963B] bg-[#FDF9F0] font-semibold text-[#8A5A12] shadow-xs ring-1 ring-[#C8963B]/30"
-                    : "bg-[#F3F5F8] font-medium text-[#5B6478] hover:bg-[#EAEEF4] hover:text-[#0D1B3E]",
+                    ? "border border-[#02634E] bg-[#EAF4F0] font-semibold text-[#014536] shadow-xs ring-1 ring-[#02634E]/30"
+                    : "bg-[#F4F7F5] font-medium text-[#60736E] hover:bg-[#ECF2EF] hover:text-[#14221E]",
                 )}
               >
                 Cancelled Trips (2)
@@ -778,7 +778,7 @@ export function MyTripsPage() {
             {/* + New Booking Button */}
             <button
               onClick={() => setIsNewBookingOpen(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#BC8732] to-[#A37123] px-5 py-2.5 text-[14px] sm:text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:from-[#AD7A27] hover:to-[#94641B] hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-98 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#02634E] to-[#014536] px-5 py-2.5 text-[14px] sm:text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:from-[#02634E] hover:to-[#014536] hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-98 cursor-pointer"
             >
               <Plus className="size-4 stroke-[2.5]" />
               <span>New Booking</span>
@@ -789,13 +789,13 @@ export function MyTripsPage() {
           <div className="mt-6 flex flex-col gap-4">
             {trips.length === 0 ? (
               <div className="py-16 text-center">
-                <p className="text-[16px] text-[#5B6478]">No trips found in this category.</p>
+                <p className="text-[16px] text-[#60736E]">No trips found in this category.</p>
               </div>
             ) : (
               trips.map((trip, idx) => (
                 <div
                   key={trip.id}
-                  className="group relative rounded-2xl border border-[#EDE8E1] bg-white p-4 sm:p-5 transition-all duration-200 hover:border-[#D9CFBE] hover:bg-[#FDFCF9] hover:shadow-[0_8px_24px_rgba(13,27,62,0.05)] hover:-translate-y-0.5 animate-in fade-in slide-in-from-bottom-3"
+                  className="group relative rounded-2xl border border-[#EAF4F0] bg-white p-4 sm:p-5 transition-all duration-200 hover:border-[#8FC1B0] hover:bg-[#FDFCF9] hover:shadow-[0_8px_24px_rgba(16,36,31,0.05)] hover:-translate-y-0.5 animate-in fade-in slide-in-from-bottom-3"
                   style={{ animationDelay: `${idx * 80}ms` }}
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -818,17 +818,17 @@ export function MyTripsPage() {
                       {/* Destination & Meta */}
                       <div className="flex flex-col gap-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <Plane className="size-4 shrink-0 -rotate-45 text-[#0D1B3E]" />
-                          <h2 className="text-[16.5px] sm:text-[17.5px] font-bold text-[#0D1B3E] truncate">
+                          <Plane className="size-4 shrink-0 -rotate-45 text-[#14221E]" />
+                          <h2 className="text-[16.5px] sm:text-[17.5px] font-bold text-[#14221E] truncate">
                             {trip.destination}
                           </h2>
                         </div>
-                        <div className="flex items-center gap-1.5 text-[13px] text-[#5B6478]">
-                          <CalendarDays className="size-3.5 shrink-0 text-[#5B6478]" />
+                        <div className="flex items-center gap-1.5 text-[13px] text-[#60736E]">
+                          <CalendarDays className="size-3.5 shrink-0 text-[#60736E]" />
                           <span>{trip.dateRange}</span>
                         </div>
-                        <p className="text-[12.5px] text-[#8A93A6]">
-                          {trip.travellerCount} <span className="mx-1 text-[#C8CBD3]">|</span>{" "}
+                        <p className="text-[12.5px] text-[#8FA19D]">
+                          {trip.travellerCount} <span className="mx-1 text-[#C8D3C8]">|</span>{" "}
                           {trip.id}
                         </p>
                       </div>
@@ -836,33 +836,33 @@ export function MyTripsPage() {
 
                     {/* Middle: Flight Segment */}
                     <div className="flex items-center gap-3.5 min-w-[170px]">
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F5F9] text-[#0D1B3E] transition-colors group-hover:bg-[#EAEFF7]">
-                        <Plane className="size-4.5 -rotate-45 text-[#0D1B3E]" />
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F8F6] text-[#14221E] transition-colors group-hover:bg-[#EEF3F0]">
+                        <Plane className="size-4.5 -rotate-45 text-[#14221E]" />
                       </div>
                       <div className="flex flex-col leading-tight">
-                        <span className="text-[12px] font-medium text-[#5B6478]">
+                        <span className="text-[12px] font-medium text-[#60736E]">
                           {getFlightCardSummary(trip.flight).label}
                         </span>
-                        <span className="text-[14px] font-bold text-[#0D1B3E]">
+                        <span className="text-[14px] font-bold text-[#14221E]">
                           {getFlightCardSummary(trip.flight).route}
                         </span>
-                        <span className="text-[12px] text-[#8A93A6]">{trip.flight.date}</span>
+                        <span className="text-[12px] text-[#8FA19D]">{trip.flight.date}</span>
                       </div>
                     </div>
 
                     {/* Middle: Hotel Segment */}
                     <div className="flex items-center gap-3.5 min-w-[220px]">
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F5F9] text-[#0D1B3E] transition-colors group-hover:bg-[#EAEFF7]">
-                        <Hotel className="size-4.5 text-[#0D1B3E]" />
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F8F6] text-[#14221E] transition-colors group-hover:bg-[#EEF3F0]">
+                        <Hotel className="size-4.5 text-[#14221E]" />
                       </div>
                       <div className="flex flex-col leading-tight">
-                        <span className="text-[12px] font-medium text-[#5B6478]">Hotel</span>
-                        <span className="text-[14px] font-bold text-[#0D1B3E] truncate max-w-[200px]">
+                        <span className="text-[12px] font-medium text-[#60736E]">Hotel</span>
+                        <span className="text-[14px] font-bold text-[#14221E] truncate max-w-[200px]">
                           {trip.hotel.additionalStays?.length
                             ? `${trip.hotel.additionalStays.length + 1} Hotel Stays`
                             : trip.hotel.name}
                         </span>
-                        <span className="text-[12px] text-[#8A93A6]">
+                        <span className="text-[12px] text-[#8FA19D]">
                           {trip.hotel.additionalStays?.length
                             ? trip.dateRange
                             : trip.hotel.stayDates}
@@ -871,7 +871,7 @@ export function MyTripsPage() {
                     </div>
 
                     {/* Right: Status Pill & View Details Button */}
-                    <div className="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-3 sm:gap-4 shrink-0 pt-2 lg:pt-0 border-t border-[#F0ECE4] lg:border-t-0">
+                    <div className="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-3 sm:gap-4 shrink-0 pt-2 lg:pt-0 border-t border-[#EAF4F0] lg:border-t-0">
                       {/* Status Badge */}
                       <StatusBadge status={trip.status} />
 
@@ -883,7 +883,7 @@ export function MyTripsPage() {
                             search: { ticket: trip.id, view: "flight" },
                           })
                         }
-                        className="group/btn inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#C8963B] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#8A5A12] transition-all duration-200 hover:bg-[#FDF9F0] hover:border-[#AD7A27] hover:shadow-xs active:scale-97 cursor-pointer"
+                        className="group/btn inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#02634E] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#014536] transition-all duration-200 hover:bg-[#EAF4F0] hover:border-[#02634E] hover:shadow-xs active:scale-97 cursor-pointer"
                       >
                         <span>View Details</span>
                         <ArrowRight className="size-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
@@ -934,22 +934,22 @@ function StatusBadge({ status }: { status: TripStatus }) {
       );
     case "On Hold":
       return (
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#EBF2FC] px-3.5 py-1.5 text-[13px] font-semibold text-[#2563EB] border border-[#BDD4FA]/70">
-          <Clock4 className="size-3.5 text-[#2563EB]" />
+        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F1F6F3] px-3.5 py-1.5 text-[13px] font-semibold text-[#02634E] border border-[#D7E0D7]/70">
+          <Clock4 className="size-3.5 text-[#02634E]" />
           <span>On Hold</span>
         </span>
       );
     case "Completed":
       return (
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F1F3F7] px-3.5 py-1.5 text-[13px] font-semibold text-[#475569] border border-[#E2E8F0]">
-          <CheckCircle2 className="size-3.5 text-[#475569]" />
+        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F2F6F4] px-3.5 py-1.5 text-[13px] font-semibold text-[#50605C] border border-[#E5EDE9]">
+          <CheckCircle2 className="size-3.5 text-[#50605C]" />
           <span>Completed</span>
         </span>
       );
     case "Cancelled":
       return (
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FEECEC] px-3.5 py-1.5 text-[13px] font-semibold text-[#DC2626] border border-[#FECACA]">
-          <X className="size-3.5 text-[#DC2626]" />
+        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FEECEC] px-3.5 py-1.5 text-[13px] font-semibold text-[#DA383A] border border-[#FECACA]">
+          <X className="size-3.5 text-[#DA383A]" />
           <span>Cancelled</span>
         </span>
       );
@@ -996,19 +996,19 @@ function TripDetailsPage({
       document.title = previousTitle;
     };
 
-    document.title = `TravGenie-${trip.id}-${view === "flight" ? "E-Ticket" : "Hotel-Voucher"}`;
+    document.title = `nook-${trip.id}-${view === "flight" ? "E-Ticket" : "Hotel-Voucher"}`;
     document.body.classList.add("trip-voucher-printing");
     window.addEventListener("afterprint", cleanup, { once: true });
     window.print();
   };
 
   return (
-    <main className="min-h-screen bg-[#F2F5FA] px-1 py-4 sm:px-2 sm:py-8">
+    <main className="min-h-screen bg-[#F4F8F6] px-1 py-4 sm:px-2 sm:py-8">
       <div className="mx-auto max-w-5xl">
         <div className="not-print mb-4 flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={onBack}
-            className="rounded-lg border border-[#D6DFEA] bg-white px-4 py-2 text-sm font-semibold text-[#203858] transition-colors hover:bg-[#F7FAFE]"
+            className="rounded-lg border border-[#DCE4DC] bg-white px-4 py-2 text-sm font-semibold text-[#0B4A3E] transition-colors hover:bg-[#FAFBFB]"
           >
             Back to My Trips
           </button>
@@ -1019,8 +1019,8 @@ function TripDetailsPage({
               className={cn(
                 "rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
                 view === "flight"
-                  ? "bg-[#17396B] text-white"
-                  : "border border-[#D6DFEA] bg-white text-[#203858] hover:bg-[#F7FAFE]",
+                  ? "bg-[#0B4A3E] text-white"
+                  : "border border-[#DCE4DC] bg-white text-[#0B4A3E] hover:bg-[#FAFBFB]",
               )}
             >
               Flight E-ticket
@@ -1031,15 +1031,15 @@ function TripDetailsPage({
               className={cn(
                 "rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
                 view === "hotel"
-                  ? "bg-[#17396B] text-white"
-                  : "border border-[#D6DFEA] bg-white text-[#203858] hover:bg-[#F7FAFE]",
+                  ? "bg-[#0B4A3E] text-white"
+                  : "border border-[#DCE4DC] bg-white text-[#0B4A3E] hover:bg-[#FAFBFB]",
               )}
             >
               Hotel Voucher
             </button>
             <button
               onClick={handleDownload}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#BC8732] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#A37123]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#02634E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#014536]"
             >
               <FileDown className="size-4" />
               <span>Download / Save PDF</span>
@@ -1047,7 +1047,7 @@ function TripDetailsPage({
           </div>
         </div>
 
-        <article className="trip-ticket-print mx-auto max-w-4xl overflow-hidden rounded-xl border border-[#DCE5F0] bg-white text-[#122343] shadow-[0_12px_40px_rgba(13,27,62,0.10)]">
+        <article className="trip-ticket-print mx-auto max-w-4xl overflow-hidden rounded-xl border border-[#E2EBE6] bg-white text-[#10241F] shadow-[0_12px_40px_rgba(16,36,31,0.10)]">
           {view === "flight" ? (
             <FlightVoucher
               trip={trip}
@@ -1113,17 +1113,17 @@ function FlightVoucher({
 
   return (
     <>
-      <header className="flex items-center justify-between gap-3 border-b border-[#E7ECF3] px-4 py-2.5 sm:px-8">
-        <Logo width={205} />
+      <header className="flex items-center justify-between gap-3 border-b border-[#EAF0ED] px-4 py-2.5 sm:px-8">
+        <Logo width={100} />
       </header>
 
-      <section className="relative flex min-h-[135px] items-center overflow-hidden bg-[#143565] px-5 py-4 sm:min-h-[160px] sm:px-8">
+      <section className="relative flex min-h-[135px] items-center overflow-hidden bg-[#0B4A3E] px-5 py-4 sm:min-h-[160px] sm:px-8">
         <img
           src={airplaneSunset}
           alt=""
           className="absolute inset-0 size-full object-cover object-center opacity-75"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#092756]/90 via-[#12386B]/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#10241F]/90 via-[#0B4A3E]/55 to-transparent" />
         <div className="relative z-10">
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             E-TICKET
@@ -1142,7 +1142,7 @@ function FlightVoucher({
       </section>
 
       <div className="space-y-2 px-3 py-2 sm:space-y-2.5 sm:px-6 sm:py-3">
-        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-4">
+        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#E2EBE6] bg-[#E2EBE6] sm:grid-cols-4">
           {[
             { label: "Booking ID", value: trip.id, icon: <Building2 className="size-5" /> },
             {
@@ -1162,10 +1162,10 @@ function FlightVoucher({
             },
           ].map(({ label, value, icon }) => (
             <div key={label} className="flex items-center gap-2 bg-white px-2 py-2 sm:px-3">
-              <span className="shrink-0 text-[#153765]">{icon}</span>
+              <span className="shrink-0 text-[#0B4A3E]">{icon}</span>
               <div className="min-w-0">
-                <p className="text-[9px] text-[#718096]">{label}</p>
-                <p className="truncate text-[11px] font-bold text-[#13294B] sm:text-xs">{value}</p>
+                <p className="text-[9px] text-[#788F89]">{label}</p>
+                <p className="truncate text-[11px] font-bold text-[#10241F] sm:text-xs">{value}</p>
               </div>
             </div>
           ))}
@@ -1173,7 +1173,7 @@ function FlightVoucher({
 
         <section>
           <TicketSectionHeading icon={<User className="size-4" />} title="Traveller Details" />
-          <div className="mt-1 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-5">
+          <div className="mt-1 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[#E2EBE6] bg-[#E2EBE6] sm:grid-cols-5">
             {[
               ["Name", "Azim Robario"],
               ["Employee ID", "EMP001"],
@@ -1181,9 +1181,9 @@ function FlightVoucher({
               ["Company", "DCB Bank"],
               ["Traveller Type", "Adult"],
             ].map(([label, value]) => (
-              <div key={label} className="bg-[#F1F6FD] px-2.5 py-1.5">
-                <p className="text-[9px] text-[#718096]">{label}</p>
-                <p className="mt-0.5 text-[10px] font-semibold text-[#172B4D]">{value}</p>
+              <div key={label} className="bg-[#F6F8F7] px-2.5 py-1.5">
+                <p className="text-[9px] text-[#788F89]">{label}</p>
+                <p className="mt-0.5 text-[10px] font-semibold text-[#10241F]">{value}</p>
               </div>
             ))}
           </div>
@@ -1210,14 +1210,14 @@ function FlightVoucher({
               return (
                 <div
                   key={`${segment.flightNumber}-${segment.date}`}
-                  className="overflow-hidden rounded-md border border-[#DCE5F0]"
+                  className="overflow-hidden rounded-md border border-[#E2EBE6]"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 bg-[#B7D0EC] px-2 py-1.5">
-                    <div className="flex min-w-0 items-center gap-1.5 text-[10px] font-bold text-[#13294B] sm:text-xs">
-                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-sm bg-[#17396B] text-white">
+                  <div className="flex flex-wrap items-center justify-between gap-2 bg-[#CCD7CC] px-2 py-1.5">
+                    <div className="flex min-w-0 items-center gap-1.5 text-[10px] font-bold text-[#10241F] sm:text-xs">
+                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-sm bg-[#0B4A3E] text-white">
                         {index + 1}
                       </span>
-                      <span className="rounded-sm bg-[#17396B] px-2 py-1 text-white">
+                      <span className="rounded-sm bg-[#0B4A3E] px-2 py-1 text-white">
                         {segment.label}
                       </span>
                       <span className="truncate">
@@ -1225,7 +1225,7 @@ function FlightVoucher({
                         {destination.city} ({destinationCode})
                       </span>
                     </div>
-                    <span className="text-[9px] font-medium text-[#405776]">{segment.date}</span>
+                    <span className="text-[9px] font-medium text-[#0B4A3E]">{segment.date}</span>
                   </div>
                   <div className="grid grid-cols-[1fr_0.7fr_1fr] gap-2 p-2 sm:grid-cols-[1fr_0.7fr_1fr_0.9fr] sm:gap-3">
                     <FlightVoucherAirport
@@ -1237,11 +1237,11 @@ function FlightVoucher({
                       terminal={segment.terminal}
                       image={origin.image}
                     />
-                    <div className="flex flex-col items-center justify-center text-center text-[#52647E]">
+                    <div className="flex flex-col items-center justify-center text-center text-[#5F716D]">
                       <div className="flex w-full items-center gap-1">
-                        <span className="h-px flex-1 border-t border-dotted border-[#6C7E9B]" />
-                        <Plane className="size-5 -rotate-45 text-[#17396B]" />
-                        <span className="h-px flex-1 border-t border-dotted border-[#6C7E9B]" />
+                        <span className="h-px flex-1 border-t border-dotted border-[#788F89]" />
+                        <Plane className="size-5 -rotate-45 text-[#0B4A3E]" />
+                        <span className="h-px flex-1 border-t border-dotted border-[#788F89]" />
                       </div>
                       <p className="mt-1 text-[9px] font-semibold">
                         {segment.duration ?? "Duration not listed"}
@@ -1257,7 +1257,7 @@ function FlightVoucher({
                       terminal={segment.terminal}
                       image={destination.image}
                     />
-                    <div className="col-span-3 border-t border-[#E7ECF3] pt-2 text-[9px] leading-relaxed text-[#52647E] sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0">
+                    <div className="col-span-3 border-t border-[#EAF0ED] pt-2 text-[9px] leading-relaxed text-[#5F716D] sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0">
                       <p className="text-center text-xs font-bold text-[#B3302D] sm:mb-1">
                         {segment.airline}
                       </p>
@@ -1299,12 +1299,12 @@ function FlightVoucher({
           ].map(({ icon, title, detail }) => (
             <div
               key={title}
-              className="flex min-h-14 items-center gap-2 rounded-md border border-[#DCE5F0] bg-[#F7FAFE] px-2 py-2"
+              className="flex min-h-14 items-center gap-2 rounded-md border border-[#E2EBE6] bg-[#FAFBFB] px-2 py-2"
             >
-              <span className="shrink-0 text-[#17396B]">{icon}</span>
+              <span className="shrink-0 text-[#0B4A3E]">{icon}</span>
               <span className="min-w-0">
-                <strong className="block text-[9px] text-[#52647E]">{title}</strong>
-                <span className="block text-[9px] font-semibold leading-tight text-[#203858]">
+                <strong className="block text-[9px] text-[#5F716D]">{title}</strong>
+                <span className="block text-[9px] font-semibold leading-tight text-[#0B4A3E]">
                   {detail}
                 </span>
               </span>
@@ -1314,9 +1314,9 @@ function FlightVoucher({
 
         <section>
           <TicketSectionHeading icon={<User className="size-4" />} title="Passenger(s)" />
-          <div className="mt-1 overflow-x-auto rounded-md border border-[#DCE5F0]">
+          <div className="mt-1 overflow-x-auto rounded-md border border-[#E2EBE6]">
             <table className="w-full min-w-[540px] text-left text-[9px]">
-              <thead className="bg-[#F1F6FD] text-[#52647E]">
+              <thead className="bg-[#F6F8F7] text-[#5F716D]">
                 <tr>
                   {["#", "Name", "Type", "Ticket Number", "Frequent Flyer No.", "Seat"].map(
                     (heading) => (
@@ -1328,7 +1328,7 @@ function FlightVoucher({
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t border-[#E7ECF3] text-[#203858]">
+                <tr className="border-t border-[#EAF0ED] text-[#0B4A3E]">
                   <td className="px-2 py-1.5">1</td>
                   <td className="px-2 py-1.5 font-semibold">Azim Robario</td>
                   <td className="px-2 py-1.5">Adult</td>
@@ -1352,9 +1352,9 @@ function FlightVoucher({
                 : `Fare Details (${tripTypeLabel})`
             }
           />
-          <div className="mt-1 overflow-x-auto rounded-md border border-[#DCE5F0]">
+          <div className="mt-1 overflow-x-auto rounded-md border border-[#E2EBE6]">
             <table className="w-full min-w-[600px] text-left text-[9px]">
-              <thead className="bg-[#F1F6FD] text-[#52647E]">
+              <thead className="bg-[#F6F8F7] text-[#5F716D]">
                 <tr>
                   {[
                     "Sector",
@@ -1374,7 +1374,7 @@ function FlightVoucher({
                 {flightSegments.map((segment) => (
                   <tr
                     key={`${segment.flightNumber}-fare`}
-                    className="border-t border-[#E7ECF3] text-[#405776]"
+                    className="border-t border-[#EAF0ED] text-[#0B4A3E]"
                   >
                     <td className="px-2 py-1.5">{segment.route}</td>
                     <td className="px-2 py-1.5">—</td>
@@ -1385,7 +1385,7 @@ function FlightVoucher({
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="border-t border-[#E7ECF3] bg-[#FFF2D6] text-[#713F12]">
+              <tfoot className="border-t border-[#EAF0ED] bg-[#FFF2D6] text-[#713F12]">
                 <tr>
                   <td colSpan={5} className="px-2 py-1.5 text-xs font-bold">
                     Total Amount
@@ -1395,7 +1395,7 @@ function FlightVoucher({
               </tfoot>
             </table>
           </div>
-          <p className="mt-1 text-[8px] text-[#718096]">
+          <p className="mt-1 text-[8px] text-[#788F89]">
             Sector-level fare components are not supplied with this trip.
           </p>
         </section>
@@ -1403,7 +1403,7 @@ function FlightVoucher({
         <section className="grid items-center gap-3 px-2 py-1 sm:grid-cols-[1fr_auto]">
           <div className="max-w-[280px]">
             <VoucherBarcode value={trip.id} />
-            <p className="mt-1 text-[9px] font-semibold text-[#52647E]">Booking ID: {trip.id}</p>
+            <p className="mt-1 text-[9px] font-semibold text-[#5F716D]">Booking ID: {trip.id}</p>
           </div>
           <div className="flex items-center gap-2">
             <QRCodeSVG
@@ -1413,13 +1413,13 @@ function FlightVoucher({
               title={`Flight booking ${trip.id}`}
               className="size-16 shrink-0"
             />
-            <p className="max-w-32 text-[9px] leading-tight text-[#52647E]">
-              Scan QR Code to view / manage booking on TRAVGENIE.com
+            <p className="max-w-32 text-[9px] leading-tight text-[#5F716D]">
+              Scan QR Code to view / manage booking on nook
             </p>
           </div>
         </section>
 
-        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-4">
+        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[#E2EBE6] bg-[#E2EBE6] sm:grid-cols-4">
           {[
             {
               icon: <Headphones className="size-5" />,
@@ -1444,20 +1444,20 @@ function FlightVoucher({
           ].map(({ icon, title, detail }) => (
             <div
               key={title}
-              className="flex items-center justify-center gap-2 bg-[#F1F6FD] px-2 py-2"
+              className="flex items-center justify-center gap-2 bg-[#F6F8F7] px-2 py-2"
             >
-              <span className="shrink-0 text-[#C9963B]">{icon}</span>
+              <span className="shrink-0 text-[#02634E]">{icon}</span>
               <span>
-                <strong className="block text-[9px] text-[#203858]">{title}</strong>
-                <span className="block text-[8px] text-[#718096]">{detail}</span>
+                <strong className="block text-[9px] text-[#0B4A3E]">{title}</strong>
+                <span className="block text-[8px] text-[#788F89]">{detail}</span>
               </span>
             </div>
           ))}
         </section>
 
-        <footer className="flex items-center justify-between gap-2 bg-[#102B55] px-4 py-2.5 text-white">
-          <Logo width={175} tone="white" />
-          <p className="text-center text-[9px] text-white/85">Corporate Travel Made Simple</p>
+        <footer className="flex items-center justify-between gap-2 bg-[#10241F] px-4 py-2.5 text-white">
+          <Logo width={70} tone="white" />
+          <p className="text-center text-[9px] text-white/85">Your Private Escape</p>
         </footer>
       </div>
     </>
@@ -1492,17 +1492,17 @@ function FlightVoucherAirport({
           className="size-14 shrink-0 rounded-md object-cover sm:size-[68px]"
         />
       ) : (
-        <div className="flex size-14 shrink-0 items-center justify-center rounded-md bg-[#E6EEF8] text-xs font-extrabold text-[#17396B] sm:size-[68px]">
+        <div className="flex size-14 shrink-0 items-center justify-center rounded-md bg-[#ECF2EF] text-xs font-extrabold text-[#0B4A3E] sm:size-[68px]">
           {code}
         </div>
       )}
       <div className="min-w-0">
-        <p className="text-sm font-extrabold text-[#13294B] sm:text-base">{code}</p>
-        <p className="text-[9px] font-semibold text-[#203858]">{city}</p>
-        <p className="text-[8px] text-[#52647E]">{country}</p>
-        <p className="mt-1 text-sm font-bold text-[#13294B]">{displayTime}</p>
-        <p className="line-clamp-2 text-[8px] leading-tight text-[#52647E]">{airport}</p>
-        <p className="text-[8px] text-[#52647E]">{terminal}</p>
+        <p className="text-sm font-extrabold text-[#10241F] sm:text-base">{code}</p>
+        <p className="text-[9px] font-semibold text-[#0B4A3E]">{city}</p>
+        <p className="text-[8px] text-[#5F716D]">{country}</p>
+        <p className="mt-1 text-sm font-bold text-[#10241F]">{displayTime}</p>
+        <p className="line-clamp-2 text-[8px] leading-tight text-[#5F716D]">{airport}</p>
+        <p className="text-[8px] text-[#5F716D]">{terminal}</p>
       </div>
     </div>
   );
@@ -1511,7 +1511,7 @@ function FlightVoucherAirport({
 function HotelVoucher({ trip }: { trip: TripItem }) {
   const stays = [trip.hotel, ...(trip.hotel.additionalStays ?? [])];
   const totalAmount = stays.reduce((total, stay) => total + stay.roomRate + stay.taxes, 0);
-  const voucherReference = trip.hotel.voucherId ?? `HTG${trip.id.replace(/^TG/i, "")}`;
+  const voucherReference = trip.hotel.voucherId ?? `HNK${trip.id.replace(/^NK/i, "")}`;
   const [bookingUrl, setBookingUrl] = useState(trip.id);
   const formatUsd = (amount: number) =>
     new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
@@ -1552,10 +1552,10 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
 
   return (
     <>
-      <header className="flex items-center justify-between gap-3 border-b border-[#D8E2F0] px-4 py-3 sm:px-8">
-        <Logo width={190} />
+      <header className="flex items-center justify-between gap-3 border-b border-[#E1E7E1] px-4 py-3 sm:px-8">
+        <Logo width={90} />
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 rounded-l-lg bg-[#153765] px-3 py-2 text-white sm:px-5">
+          <div className="flex items-center gap-2 rounded-l-lg bg-[#0B4A3E] px-3 py-2 text-white sm:px-5">
             <Hotel className="size-5 shrink-0" />
             <div>
               <p className="text-[11px] font-extrabold uppercase tracking-wide sm:text-sm">
@@ -1569,30 +1569,30 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
         </div>
       </header>
 
-      <section className="grid grid-cols-2 gap-px border-b border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-4">
+      <section className="grid grid-cols-2 gap-px border-b border-[#E2EBE6] bg-[#E2EBE6] sm:grid-cols-4">
         {metadata.map(({ label, value, icon }) => (
-          <div key={label} className="flex items-center gap-2 bg-[#F1F6FD] px-3 py-2.5 sm:px-4">
-            <span className="shrink-0 text-[#153765]">{icon}</span>
+          <div key={label} className="flex items-center gap-2 bg-[#F6F8F7] px-3 py-2.5 sm:px-4">
+            <span className="shrink-0 text-[#0B4A3E]">{icon}</span>
             <div className="min-w-0">
-              <p className="text-[10px] text-[#718096]">{label}</p>
-              <p className="mt-0.5 truncate text-xs font-bold text-[#13294B] sm:text-sm">{value}</p>
+              <p className="text-[10px] text-[#788F89]">{label}</p>
+              <p className="mt-0.5 truncate text-xs font-bold text-[#10241F] sm:text-sm">{value}</p>
             </div>
           </div>
         ))}
       </section>
 
-      <section className="relative flex min-h-[145px] items-center overflow-hidden bg-[#183B6D] px-5 py-4 sm:min-h-[170px] sm:px-8">
+      <section className="relative flex min-h-[145px] items-center overflow-hidden bg-[#0B4A3E] px-5 py-4 sm:min-h-[170px] sm:px-8">
         <img
           src={hotelRoom}
           alt=""
           className="absolute inset-0 size-full object-cover object-center opacity-65"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#102C55]/95 via-[#102C55]/65 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#10241F]/95 via-[#10241F]/65 to-transparent" />
         <div className="relative z-10 max-w-lg">
           <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             Hotel Voucher
           </h1>
-          <span className="mt-2 inline-flex rounded-md bg-[#FFF2D6] px-3 py-1 text-xs font-bold text-[#24354B] sm:text-sm">
+          <span className="mt-2 inline-flex rounded-md bg-[#FFF2D6] px-3 py-1 text-xs font-bold text-[#333C3A] sm:text-sm">
             {stays.length === 1 ? "Single Stay" : `${stays.length} Hotel Stays`}
           </span>
           <p className="mt-2 text-xs text-white/90 sm:text-sm">
@@ -1606,7 +1606,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
       <div className="space-y-2 px-4 py-2 sm:space-y-2 sm:px-8 sm:py-2">
         <section>
           <TicketSectionHeading icon={<User className="size-4" />} title="Guest Details" />
-          <div className="mt-2 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-5">
+          <div className="mt-2 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#E2EBE6] bg-[#E2EBE6] sm:grid-cols-5">
             {[
               ["Guest Name", "Azim Robario"],
               ["Employee ID", "EMP001"],
@@ -1614,9 +1614,9 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
               ["Company", "DCB Bank"],
               ["Booking Type", "Business"],
             ].map(([label, value]) => (
-              <div key={label} className="bg-[#F3F7FC] px-2 py-1.5">
-                <p className="text-[9px] text-[#718096]">{label}</p>
-                <p className="mt-0.5 text-[10px] font-semibold text-[#172B4D]">{value}</p>
+              <div key={label} className="bg-[#F6F9F8] px-2 py-1.5">
+                <p className="text-[9px] text-[#788F89]">{label}</p>
+                <p className="mt-0.5 text-[10px] font-semibold text-[#10241F]">{value}</p>
               </div>
             ))}
           </div>
@@ -1628,10 +1628,10 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
             {stays.map((stay, index) => (
               <div
                 key={stay.confirmationCode}
-                className="overflow-hidden rounded-lg border border-[#DCE5F0] bg-white"
+                className="overflow-hidden rounded-lg border border-[#E2EBE6] bg-white"
               >
                 {stays.length > 1 ? (
-                  <div className="flex items-center justify-between gap-2 bg-[#DCEAF9] px-3 py-2 text-xs font-bold text-[#13294B] sm:px-4">
+                  <div className="flex items-center justify-between gap-2 bg-[#E7EEEB] px-3 py-2 text-xs font-bold text-[#10241F] sm:px-4">
                     <span>
                       Hotel Stay {index + 1} of {stays.length}
                     </span>
@@ -1649,7 +1649,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-sm font-bold text-[#13294B] sm:text-base">
+                        <h3 className="text-sm font-bold text-[#10241F] sm:text-base">
                           {stay.name}
                         </h3>
                         <div
@@ -1663,16 +1663,16 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                             />
                           ))}
                         </div>
-                        <p className="mt-1 flex items-start gap-1.5 text-[10px] text-[#52647E]">
+                        <p className="mt-1 flex items-start gap-1.5 text-[10px] text-[#5F716D]">
                           <MapPin className="mt-0.5 size-3.5 shrink-0" />
                           {stay.address}
                         </p>
                       </div>
-                      <p className="pt-1 text-xs font-semibold tracking-[0.28em] text-[#52647E]">
+                      <p className="pt-1 text-xs font-semibold tracking-[0.28em] text-[#5F716D]">
                         {stay.propertyBrand ?? "HOTEL"}
                       </p>
                     </div>
-                    <div className="mt-2 grid grid-cols-2 gap-x-1 gap-y-1 border-t border-[#E7ECF3] pt-2 sm:grid-cols-5">
+                    <div className="mt-2 grid grid-cols-2 gap-x-1 gap-y-1 border-t border-[#EAF0ED] pt-2 sm:grid-cols-5">
                       {[
                         {
                           label: "Check-in",
@@ -1701,11 +1701,11 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                         },
                       ].map(({ label, value, icon }) => (
                         <div key={label}>
-                          <p className="flex items-center gap-1 text-[9px] text-[#718096]">
-                            <span className="text-[#153765]">{icon}</span>
+                          <p className="flex items-center gap-1 text-[9px] text-[#788F89]">
+                            <span className="text-[#0B4A3E]">{icon}</span>
                             {label}
                           </p>
-                          <p className="mt-0.5 text-[9px] font-semibold leading-tight text-[#203858]">
+                          <p className="mt-0.5 text-[9px] font-semibold leading-tight text-[#0B4A3E]">
                             {value}
                           </p>
                         </div>
@@ -1713,14 +1713,14 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                     </div>
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-y-1 border-t border-[#DCE5F0] bg-[#F8FAFD] px-2 py-2 sm:grid-cols-5">
+                <div className="grid grid-cols-3 gap-y-1 border-t border-[#E2EBE6] bg-[#FAFBFB] px-2 py-2 sm:grid-cols-5">
                   {(stay.amenities ?? ["Check with the hotel for available amenities"]).map(
                     (label, amenityIndex) => (
                       <span
                         key={label}
-                        className="flex items-center gap-1.5 text-[9px] font-medium text-[#52647E]"
+                        className="flex items-center gap-1.5 text-[9px] font-medium text-[#5F716D]"
                       >
-                        <span className="text-[#9A6D24]">
+                        <span className="text-[#014536]">
                           {stay.amenities ? (
                             (amenities[amenityIndex]?.icon ?? <Info className="size-4" />)
                           ) : (
@@ -1742,9 +1742,9 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
             icon={<FileText className="size-4" />}
             title="Room & Rate Details"
           />
-          <div className="mt-2 overflow-x-auto rounded-lg border border-[#DCE5F0]">
+          <div className="mt-2 overflow-x-auto rounded-lg border border-[#E2EBE6]">
             <table className="w-full min-w-[680px] text-left text-[10px]">
-              <thead className="bg-[#F1F6FD] text-[#52647E]">
+              <thead className="bg-[#F6F8F7] text-[#5F716D]">
                 <tr>
                   <th className="px-2 py-1">#</th>
                   <th className="px-2 py-1">Room Type</th>
@@ -1759,7 +1759,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                 {stays.map((stay, index) => (
                   <tr
                     key={stay.confirmationCode}
-                    className="border-t border-[#E7ECF3] text-[#203858]"
+                    className="border-t border-[#EAF0ED] text-[#0B4A3E]"
                   >
                     <td className="px-2 py-1">{index + 1}</td>
                     <td className="px-2 py-1">{stay.roomType}</td>
@@ -1773,7 +1773,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="border-t border-[#E7ECF3] bg-[#FFF2D6] text-[#713F12]">
+              <tfoot className="border-t border-[#EAF0ED] bg-[#FFF2D6] text-[#713F12]">
                 <tr>
                   <td colSpan={6} className="px-3 py-1.5 font-bold">
                     Total Paid
@@ -1788,29 +1788,29 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
         </section>
 
         <section className="grid gap-3 sm:grid-cols-[1fr_1.1fr]">
-          <div className="rounded-lg border border-[#DCE5F0] bg-[#F7FAFE] p-2.5 sm:p-3">
+          <div className="rounded-lg border border-[#E2EBE6] bg-[#FAFBFB] p-2.5 sm:p-3">
             <TicketSectionHeading
               icon={<Info className="size-4" />}
               title="Important Information"
               compact
             />
-            <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[8px] leading-[1.3] text-[#52647E]">
+            <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[8px] leading-[1.3] text-[#5F716D]">
               <li>Check-in time is 3:00 PM and check-out time is 12:00 PM.</li>
               <li>Early check-in or late check-out is subject to availability.</li>
               <li>Please present a valid ID at check-in.</li>
               <li>Room rates include taxes and service charges.</li>
               <li>Cancellation and amendments are as per hotel policy.</li>
-              <li>For changes or cancellations, please contact TravGenie support.</li>
+              <li>For changes or cancellations, please contact nook support.</li>
               <li>Hotel contact: +971 4 435 0000.</li>
             </ul>
           </div>
-          <div className="rounded-lg border border-[#DCE5F0] bg-white p-2.5 sm:p-3">
+          <div className="rounded-lg border border-[#E2EBE6] bg-white p-2.5 sm:p-3">
             <TicketSectionHeading
               icon={<Calendar className="size-4 text-[#E35C5C]" />}
               title="Cancellation Policy"
               compact
             />
-            <div className="mt-1.5 space-y-1 text-[8px] leading-[1.3] text-[#52647E]">
+            <div className="mt-1.5 space-y-1 text-[8px] leading-[1.3] text-[#5F716D]">
               {stays.map((stay) => (
                 <p key={stay.confirmationCode}>
                   {stay.cancellationPolicy ??
@@ -1818,10 +1818,10 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                 </p>
               ))}
             </div>
-            <div className="mt-3 grid grid-cols-[1fr_auto] items-end gap-3 border-t border-[#E7ECF3] pt-3">
+            <div className="mt-3 grid grid-cols-[1fr_auto] items-end gap-3 border-t border-[#EAF0ED] pt-3">
               <div>
                 <VoucherBarcode value={voucherReference} />
-                <p className="mt-1 text-[9px] font-semibold text-[#52647E]">
+                <p className="mt-1 text-[9px] font-semibold text-[#5F716D]">
                   Voucher Number: {voucherReference}
                 </p>
               </div>
@@ -1833,15 +1833,15 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                   title={`Hotel booking ${trip.id}`}
                   className="size-14 shrink-0"
                 />
-                <p className="max-w-24 text-[8px] leading-tight text-[#52647E]">
-                  Scan QR Code to view / manage booking on TRAVGENIE.com
+                <p className="max-w-24 text-[8px] leading-tight text-[#5F716D]">
+                  Scan QR Code to view / manage booking on nook
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-4">
+        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#E2EBE6] bg-[#E2EBE6] sm:grid-cols-4">
           {[
             {
               icon: <Headphones className="size-5" />,
@@ -1866,21 +1866,21 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
           ].map((benefit) => (
             <div
               key={benefit.label}
-              className="flex items-center justify-center gap-2 bg-[#F1F6FD] px-2 py-3"
+              className="flex items-center justify-center gap-2 bg-[#F6F8F7] px-2 py-3"
             >
-              <span className="shrink-0 text-[#C9963B]">{benefit.icon}</span>
+              <span className="shrink-0 text-[#02634E]">{benefit.icon}</span>
               <span>
-                <strong className="block text-[9px] text-[#203858]">{benefit.label}</strong>
-                <span className="block text-[8px] text-[#718096]">{benefit.detail}</span>
+                <strong className="block text-[9px] text-[#0B4A3E]">{benefit.label}</strong>
+                <span className="block text-[8px] text-[#788F89]">{benefit.detail}</span>
               </span>
             </div>
           ))}
         </section>
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#153765] bg-[#102B55] px-4 py-3 text-white sm:px-5">
-          <Logo width={190} tone="white" />
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#0B4A3E] bg-[#10241F] px-4 py-3 text-white sm:px-5">
+          <Logo width={90} tone="white" />
           <p className="hidden text-center text-[10px] text-white/80 sm:block">
-            Corporate Travel Made Simple
+            Your Private Escape
           </p>
           <p className="text-right text-[9px] leading-relaxed text-white/80">
             Hotel voucher reference
@@ -1963,7 +1963,7 @@ function VoucherBarcode({ value }: { value: string }) {
     >
       <rect width={x} height={height} fill="white" />
       {bars.map((bar, index) => (
-        <rect key={index} x={bar.x} y="0" width={bar.width} height={height} fill="#13294B" />
+        <rect key={index} x={bar.x} y="0" width={bar.width} height={height} fill="#10241F" />
       ))}
     </svg>
   );
@@ -1981,11 +1981,11 @@ function TicketSectionHeading({
   return (
     <h2
       className={cn(
-        "flex items-center gap-2 font-bold text-[#13294B]",
+        "flex items-center gap-2 font-bold text-[#10241F]",
         compact ? "px-3 pt-3 text-xs" : "text-sm sm:text-base",
       )}
     >
-      <span className="text-[#BC8732]">{icon}</span>
+      <span className="text-[#02634E]">{icon}</span>
       {title}
     </h2>
   );
@@ -2003,54 +2003,54 @@ function NewBookingModal({
 }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-[24px] bg-white shadow-2xl border border-[#EDE8E1] p-6 sm:p-7 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-md rounded-[24px] bg-white shadow-2xl border border-[#EAF4F0] p-6 sm:p-7 animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-[#F3F5F8] text-[#5B6478] hover:bg-[#E6EAF0] transition-colors"
+          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-[#F4F7F5] text-[#60736E] hover:bg-[#E7EFEB] transition-colors"
         >
           <X className="size-4" />
         </button>
 
-        <h2 className="text-[20px] font-bold text-[#0D1B3E]">Start a New Booking</h2>
-        <p className="mt-1 text-[13px] text-[#5B6478]">
+        <h2 className="text-[20px] font-bold text-[#14221E]">Start a New Booking</h2>
+        <p className="mt-1 text-[13px] text-[#60736E]">
           Choose what you want to book for your next corporate business trip:
         </p>
 
         <div className="mt-5 space-y-3">
           <button
             onClick={onSelectFlight}
-            className="group flex w-full items-center gap-4 rounded-xl border border-[#EDE8E1] p-4 text-left transition-all hover:border-[#BC8732] hover:bg-[#FCF9F2] hover:shadow-sm"
+            className="group flex w-full items-center gap-4 rounded-xl border border-[#EAF4F0] p-4 text-left transition-all hover:border-[#02634E] hover:bg-[#FCF9F2] hover:shadow-sm"
           >
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FEF8ED] to-[#FDF1D8] text-[#B8842F] border border-[#FBE6C4]/60">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#EAF4F0] to-[#EAF4F0] text-[#02634E] border border-[#C6E0D6]/60">
               <Plane className="size-5 -rotate-45" />
             </div>
             <div className="flex-1">
-              <h3 className="text-[15px] font-bold text-[#0D1B3E] group-hover:text-[#8A5A12] transition-colors">
+              <h3 className="text-[15px] font-bold text-[#14221E] group-hover:text-[#014536] transition-colors">
                 Book a Flight
               </h3>
-              <p className="text-[12px] text-[#5B6478]">
+              <p className="text-[12px] text-[#60736E]">
                 Domestic & international corporate flights with policy-checked fares.
               </p>
             </div>
-            <ArrowRight className="size-4 text-[#8A93A6] group-hover:translate-x-1 group-hover:text-[#BC8732] transition-all" />
+            <ArrowRight className="size-4 text-[#8FA19D] group-hover:translate-x-1 group-hover:text-[#02634E] transition-all" />
           </button>
 
           <button
             onClick={onSelectHotel}
-            className="group flex w-full items-center gap-4 rounded-xl border border-[#EDE8E1] p-4 text-left transition-all hover:border-[#BC8732] hover:bg-[#FCF9F2] hover:shadow-sm"
+            className="group flex w-full items-center gap-4 rounded-xl border border-[#EAF4F0] p-4 text-left transition-all hover:border-[#02634E] hover:bg-[#FCF9F2] hover:shadow-sm"
           >
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FEF8ED] to-[#FDF1D8] text-[#B8842F] border border-[#FBE6C4]/60">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#EAF4F0] to-[#EAF4F0] text-[#02634E] border border-[#C6E0D6]/60">
               <Hotel className="size-5" />
             </div>
             <div className="flex-1">
-              <h3 className="text-[15px] font-bold text-[#0D1B3E] group-hover:text-[#8A5A12] transition-colors">
+              <h3 className="text-[15px] font-bold text-[#14221E] group-hover:text-[#014536] transition-colors">
                 Book a Hotel
               </h3>
-              <p className="text-[12px] text-[#5B6478]">
+              <p className="text-[12px] text-[#60736E]">
                 Preferred company rates, luxury suites & business-ready amenities.
               </p>
             </div>
-            <ArrowRight className="size-4 text-[#8A93A6] group-hover:translate-x-1 group-hover:text-[#BC8732] transition-all" />
+            <ArrowRight className="size-4 text-[#8FA19D] group-hover:translate-x-1 group-hover:text-[#02634E] transition-all" />
           </button>
         </div>
       </div>

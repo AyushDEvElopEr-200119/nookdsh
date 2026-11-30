@@ -225,8 +225,8 @@ export const bookingTrend = [
 ];
 
 export const spendBreakdown = [
-  { name: "Flights", value: 11200, pct: "61%", color: "#C8902F" },
-  { name: "Hotels", value: 7220, pct: "39%", color: "#1E88E5" },
+  { name: "Flights", value: 11200, pct: "61%", color: "#02634E" },
+  { name: "Hotels", value: 7220, pct: "39%", color: "#D98F35" },
 ];
 
 export type Booking = {
@@ -241,7 +241,7 @@ export type Booking = {
 
 export const recentBookings: Booking[] = [
   {
-    id: "TG264875",
+    id: "NK264875",
     type: "Flight",
     traveller: "Azim Robario",
     route: "MCT → DXB",
@@ -250,7 +250,7 @@ export const recentBookings: Booking[] = [
     status: "Confirmed",
   },
   {
-    id: "TG264874",
+    id: "NK264874",
     type: "Hotel",
     traveller: "Azim Robario",
     route: "Rove Downtown Dubai",
@@ -259,7 +259,7 @@ export const recentBookings: Booking[] = [
     status: "Confirmed",
   },
   {
-    id: "TG264873",
+    id: "NK264873",
     type: "Flight",
     traveller: "Team (3)",
     route: "MCT → BLR",
@@ -268,7 +268,7 @@ export const recentBookings: Booking[] = [
     status: "Pending Approval",
   },
   {
-    id: "TG264872",
+    id: "NK264872",
     type: "Hotel",
     traveller: "Azim Robario",
     route: "Hyatt Regency Dubai",
@@ -277,7 +277,7 @@ export const recentBookings: Booking[] = [
     status: "On Hold",
   },
   {
-    id: "TG264871",
+    id: "NK264871",
     type: "Flight",
     traveller: "John Mathew",
     route: "DXB → LHR",
@@ -386,7 +386,7 @@ export const kpis = [
 export const policyCompliance = [
   { name: "Within Policy", value: 42, color: "#1FA45B" },
   { name: "Needs Approval", value: 5, color: "#F08A24" },
-  { name: "Out of Policy", value: 1, color: "#E5382E" },
+  { name: "Out of Policy", value: 1, color: "#DA383A" },
 ];
 
 /** Event dots in the November 2026 calendar. */

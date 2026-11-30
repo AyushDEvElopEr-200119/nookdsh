@@ -29,13 +29,13 @@ import { hotels } from "@/data/travel";
 export const Route = createFileRoute("/hotels/book")({
   head: () => ({
     meta: [
-      { title: "Hotel Booking — Rove Downtown Dubai | TravGenie" },
+      { title: "Hotel Booking — Rove Downtown Dubai | nook" },
       {
         name: "description",
         content:
           "Confirm your Rove Downtown Dubai stay for 12–15 Nov 2026: room, traveller details, payment method and USD 282.90 total.",
       },
-      { property: "og:title", content: "Hotel Booking | TravGenie" },
+      { property: "og:title", content: "Hotel Booking | nook" },
       {
         property: "og:description",
         content: "Three nights in Downtown Dubai, within company travel policy.",
@@ -66,7 +66,7 @@ function HotelBookPage() {
     <div className="min-h-screen bg-background">
       <TopNav active="hotel" user={{ initials: "AZ", name: "Azim" }} />
 
-      <div className="mx-auto max-w-[1340px] px-4 pb-10">
+      <div className="stagger mx-auto max-w-[1340px] px-4 pb-10">
         <Stepper
           current={1}
           steps={[

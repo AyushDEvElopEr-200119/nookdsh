@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useRef, type KeyboardEvent } from "react";
 import { ArrowRight, BadgeCheck, Mail } from "lucide-react";
 import dubaiSkyline from "@/assets/dubai-skyline.jpg";
-import skyClouds from "@/assets/sky-clouds.jpg";
-import genieGold from "@/assets/genie-gold.png";
+import omanVilla from "@/assets/oman-villa.jpg";
 import { Logo } from "@/components/brand/Logo";
 import { Button, TextInput } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
@@ -16,13 +15,13 @@ export const Route = createFileRoute("/login")({
   }),
   head: () => ({
     meta: [
-      { title: "Sign in | TravGenie Corporate Travel" },
+      { title: "Sign in | nook" },
       {
         name: "description",
         content:
-          "Sign in to TravGenie with your work email or employee number to book policy-compliant corporate flights and hotels.",
+          "Sign in to nook with your work email or employee number to book policy-compliant corporate flights and hotels.",
       },
-      { property: "og:title", content: "Sign in | TravGenie Corporate Travel" },
+      { property: "og:title", content: "Sign in | nook" },
       {
         property: "og:description",
         content:
@@ -42,6 +41,46 @@ function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
 
+  const otpRefs = useRef<Array<HTMLInputElement | null>>([]);
+
+  const focusOtp = (i: number) => otpRefs.current[Math.max(0, Math.min(i, 5))]?.focus();
+
+  /** Writes digits starting at box `start`, then moves to the box after the last one. */
+  const fillOtp = (start: number, digits: string) => {
+    const chars = digits.slice(0, 6 - start).split("");
+    setOtp((prev) => prev.map((d, i) => chars[i - start] ?? d));
+    focusOtp(start + chars.length);
+  };
+
+  const handleOtpChange = (i: number, raw: string) => {
+    let digits = raw.replace(/\D/g, "");
+    if (!digits) {
+      if (!raw) setOtp((prev) => prev.map((d, j) => (j === i ? "" : d)));
+      return;
+    }
+    // Typed next to an existing digit: keep only the new one.
+    if (digits.length === 2 && otp[i]) digits = digits.replace(otp[i], "");
+    fillOtp(i, digits);
+  };
+
+  const handleOtpKeyDown = (i: number, e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Backspace" && !otp[i] && i > 0) {
+      e.preventDefault();
+      setOtp((prev) => prev.map((d, j) => (j === i - 1 ? "" : d)));
+      focusOtp(i - 1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      focusOtp(i - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      focusOtp(i + 1);
+    } else if (otp[i] && e.key === otp[i]) {
+      // Same digit again fires no change event, so advance here.
+      e.preventDefault();
+      focusOtp(i + 1);
+    }
+  };
+
   const sendOtp = () => {
     const ok =
       mode === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) : /^[A-Za-z0-9]{4,}$/.test(value);
@@ -58,7 +97,7 @@ function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#F5F3F0] p-2 sm:p-4">
+    <div className="relative min-h-screen overflow-hidden bg-[#F8F7F3] p-2 sm:p-4">
       {/* layered cream waves */}
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full"
@@ -78,17 +117,17 @@ function LoginPage() {
         />
       </svg>
 
-      <div className="relative grid min-h-[calc(100vh-1rem)] overflow-hidden rounded-sm border border-[#E5E1DC] bg-[#FCFAF7] shadow-[0_2px_12px_rgba(25,35,55,0.06)] sm:min-h-[calc(100vh-2rem)] lg:grid-cols-[minmax(0,0.93fr)_minmax(0,1.07fr)]">
+      <div className="relative grid min-h-[calc(100vh-1rem)] overflow-hidden rounded-sm border border-[#E5E1DC] bg-[#FCFAF7] shadow-[0_2px_12px_rgba(16,36,31,0.06)] sm:min-h-[calc(100vh-2rem)] lg:grid-cols-[minmax(0,0.93fr)_minmax(0,1.07fr)]">
         {/* ---------------------------------------------------------- form */}
         <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-12 lg:pl-[clamp(48px,7vw,96px)] lg:pr-8">
-          <div className="w-full max-w-[420px] lg:translate-y-8">
-            <Logo width={350} />
+          <div className="stagger w-full max-w-[420px] lg:translate-y-8">
+            <Logo width={230} tagline />
 
             <p className="mt-7 text-[27px] font-normal text-navy lg:mt-[38px]">Welcome to</p>
             <h1 className="mt-0.5 text-[44px] leading-[1.02] font-bold tracking-[-0.035em] text-navy sm:text-[46px]">
-              Smarter
+              Your Private
               <br />
-              Business Travel
+              Escape
             </h1>
 
             <div className="mt-7 grid h-[46px] grid-cols-2 overflow-hidden rounded-md">
@@ -129,24 +168,31 @@ function LoginPage() {
             {error ? <p className="mt-1 text-xs text-destructive">{error}</p> : null}
 
             {otpSent ? (
-              <div className="mt-4">
+              <div className="rise mt-4">
                 <p className="mb-2 text-[13px] text-secondary-foreground">
                   Enter the 6-digit code we sent to {value}
                 </p>
-                <div className="flex gap-2.5">
+                <div className="stagger flex gap-2.5">
                   {otp.map((digit, i) => (
                     <input
                       key={i}
-                      value={digit}
-                      inputMode="numeric"
-                      maxLength={1}
-                      aria-label={`OTP digit ${i + 1}`}
-                      onChange={(e) => {
-                        const next = [...otp];
-                        next[i] = e.target.value.replace(/\D/g, "").slice(-1);
-                        setOtp(next);
+                      ref={(el) => {
+                        otpRefs.current[i] = el;
                       }}
-                      className="h-12 w-12 rounded-md border border-border bg-card text-center text-lg font-semibold outline-none focus:border-gold-500 focus:shadow-[0_0_0_3px_rgba(201,150,59,0.2)]"
+                      value={digit}
+                      autoFocus={i === 0}
+                      inputMode="numeric"
+                      autoComplete={i === 0 ? "one-time-code" : "off"}
+                      aria-label={`OTP digit ${i + 1}`}
+                      onChange={(e) => handleOtpChange(i, e.target.value)}
+                      onKeyDown={(e) => handleOtpKeyDown(i, e)}
+                      onFocus={(e) => e.target.select()}
+                      onPaste={(e) => {
+                        e.preventDefault();
+                        const digits = e.clipboardData.getData("text").replace(/\D/g, "");
+                        if (digits) fillOtp(digits.length >= 6 ? 0 : i, digits);
+                      }}
+                      className="h-12 w-12 rounded-md border border-border bg-card text-center text-lg font-semibold outline-none focus:border-gold-500 focus:shadow-[0_0_0_3px_rgba(2,99,78,0.2)]"
                     />
                   ))}
                 </div>
@@ -187,64 +233,10 @@ function LoginPage() {
           </svg>
           <div className="absolute inset-0" style={{ clipPath: "url(#login-wave)" }}>
             <img
-              src={variant === "dubai" ? dubaiSkyline : skyClouds}
+              src={variant === "dubai" ? dubaiSkyline : omanVilla}
               alt=""
-              className="size-full object-cover object-center"
+              className="slow-zoom size-full object-cover object-center"
             />
-            {variant === "dubai" ? (
-              <>
-                <img
-                  src={genieGold}
-                  alt=""
-                  className="absolute top-1/2 right-[8%] h-[52%] -translate-y-1/2 object-contain opacity-95 drop-shadow-[0_10px_30px_rgba(120,80,10,0.35)]"
-                />
-                <div className="absolute right-12 bottom-14 text-right">
-                  <p className="text-2xl font-light text-white">Travel for</p>
-                  <p className="text-[32px] font-bold text-white">a Bigger Tomorrow</p>
-                  <span className="mt-4 ml-auto block h-1 w-[70px] bg-gold-500" />
-                </div>
-              </>
-            ) : (
-              <>
-                <svg
-                  viewBox="0 0 900 700"
-                  preserveAspectRatio="none"
-                  className="absolute inset-0 size-full"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id="login-gold-trail" x1="0" y1="1" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#F5D687" stopOpacity="0" />
-                      <stop offset="48%" stopColor="#FFE9A6" stopOpacity="0.86" />
-                      <stop offset="100%" stopColor="#FFF4CF" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M-25 450C130 355 250 490 390 394S660 300 925 400"
-                    fill="none"
-                    stroke="url(#login-gold-trail)"
-                    strokeWidth="9"
-                  />
-                  <path
-                    d="M-35 490C125 400 255 525 410 430S680 340 940 442"
-                    fill="none"
-                    stroke="url(#login-gold-trail)"
-                    strokeWidth="4"
-                  />
-                  <path
-                    d="M-20 530C135 440 270 555 430 468S690 390 930 480"
-                    fill="none"
-                    stroke="url(#login-gold-trail)"
-                    strokeWidth="2"
-                  />
-                </svg>
-                <img
-                  src={genieGold}
-                  alt=""
-                  className="absolute top-[47%] right-[7%] h-[min(58%,410px)] -translate-y-1/2 object-contain opacity-95 drop-shadow-[0_10px_30px_rgba(120,80,10,0.3)]"
-                />
-              </>
-            )}
           </div>
         </div>
       </div>

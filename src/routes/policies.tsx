@@ -29,12 +29,12 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/policies")({
   head: () => ({
     meta: [
-      { title: "Corporate Travel Policies | TravGenie" },
+      { title: "Corporate Travel Policies | nook" },
       {
         name: "description",
         content: "Guidelines for a compliant and cost-efficient corporate travel experience.",
       },
-      { property: "og:title", content: "Corporate Travel Policies | TravGenie" },
+      { property: "og:title", content: "Corporate Travel Policies | nook" },
       {
         property: "og:description",
         content: "Guidelines for a compliant and cost-efficient travel experience.",
@@ -227,7 +227,7 @@ export function PoliciesPage() {
       const element = document.createElement("a");
       const file = new Blob(
         [
-          `TRAVGENIE CORPORATE TRAVEL POLICY\nCompany: ${selectedCompany}\nEffective Date: 2026\nCompliance Threshold: 92%\n\n1. Flight Policy: Contracted partners, Lowest Logical Fare, economy default.\n2. Hotel Policy: 3-4 star preferred properties, USD 280/night cap.\n3. Class-wise Policy: Economy < 6h, Business > 8h with VP approval.\n4. Advance Booking: Bookings up to 30 days in advance.`,
+          `NOOK CORPORATE TRAVEL POLICY\nCompany: ${selectedCompany}\nEffective Date: 2026\nCompliance Threshold: 92%\n\n1. Flight Policy: Contracted partners, Lowest Logical Fare, economy default.\n2. Hotel Policy: 3-4 star preferred properties, USD 280/night cap.\n3. Class-wise Policy: Economy < 6h, Business > 8h with VP approval.\n4. Advance Booking: Bookings up to 30 days in advance.`,
         ],
         { type: "text/plain" },
       );
@@ -240,53 +240,53 @@ export function PoliciesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F4F0] font-sans antialiased text-[#0D1B3E]">
+    <div className="min-h-screen bg-[#F8F7F3] font-sans antialiased text-[#14221E]">
       {/* 1. TOP NAVBAR */}
-      <header className="sticky top-0 z-40 bg-white border-b border-[#EBE7DF]/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+      <header className="sticky top-0 z-40 bg-white border-b border-[#C6E0D6]/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between px-4 sm:px-6 h-[72px]">
           {/* Logo */}
           <Link
             to="/dashboard"
             search={{ variant: "A" }}
-            aria-label="TravGenie home"
+            aria-label="nook home"
             className="transition-opacity hover:opacity-90 shrink-0"
           >
-            <Logo width={152} />
+            <Logo width={96} />
           </Link>
 
           {/* Centered Service Tab Navigation Notch */}
-          <nav className="hidden md:flex items-center gap-7 lg:gap-9 text-[14px] font-medium text-[#1E293B]">
+          <nav className="hidden md:flex items-center gap-7 lg:gap-9 text-[14px] font-medium text-[#10241F]">
             <Link
               to="/flights"
-              className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-[#FAF8F5] hover:text-[#C9963B] transition-all"
+              className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-[#FAF8F5] hover:text-[#02634E] transition-all"
             >
               <Plane className="size-4 -rotate-45" />
               <span>Flight</span>
             </Link>
             <Link
               to="/hotels"
-              className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-[#FAF8F5] hover:text-[#C9963B] transition-all"
+              className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-[#FAF8F5] hover:text-[#02634E] transition-all"
             >
               <Hotel className="size-4" />
               <span>Hotel</span>
             </Link>
             <button
               onClick={() => alert("Train booking feature coming soon!")}
-              className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-[#FAF8F5] hover:text-[#C9963B] transition-all text-[#475569] cursor-pointer"
+              className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-[#FAF8F5] hover:text-[#02634E] transition-all text-[#50605C] cursor-pointer"
             >
               <TramFront className="size-4" />
               <span>Train</span>
             </button>
             <button
               onClick={() => alert("Bus booking feature coming soon!")}
-              className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-[#FAF8F5] hover:text-[#C9963B] transition-all text-[#475569] cursor-pointer"
+              className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-[#FAF8F5] hover:text-[#02634E] transition-all text-[#50605C] cursor-pointer"
             >
               <Bus className="size-4" />
               <span>Bus</span>
             </button>
             <button
               onClick={() => alert("Additional corporate services coming soon!")}
-              className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-[#FAF8F5] hover:text-[#C9963B] transition-all text-[#475569] cursor-pointer"
+              className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-[#FAF8F5] hover:text-[#02634E] transition-all text-[#50605C] cursor-pointer"
             >
               <MoreHorizontal className="size-4" />
               <span>More</span>
@@ -298,18 +298,18 @@ export function PoliciesPage() {
             {/* Corporate Policies Tab - Active Pill Matching Image */}
             <Link
               to="/policies"
-              className="flex items-center gap-2 rounded-xl border border-[#E2B15E] bg-[#FEF8ED] px-3.5 py-2 text-[14px] font-semibold text-[#8A5A12] shadow-2xs ring-1 ring-[#E2B15E]/30 transition-all hover:bg-[#FDF3DE]"
+              className="flex items-center gap-2 rounded-xl border border-[#2F8A72] bg-[#EAF4F0] px-3.5 py-2 text-[14px] font-semibold text-[#014536] shadow-2xs ring-1 ring-[#2F8A72]/30 transition-all hover:bg-[#EAF4F0]"
             >
-              <ShieldCheck className="size-[18px] text-[#C9963B]" />
+              <ShieldCheck className="size-[18px] text-[#02634E]" />
               <span className="hidden sm:inline">Corporate Policies</span>
             </Link>
 
             {/* My Trips Link */}
             <Link
               to="/trips"
-              className="flex items-center gap-2 text-[14px] font-medium text-[#0D1B3E] transition-colors hover:text-[#C9963B] px-1 py-2"
+              className="flex items-center gap-2 text-[14px] font-medium text-[#14221E] transition-colors hover:text-[#02634E] px-1 py-2"
             >
-              <TicketCheck className="size-[18px] text-[#0D1B3E]" />
+              <TicketCheck className="size-[18px] text-[#14221E]" />
               <span className="hidden sm:inline">My Trips</span>
             </Link>
 
@@ -322,7 +322,7 @@ export function PoliciesPage() {
         </div>
 
         {/* Mobile Submenu Navigation Row */}
-        <div className="md:hidden border-t border-[#F2EEE6] bg-[#FCFBF8]/95 px-4 py-1.5 flex items-center justify-around text-[13px] font-medium text-[#1E293B]">
+        <div className="md:hidden border-t border-[#EAF4F0] bg-[#FCFBF8]/95 px-4 py-1.5 flex items-center justify-around text-[13px] font-medium text-[#10241F]">
           <Link to="/flights" className="flex items-center gap-1.5 py-1 px-2">
             <Plane className="size-3.5 -rotate-45" />
             <span>Flight</span>
@@ -333,14 +333,14 @@ export function PoliciesPage() {
           </Link>
           <button
             onClick={() => alert("Train bookings coming soon!")}
-            className="flex items-center gap-1.5 py-1 px-2 text-[#475569]"
+            className="flex items-center gap-1.5 py-1 px-2 text-[#50605C]"
           >
             <TramFront className="size-3.5" />
             <span>Train</span>
           </button>
           <button
             onClick={() => alert("Bus bookings coming soon!")}
-            className="flex items-center gap-1.5 py-1 px-2 text-[#475569]"
+            className="flex items-center gap-1.5 py-1 px-2 text-[#50605C]"
           >
             <Bus className="size-3.5" />
             <span>Bus</span>
@@ -349,7 +349,7 @@ export function PoliciesPage() {
       </header>
 
       {/* 2. HERO SECTION */}
-      <section className="relative h-[250px] sm:h-[280px] md:h-[300px] w-full overflow-hidden bg-[#0A162B]">
+      <section className="relative h-[250px] sm:h-[280px] md:h-[300px] w-full overflow-hidden bg-[#06261F]">
         {/* Airplane Soaring into Sunset Background Image */}
         <img
           src={corporatePolicyHero}
@@ -376,10 +376,10 @@ export function PoliciesPage() {
       </section>
 
       {/* 3. MAIN CONTENT: OVERLAPPING WHITE CONTAINER */}
-      <main className="relative -mt-12 sm:-mt-14 pb-20 px-3 sm:px-6">
+      <main className="rise relative -mt-12 sm:-mt-14 pb-20 px-3 sm:px-6">
         <div className="mx-auto max-w-[1300px]">
           {/* Overlapping White Shell */}
-          <div className="rounded-t-[26px] sm:rounded-t-[30px] bg-white border border-[#EDE8E1] shadow-[0_8px_30px_rgba(0,0,0,0.06)] p-5 sm:p-7 md:p-8 space-y-6">
+          <div className="rounded-t-[26px] sm:rounded-t-[30px] bg-white border border-[#EAF4F0] shadow-[0_8px_30px_rgba(0,0,0,0.06)] p-5 sm:p-7 md:p-8 space-y-6">
             {/* 6 POLICY CARDS GRID */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {policyCards.map((card, idx) => {
@@ -387,25 +387,25 @@ export function PoliciesPage() {
                 return (
                   <div
                     key={card.id}
-                    className="group relative flex flex-col justify-between rounded-2xl border border-[#EDE8E1] bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(13,27,62,0.03)] transition-all duration-300 hover:border-[#D5A754]/80 hover:shadow-[0_12px_28px_rgba(13,27,62,0.08)] hover:-translate-y-1 animate-in fade-in slide-in-from-bottom-3"
+                    className="group relative flex flex-col justify-between rounded-2xl border border-[#EAF4F0] bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(16,36,31,0.03)] transition-all duration-300 hover:border-[#2F8A72]/80 hover:shadow-[0_12px_28px_rgba(16,36,31,0.08)] hover:-translate-y-1 animate-in fade-in slide-in-from-bottom-3"
                     style={{ animationDelay: `${idx * 60}ms` }}
                   >
                     <div>
                       {/* Icon inside Warm Golden Circle */}
-                      <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#FEF6E9] border border-[#FBE3B5] text-[#C48C2B] shadow-2xs transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#FDF0D5]">
+                      <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#EAF4F0] border border-[#C6E0D6] text-[#02634E] shadow-2xs transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#EAF4F0]">
                         <Icon
                           className={cn(
-                            "size-6 text-[#C48C2B]",
+                            "size-6 text-[#02634E]",
                             card.id === "flight" && "-rotate-45",
                           )}
                         />
                       </div>
 
                       {/* Title & Subtitle */}
-                      <h2 className="mt-4 text-[17px] font-bold text-[#0D1B3E] group-hover:text-[#8A5A12] transition-colors">
+                      <h2 className="mt-4 text-[17px] font-bold text-[#14221E] group-hover:text-[#014536] transition-colors">
                         {card.title}
                       </h2>
-                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5B6478]">
+                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#60736E]">
                         {card.subtitle}
                       </p>
                     </div>
@@ -414,7 +414,7 @@ export function PoliciesPage() {
                     <div className="mt-5 pt-2">
                       <button
                         onClick={() => setActiveModalPolicy(card)}
-                        className="group/btn inline-flex items-center gap-1.5 rounded-xl border border-[#D5A754] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#8A5A12] transition-all duration-200 hover:bg-[#FEF8ED] hover:border-[#B88628] hover:shadow-2xs active:scale-97 cursor-pointer"
+                        className="group/btn inline-flex items-center gap-1.5 rounded-xl border border-[#2F8A72] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#014536] transition-all duration-200 hover:bg-[#EAF4F0] hover:border-[#02634E] hover:shadow-2xs active:scale-97 cursor-pointer"
                       >
                         <span>View Details</span>
                         <ArrowRight className="size-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
@@ -428,8 +428,8 @@ export function PoliciesPage() {
             {/* 4. BOTTOM TWO-COLUMN ROW: POLICY COMPLIANCE SUMMARY & QUICK ACTIONS */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
               {/* Left Column (7 cols): Policy Compliance Summary */}
-              <div className="lg:col-span-7 rounded-2xl border border-[#EDE8E1] bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(13,27,62,0.03)] animate-in fade-in slide-in-from-bottom-4 duration-500">
-                <h2 className="text-[17px] font-bold text-[#0D1B3E]">Policy Compliance Summary</h2>
+              <div className="lg:col-span-7 rounded-2xl border border-[#EAF4F0] bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(16,36,31,0.03)] animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <h2 className="text-[17px] font-bold text-[#14221E]">Policy Compliance Summary</h2>
 
                 <div className="mt-6 flex flex-col sm:flex-row items-center justify-around gap-6">
                   {/* Multi-Segment Donut Chart */}
@@ -440,7 +440,7 @@ export function PoliciesPage() {
                         cx="70"
                         cy="70"
                         r="52"
-                        stroke="#F3F4F6"
+                        stroke="#F3F6F4"
                         strokeWidth="13"
                         fill="transparent"
                       />
@@ -475,7 +475,7 @@ export function PoliciesPage() {
                         cx="70"
                         cy="70"
                         r="52"
-                        stroke="#E5382E"
+                        stroke="#DA383A"
                         strokeWidth="13"
                         fill="transparent"
                         strokeDasharray="6 326.73"
@@ -487,10 +487,10 @@ export function PoliciesPage() {
 
                     {/* Donut Center Text */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                      <span className="text-[30px] font-extrabold tracking-tight text-[#0D1B3E] leading-none">
+                      <span className="text-[30px] font-extrabold tracking-tight text-[#14221E] leading-none">
                         92%
                       </span>
-                      <span className="mt-1 text-[12px] font-medium text-[#5B6478]">
+                      <span className="mt-1 text-[12px] font-medium text-[#60736E]">
                         Within Policy
                       </span>
                     </div>
@@ -502,57 +502,57 @@ export function PoliciesPage() {
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-2.5">
                         <span className="size-3 rounded-full bg-[#20A159]" />
-                        <span className="text-[14.5px] font-medium text-[#0D1B3E]">
+                        <span className="text-[14.5px] font-medium text-[#14221E]">
                           Within Policy
                         </span>
                       </div>
-                      <span className="text-[15px] font-bold text-[#0D1B3E]">42</span>
+                      <span className="text-[15px] font-bold text-[#14221E]">42</span>
                     </div>
 
                     {/* Needs Approval */}
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-2.5">
                         <span className="size-3 rounded-full bg-[#F08A24]" />
-                        <span className="text-[14.5px] font-medium text-[#0D1B3E]">
+                        <span className="text-[14.5px] font-medium text-[#14221E]">
                           Needs Approval
                         </span>
                       </div>
-                      <span className="text-[15px] font-bold text-[#0D1B3E]">5</span>
+                      <span className="text-[15px] font-bold text-[#14221E]">5</span>
                     </div>
 
                     {/* Out of Policy */}
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-2.5">
-                        <span className="size-3 rounded-full bg-[#E5382E]" />
-                        <span className="text-[14.5px] font-medium text-[#0D1B3E]">
+                        <span className="size-3 rounded-full bg-[#DA383A]" />
+                        <span className="text-[14.5px] font-medium text-[#14221E]">
                           Out of Policy
                         </span>
                       </div>
-                      <span className="text-[15px] font-bold text-[#0D1B3E]">1</span>
+                      <span className="text-[15px] font-bold text-[#14221E]">1</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Right Column (5 cols): Quick Actions */}
-              <div className="lg:col-span-5 rounded-2xl border border-[#EDE8E1] bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(13,27,62,0.03)] animate-in fade-in slide-in-from-bottom-4 duration-500">
-                <h2 className="text-[17px] font-bold text-[#0D1B3E]">Quick Actions</h2>
+              <div className="lg:col-span-5 rounded-2xl border border-[#EAF4F0] bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(16,36,31,0.03)] animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <h2 className="text-[17px] font-bold text-[#14221E]">Quick Actions</h2>
 
                 <div className="mt-5 space-y-4">
                   {/* Action 1: Download Full Policy Document */}
                   <div className="flex items-center justify-between gap-3 p-2 rounded-xl transition-colors hover:bg-[#FAF8F5]">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF4FE] text-[#1D74E8]">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F7F6] text-[#02634E]">
                         <FileText className="size-5" />
                       </div>
-                      <span className="text-[14px] sm:text-[14.5px] font-medium text-[#0D1B3E] truncate">
+                      <span className="text-[14px] sm:text-[14.5px] font-medium text-[#14221E] truncate">
                         Download Full Policy Document
                       </span>
                     </div>
                     <button
                       onClick={handleDownload}
                       disabled={isDownloading}
-                      className="shrink-0 rounded-xl border border-[#D5A754] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#8A5A12] transition-all duration-200 hover:bg-[#FEF8ED] hover:border-[#B88628] active:scale-97 cursor-pointer disabled:opacity-50"
+                      className="shrink-0 rounded-xl border border-[#2F8A72] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#014536] transition-all duration-200 hover:bg-[#EAF4F0] hover:border-[#02634E] active:scale-97 cursor-pointer disabled:opacity-50"
                     >
                       {isDownloading ? "Downloading..." : "Download"}
                     </button>
@@ -561,16 +561,16 @@ export function PoliciesPage() {
                   {/* Action 2: Request Policy Change */}
                   <div className="flex items-center justify-between gap-3 p-2 rounded-xl transition-colors hover:bg-[#FAF8F5]">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF4FE] text-[#1D74E8]">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F7F6] text-[#02634E]">
                         <Edit3 className="size-5" />
                       </div>
-                      <span className="text-[14px] sm:text-[14.5px] font-medium text-[#0D1B3E] truncate">
+                      <span className="text-[14px] sm:text-[14.5px] font-medium text-[#14221E] truncate">
                         Request Policy Change
                       </span>
                     </div>
                     <button
                       onClick={() => setIsPolicyChangeOpen(true)}
-                      className="shrink-0 rounded-xl border border-[#D5A754] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#8A5A12] transition-all duration-200 hover:bg-[#FEF8ED] hover:border-[#B88628] active:scale-97 cursor-pointer"
+                      className="shrink-0 rounded-xl border border-[#2F8A72] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#014536] transition-all duration-200 hover:bg-[#EAF4F0] hover:border-[#02634E] active:scale-97 cursor-pointer"
                     >
                       Request
                     </button>
@@ -631,51 +631,51 @@ function PolicyDetailModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[24px] bg-white shadow-2xl border border-[#EDE8E1] p-6 sm:p-8 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[24px] bg-white shadow-2xl border border-[#EAF4F0] p-6 sm:p-8 animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 flex size-9 items-center justify-center rounded-full bg-[#F3F5F8] text-[#5B6478] hover:bg-[#E6EAF0] hover:text-[#0D1B3E] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 flex size-9 items-center justify-center rounded-full bg-[#F4F7F5] text-[#60736E] hover:bg-[#E7EFEB] hover:text-[#14221E] transition-colors cursor-pointer"
           aria-label="Close dialog"
         >
           <X className="size-4.5" />
         </button>
 
         {/* Header */}
-        <div className="flex items-center gap-4 pb-5 border-b border-[#F0ECE4]">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[#FEF6E9] border border-[#FBE3B5] text-[#C48C2B]">
-            <Icon className="size-7 text-[#C48C2B]" />
+        <div className="flex items-center gap-4 pb-5 border-b border-[#EAF4F0]">
+          <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[#EAF4F0] border border-[#C6E0D6] text-[#02634E]">
+            <Icon className="size-7 text-[#02634E]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0D1B3E]">
+              <h2 className="text-[20px] sm:text-[22px] font-bold text-[#14221E]">
                 {policy.title}
               </h2>
-              <span className="rounded-md bg-[#FEF8ED] px-2.5 py-0.5 text-[12px] font-semibold text-[#8A5A12] border border-[#FBE6C4]">
+              <span className="rounded-md bg-[#EAF4F0] px-2.5 py-0.5 text-[12px] font-semibold text-[#014536] border border-[#C6E0D6]">
                 {company}
               </span>
             </div>
-            <p className="text-[13px] text-[#5B6478] mt-0.5">{policy.subtitle}</p>
+            <p className="text-[13px] text-[#60736E] mt-0.5">{policy.subtitle}</p>
           </div>
         </div>
 
         {/* Content */}
         <div className="mt-6 space-y-6">
           {/* Overview */}
-          <div className="rounded-xl bg-[#FAF8F5] p-4 border border-[#ECE6DC]">
-            <h3 className="text-[13px] font-bold text-[#0D1B3E] uppercase tracking-wider">
+          <div className="rounded-xl bg-[#FAF8F5] p-4 border border-[#C6E0D6]">
+            <h3 className="text-[13px] font-bold text-[#14221E] uppercase tracking-wider">
               Policy Overview
             </h3>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#5B6478]">
+            <p className="mt-1.5 text-[14px] leading-relaxed text-[#60736E]">
               {policy.details.overview}
             </p>
           </div>
 
           {/* Core Rules */}
           <div>
-            <h3 className="text-[14px] font-bold text-[#0D1B3E]">Guidelines & Mandates</h3>
+            <h3 className="text-[14px] font-bold text-[#14221E]">Guidelines & Mandates</h3>
             <ul className="mt-3 space-y-2">
               {policy.details.rules.map((rule, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-[13.5px] text-[#5B6478]">
+                <li key={i} className="flex items-start gap-2.5 text-[13.5px] text-[#60736E]">
                   <CheckCircle2 className="size-4 text-[#1FA45B] shrink-0 mt-0.5" />
                   <span>{rule}</span>
                 </li>
@@ -685,12 +685,12 @@ function PolicyDetailModal({
 
           {/* Limits & Thresholds */}
           <div>
-            <h3 className="text-[14px] font-bold text-[#0D1B3E]">Configured Thresholds</h3>
+            <h3 className="text-[14px] font-bold text-[#14221E]">Configured Thresholds</h3>
             <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
               {policy.details.limits.map((lim, i) => (
-                <div key={i} className="rounded-xl border border-[#EDE8E1] p-3 bg-[#FCFBF8]">
-                  <span className="text-[11.5px] text-[#8A93A6] block">{lim.label}</span>
-                  <span className="text-[14px] font-bold text-[#0D1B3E] block mt-0.5">
+                <div key={i} className="rounded-xl border border-[#EAF4F0] p-3 bg-[#FCFBF8]">
+                  <span className="text-[11.5px] text-[#8FA19D] block">{lim.label}</span>
+                  <span className="text-[14px] font-bold text-[#14221E] block mt-0.5">
                     {lim.value}
                   </span>
                 </div>
@@ -718,7 +718,7 @@ function PolicyDetailModal({
           <div className="pt-2 flex justify-end">
             <button
               onClick={onClose}
-              className="rounded-xl bg-[#BC8732] px-6 py-2.5 text-[14px] font-semibold text-white shadow-xs hover:bg-[#A37123] transition-colors cursor-pointer"
+              className="rounded-xl bg-[#02634E] px-6 py-2.5 text-[14px] font-semibold text-white shadow-xs hover:bg-[#014536] transition-colors cursor-pointer"
             >
               Close
             </button>
@@ -749,29 +749,29 @@ function RequestPolicyChangeModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-[24px] bg-white shadow-2xl border border-[#EDE8E1] p-6 sm:p-7 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-md rounded-[24px] bg-white shadow-2xl border border-[#EAF4F0] p-6 sm:p-7 animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-[#F3F5F8] text-[#5B6478] hover:bg-[#E6EAF0] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-[#F4F7F5] text-[#60736E] hover:bg-[#E7EFEB] transition-colors cursor-pointer"
         >
           <X className="size-4" />
         </button>
 
-        <h2 className="text-[20px] font-bold text-[#0D1B3E]">Request Policy Exception / Change</h2>
-        <p className="mt-1 text-[13px] text-[#5B6478]">
+        <h2 className="text-[20px] font-bold text-[#14221E]">Request Policy Exception / Change</h2>
+        <p className="mt-1 text-[13px] text-[#60736E]">
           Submit a request to update limits for{" "}
-          <span className="font-semibold text-[#0D1B3E]">{company}</span>.
+          <span className="font-semibold text-[#14221E]">{company}</span>.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="block text-[13px] font-semibold text-[#0D1B3E] mb-1">
+            <label className="block text-[13px] font-semibold text-[#14221E] mb-1">
               Policy Category
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-xl border border-[#D9CFBE] bg-white px-3.5 py-2.5 text-[14px] text-[#0D1B3E] outline-none focus:border-[#BC8732]"
+              className="w-full rounded-xl border border-[#8FC1B0] bg-white px-3.5 py-2.5 text-[14px] text-[#14221E] outline-none focus:border-[#02634E]"
             >
               <option value="Flight Cap">Flight Fare Threshold Increase</option>
               <option value="Hotel Cap">Hotel Nightly Cap Adjustment</option>
@@ -782,7 +782,7 @@ function RequestPolicyChangeModal({
           </div>
 
           <div>
-            <label className="block text-[13px] font-semibold text-[#0D1B3E] mb-1">
+            <label className="block text-[13px] font-semibold text-[#14221E] mb-1">
               Business Justification
             </label>
             <textarea
@@ -791,7 +791,7 @@ function RequestPolicyChangeModal({
               placeholder="State the commercial project, client commitment, or emergency rationale..."
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full rounded-xl border border-[#D9CFBE] bg-white p-3 text-[13.5px] text-[#0D1B3E] outline-none placeholder:text-[#8A93A6] focus:border-[#BC8732]"
+              className="w-full rounded-xl border border-[#8FC1B0] bg-white p-3 text-[13.5px] text-[#14221E] outline-none placeholder:text-[#8FA19D] focus:border-[#02634E]"
             />
           </div>
 
@@ -799,13 +799,13 @@ function RequestPolicyChangeModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-xl border border-[#D9CFBE] bg-white py-2.5 text-[14px] font-semibold text-[#5B6478] hover:bg-[#F8F6F2] transition-colors cursor-pointer"
+              className="flex-1 rounded-xl border border-[#8FC1B0] bg-white py-2.5 text-[14px] font-semibold text-[#60736E] hover:bg-[#F8F6F2] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex-1 rounded-xl bg-[#BC8732] py-2.5 text-[14px] font-semibold text-white shadow-xs hover:bg-[#A37123] transition-colors cursor-pointer"
+              className="flex-1 rounded-xl bg-[#02634E] py-2.5 text-[14px] font-semibold text-white shadow-xs hover:bg-[#014536] transition-colors cursor-pointer"
             >
               Submit Request
             </button>

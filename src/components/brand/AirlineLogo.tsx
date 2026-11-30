@@ -15,7 +15,7 @@ export function AirlineLogo({
   name: string;
   size?: number;
 }) {
-  const mark = marks[name] ?? { bg: "#F1F3F7", fg: "#0D1B3E", label: name.slice(0, 2) };
+  const mark = marks[name] ?? { bg: "#F1F3F7", fg: "#14221E", label: name.slice(0, 2) };
   return (
     <span
       className="flex shrink-0 items-center justify-center rounded-lg font-bold"

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 142" role="img" aria-label="nook — Your Private Escape">
+  <g fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 83V58C10 42 21 32 36 32S62 42 62 58V83"/>
+    <circle cx="101" cy="57.5" r="25.5"/>
+    <circle cx="164" cy="57.5" r="25.5"/>
+    <path d="M202 9V83M224 34L203 59L226 83"/>
+  </g>
+  <circle cx="164" cy="57.5" r="8" fill="#D98F35"/>
+  <text x="116" y="112" text-anchor="middle" direction="rtl" font-family="'Noto Naskh Arabic','Geeza Pro',serif" font-size="24" fill="#D98F35">نوك</text>
+  <text x="116" y="135" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" letter-spacing="3.4" fill="#FFFFFF">YOUR PRIVATE ESCAPE</text>
+</svg>

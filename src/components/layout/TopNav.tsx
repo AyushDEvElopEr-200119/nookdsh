@@ -54,8 +54,8 @@ export function TopNav({
         )}
       >
         <div className="flex h-[74px] items-center justify-between">
-          <Link to="/dashboard" search={{ variant: "A" }} aria-label="TravGenie home">
-            <Logo width={150} />
+          <Link to="/dashboard" search={{ variant: "A" }} aria-label="nook home">
+            <Logo width={96} />
           </Link>
 
           <div className="flex items-center gap-6">
@@ -64,11 +64,11 @@ export function TopNav({
               className={cn(
                 "flex items-center gap-2 text-[15px] transition-colors",
                 activeNav === "policies"
-                  ? "rounded-xl border border-[#E2B15E] bg-[#FEF8ED] px-3.5 py-1.5 font-semibold text-[#8A5A12] shadow-xs"
+                  ? "rounded-xl border border-[#2F8A72] bg-[#EAF4F0] px-3.5 py-1.5 font-semibold text-[#014536] shadow-xs"
                   : "text-foreground hover:text-gold-700",
               )}
             >
-              <ShieldCheck className={cn("size-[18px]", activeNav === "policies" ? "text-[#C9963B]" : "")} />
+              <ShieldCheck className={cn("size-[18px]", activeNav === "policies" ? "text-[#02634E]" : "")} />
               Corporate Policies
             </Link>
             <Link

@@ -33,7 +33,7 @@ const initialNotifications: NotificationItem[] = [
     id: "notif-1",
     category: "approvals",
     title: "Approval Required",
-    message: "Your flight booking TG264876 to Bangalore requires approval.",
+    message: "Your flight booking NK264876 to Bangalore requires approval.",
     time: "10 mins ago",
     unread: true,
     iconBg: "bg-[#FEF2E6]",
@@ -48,8 +48,8 @@ const initialNotifications: NotificationItem[] = [
     message: "Your flight to Dubai has been rescheduled. Check details.",
     time: "1 hour ago",
     unread: true,
-    iconBg: "bg-[#EAF2FD]",
-    iconColor: "text-[#1E88E5]",
+    iconBg: "bg-[#F1F6F3]",
+    iconColor: "text-[#02634E]",
     icon: Plane,
     link: "/trips",
   },
@@ -72,8 +72,8 @@ const initialNotifications: NotificationItem[] = [
     message: "Advance booking is required for international travel.",
     time: "1 day ago",
     unread: false,
-    iconBg: "bg-[#FEF8ED]",
-    iconColor: "text-[#BC8732]",
+    iconBg: "bg-[#EAF4F0]",
+    iconColor: "text-[#02634E]",
     icon: FileText,
     link: "/policies",
   },
@@ -84,8 +84,8 @@ const initialNotifications: NotificationItem[] = [
     message: "Updated hotel policy is now effective.",
     time: "2 days ago",
     unread: false,
-    iconBg: "bg-[#EEF2F6]",
-    iconColor: "text-[#5B6478]",
+    iconBg: "bg-[#F0F4F2]",
+    iconColor: "text-[#60736E]",
     icon: Info,
     link: "/policies",
   },
@@ -148,13 +148,13 @@ export function NotificationDropdown({ className }: { className?: string }) {
       {/* Trigger: Notification Bell */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-1 text-[#0D1B3E] transition-colors hover:text-[#C9963B] cursor-pointer"
+        className="relative p-1 text-[#14221E] transition-colors hover:text-[#02634E] cursor-pointer"
         aria-label={`${unreadCount} Unread notifications`}
         aria-expanded={isOpen}
       >
         <Bell className="size-[21px]" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 flex size-[17px] items-center justify-center rounded-full bg-[#E5382E] text-[10px] font-bold text-white ring-2 ring-white animate-in zoom-in-75 duration-200">
+          <span className="absolute -top-1 -right-1 flex size-[17px] items-center justify-center rounded-full bg-[#DA383A] text-[10px] font-bold text-white ring-2 ring-white animate-in zoom-in-75 duration-200">
             {unreadCount}
           </span>
         )}
@@ -162,18 +162,18 @@ export function NotificationDropdown({ className }: { className?: string }) {
 
       {/* Popover Dropdown (Matching Reference Image) */}
       {isOpen && (
-        <div className="absolute right-[-100px] sm:right-[-40px] md:right-0 top-full mt-2.5 w-[360px] sm:w-[440px] md:w-[460px] rounded-[22px] bg-white p-5 sm:p-6 shadow-[0_16px_50px_rgba(13,27,62,0.18)] border border-[#EDE8E1] z-50 animate-in fade-in zoom-in-95 duration-150 origin-top-right">
+        <div className="animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 absolute right-[-100px] sm:right-[-40px] md:right-0 top-full mt-2.5 w-[360px] sm:w-[440px] md:w-[460px] rounded-[22px] bg-white p-5 sm:p-6 shadow-[0_16px_50px_rgba(16,36,31,0.18)] border border-[#EAF4F0] z-50 animate-in fade-in zoom-in-95 duration-150 origin-top-right">
           {/* Top Arrow Pointer Accent */}
-          <div className="hidden md:block absolute -top-2 right-5 size-4 rotate-45 bg-white border-t border-l border-[#EDE8E1]" />
+          <div className="hidden md:block absolute -top-2 right-5 size-4 rotate-45 bg-white border-t border-l border-[#EAF4F0]" />
 
           {/* Header Row: Title & Mark all as read */}
           <div className="relative flex items-center justify-between pb-3.5">
-            <h3 className="text-[18px] sm:text-[19px] font-bold text-[#0D1B3E]">
+            <h3 className="text-[18px] sm:text-[19px] font-bold text-[#14221E]">
               Notifications
             </h3>
             <button
               onClick={markAllAsRead}
-              className="text-[13px] font-semibold text-[#1E88E5] hover:text-[#1565C0] transition-colors cursor-pointer"
+              className="text-[13px] font-semibold text-[#02634E] hover:text-[#014536] transition-colors cursor-pointer"
             >
               Mark all as read
             </button>
@@ -187,8 +187,8 @@ export function NotificationDropdown({ className }: { className?: string }) {
               className={cn(
                 "rounded-xl px-3 py-1.5 text-[12.5px] sm:text-[13px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "all"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-[#F4F6F9] font-medium text-[#5B6478] hover:bg-[#EAEFF5]",
+                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
+                  : "bg-[#F5F8F6] font-medium text-[#60736E] hover:bg-[#EDF2F0]",
               )}
             >
               All ({unreadCount})
@@ -200,8 +200,8 @@ export function NotificationDropdown({ className }: { className?: string }) {
               className={cn(
                 "rounded-xl px-3 py-1.5 text-[12.5px] sm:text-[13px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "travel"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-[#F4F6F9] font-medium text-[#5B6478] hover:bg-[#EAEFF5]",
+                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
+                  : "bg-[#F5F8F6] font-medium text-[#60736E] hover:bg-[#EDF2F0]",
               )}
             >
               Travel ({travelCount})
@@ -213,8 +213,8 @@ export function NotificationDropdown({ className }: { className?: string }) {
               className={cn(
                 "rounded-xl px-3 py-1.5 text-[12.5px] sm:text-[13px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "approvals"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-[#F4F6F9] font-medium text-[#5B6478] hover:bg-[#EAEFF5]",
+                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
+                  : "bg-[#F5F8F6] font-medium text-[#60736E] hover:bg-[#EDF2F0]",
               )}
             >
               Approvals ({approvalsCount})
@@ -226,8 +226,8 @@ export function NotificationDropdown({ className }: { className?: string }) {
               className={cn(
                 "rounded-xl px-3 py-1.5 text-[12.5px] sm:text-[13px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "policy"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-[#F4F6F9] font-medium text-[#5B6478] hover:bg-[#EAEFF5]",
+                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
+                  : "bg-[#F5F8F6] font-medium text-[#60736E] hover:bg-[#EDF2F0]",
               )}
             >
               Policy ({policyCount})
@@ -239,8 +239,8 @@ export function NotificationDropdown({ className }: { className?: string }) {
               className={cn(
                 "rounded-xl px-3 py-1.5 text-[12.5px] sm:text-[13px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "system"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-[#F4F6F9] font-medium text-[#5B6478] hover:bg-[#EAEFF5]",
+                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
+                  : "bg-[#F5F8F6] font-medium text-[#60736E] hover:bg-[#EDF2F0]",
               )}
             >
               System ({systemCount})
@@ -248,9 +248,9 @@ export function NotificationDropdown({ className }: { className?: string }) {
           </div>
 
           {/* Notification Items List */}
-          <div className="mt-1 divide-y divide-[#F0ECE4] max-h-[360px] overflow-y-auto no-scrollbar">
+          <div className="mt-1 divide-y divide-[#EAF4F0] max-h-[360px] overflow-y-auto no-scrollbar">
             {filteredNotifications.length === 0 ? (
-              <div className="py-8 text-center text-[13.5px] text-[#5B6478]">
+              <div className="py-8 text-center text-[13.5px] text-[#60736E]">
                 No notifications in this category.
               </div>
             ) : (
@@ -275,24 +275,24 @@ export function NotificationDropdown({ className }: { className?: string }) {
 
                     {/* Content */}
                     <div className="flex-1 min-w-0 pr-1">
-                      <h4 className="text-[14px] sm:text-[14.5px] font-bold text-[#0D1B3E] leading-snug group-hover:text-[#8A5A12] transition-colors">
+                      <h4 className="text-[14px] sm:text-[14.5px] font-bold text-[#14221E] leading-snug group-hover:text-[#014536] transition-colors">
                         {item.title}
                       </h4>
-                      <p className="mt-0.5 text-[12px] sm:text-[12.5px] text-[#5B6478] leading-tight line-clamp-2">
+                      <p className="mt-0.5 text-[12px] sm:text-[12.5px] text-[#60736E] leading-tight line-clamp-2">
                         {item.message}
                       </p>
                     </div>
 
                     {/* Timestamp & Indicator */}
                     <div className="flex flex-col items-end gap-1 shrink-0 pt-0.5">
-                      <span className="text-[11.5px] text-[#8A93A6] whitespace-nowrap">
+                      <span className="text-[11.5px] text-[#8FA19D] whitespace-nowrap">
                         {item.time}
                       </span>
                       <div className="flex items-center gap-1">
                         {item.unread && (
-                          <span className="size-2 rounded-full bg-[#E5382E] shadow-2xs" />
+                          <span className="size-2 rounded-full bg-[#DA383A] shadow-2xs" />
                         )}
-                        <ChevronRight className="size-3.5 text-[#8A93A6] group-hover:text-[#0D1B3E] group-hover:translate-x-0.5 transition-all" />
+                        <ChevronRight className="size-3.5 text-[#8FA19D] group-hover:text-[#14221E] group-hover:translate-x-0.5 transition-all" />
                       </div>
                     </div>
                   </div>
@@ -302,11 +302,11 @@ export function NotificationDropdown({ className }: { className?: string }) {
           </div>
 
           {/* Footer: View All Notifications Button */}
-          <div className="mt-4 pt-3 border-t border-[#F0ECE4] text-center">
+          <div className="mt-4 pt-3 border-t border-[#EAF4F0] text-center">
             <Link
               to="/notifications"
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D4A354] bg-white px-5 py-2 text-[13.5px] font-semibold text-[#8A5A12] transition-all hover:bg-[#FEF8EE] hover:border-[#AD7A27] hover:shadow-2xs active:scale-98 cursor-pointer w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#2F8A72] bg-white px-5 py-2 text-[13.5px] font-semibold text-[#014536] transition-all hover:bg-[#EAF4F0] hover:border-[#02634E] hover:shadow-2xs active:scale-98 cursor-pointer w-full sm:w-auto"
             >
               <span>View All Notifications</span>
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />

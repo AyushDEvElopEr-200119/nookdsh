@@ -22,13 +22,13 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/flights/results")({
   head: () => ({
     meta: [
-      { title: "Muscat to Dubai Flights | TravGenie" },
+      { title: "Muscat to Dubai Flights | nook" },
       {
         name: "description",
         content:
           "Compare corporate flights from Muscat (MCT) to Dubai (DXB) on 12 Nov 2026 with fares, baggage and fare rules side by side.",
       },
-      { property: "og:title", content: "Muscat to Dubai Flights | TravGenie" },
+      { property: "og:title", content: "Muscat to Dubai Flights | nook" },
       {
         property: "og:description",
         content: "Direct MCT to DXB corporate fares from USD 196 per traveller.",
@@ -190,7 +190,7 @@ function FlightResultsPage() {
     <div className="min-h-screen bg-background">
       <TopNav active="flight" user={{ initials: "RP", name: "Richard" }} />
 
-      <div className="mx-auto max-w-[1340px] px-4 py-5">
+      <div className="stagger mx-auto max-w-[1340px] px-4 py-5">
         <Card className="flex flex-wrap items-center gap-5 px-6 py-5">
           <span className="flex items-center gap-3 text-[19px] font-bold">
             <Plane className="size-5" /> Muscat (MCT)

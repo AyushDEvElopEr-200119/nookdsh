@@ -56,13 +56,13 @@ export const Route = createFileRoute("/dashboard")({
   }),
   head: () => ({
     meta: [
-      { title: "Travel Dashboard | TravGenie" },
+      { title: "Travel Dashboard | nook" },
       {
         name: "description",
         content:
           "Corporate travel dashboard: flight and hotel bookings, spend trends, policy compliance, approvals and upcoming trips.",
       },
-      { property: "og:title", content: "Travel Dashboard | TravGenie" },
+      { property: "og:title", content: "Travel Dashboard | nook" },
       {
         property: "og:description",
         content: "See bookings, spend, policy compliance and upcoming business trips at a glance.",
@@ -104,9 +104,9 @@ function Sparkline({
   tone: "gold" | "blue" | "grey" | "red";
 }) {
   const colors = {
-    gold: "#C8902F",
-    blue: "#1E88E5",
-    grey: "#B9C2D0",
+    gold: "#02634E",
+    blue: "#D98F35",
+    grey: "#BDCCBD",
     red: "#F0938C",
   } as const;
   const rows = data.map((v, i) => ({ i, v }));
@@ -142,7 +142,7 @@ function Sparkline({
 
 function KpiRow() {
   return (
-    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+    <div className="stagger grid grid-cols-2 gap-2.5 sm:grid-cols-4">
       {kpis.map((kpi) => {
         const Icon = kpiIcons[kpi.icon];
         return (
@@ -157,7 +157,7 @@ function KpiRow() {
               <ChevronRight className="size-2.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
             <div className="flex items-center gap-2">
-              <span className="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FEF8ED] to-[#FDF1D8] border border-[#FBE6C4]/60 text-[#B8842F] shadow-2xs transition-transform duration-300 group-hover:scale-105">
+              <span className="flex size-7.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#EAF4F0] to-[#EAF4F0] border border-[#C6E0D6]/60 text-[#02634E] shadow-2xs transition-transform duration-300 group-hover:scale-105">
                 <Icon className="size-4" />
               </span>
               <div className="min-w-0">
@@ -226,14 +226,14 @@ function HeroBanner() {
               to={c.to}
               className="group flex h-[38px] xl:h-[42px] 2xl:h-[46px] w-[205px] xl:w-[225px] 2xl:w-[240px] items-center gap-2 rounded-lg bg-white/90 backdrop-blur-md px-2.5 border border-white/80 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:border-gold-300 hover:shadow-md"
             >
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FEF8ED] to-[#FDF1D8] text-[#B8842F] border border-[#FBE6C4]/60 shadow-2xs transition-transform duration-200 group-hover:scale-105">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#EAF4F0] to-[#EAF4F0] text-[#02634E] border border-[#C6E0D6]/60 shadow-2xs transition-transform duration-200 group-hover:scale-105">
                 <c.icon className="size-3.5" />
               </span>
               <span className="flex-1 min-w-0">
                 <span className="block text-[11.5px] 2xl:text-[12.5px] font-bold text-navy leading-snug">{c.title}</span>
                 <span className="block text-[9.5px] 2xl:text-[10.5px] text-secondary-foreground truncate">{c.sub}</span>
               </span>
-              <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-white text-[#B8842F] shadow-xs border border-border/40 transition-colors duration-200 group-hover:bg-[#C9963B] group-hover:text-white">
+              <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-white text-[#02634E] shadow-xs border border-border/40 transition-colors duration-200 group-hover:bg-[#02634E] group-hover:text-white">
                 <ArrowRight className="size-2.5 2xl:size-3" />
               </span>
             </Link>
@@ -257,7 +257,7 @@ function TrendCard() {
               onClick={() => setSeries("flights")}
               className={cn(
                 "rounded px-2.5 py-0.5 font-semibold transition-all duration-150 active:scale-95",
-                series === "flights" ? "bg-[#C9963B] text-white shadow-xs" : "text-secondary-foreground hover:text-foreground",
+                series === "flights" ? "bg-[#02634E] text-white shadow-xs" : "text-secondary-foreground hover:text-foreground",
               )}
             >
               Flights
@@ -266,7 +266,7 @@ function TrendCard() {
               onClick={() => setSeries("hotels")}
               className={cn(
                 "rounded px-2.5 py-0.5 font-semibold transition-all duration-150 active:scale-95",
-                series === "hotels" ? "bg-[#C9963B] text-white shadow-xs" : "text-secondary-foreground hover:text-foreground",
+                series === "hotels" ? "bg-[#02634E] text-white shadow-xs" : "text-secondary-foreground hover:text-foreground",
               )}
             >
               Hotels
@@ -287,10 +287,10 @@ function TrendCard() {
 
       <div className="mb-1 flex justify-end gap-3.5 text-[10.5px] 2xl:text-[11.5px] font-medium text-secondary-foreground">
         <span className="flex items-center gap-1.5">
-          <span className="h-0.5 w-3.5 rounded bg-[#C8902F]" /> Flights
+          <span className="h-0.5 w-3.5 rounded bg-[#02634E]" /> Flights
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-0.5 w-3.5 rounded bg-[#1E88E5]" /> Hotels
+          <span className="h-0.5 w-3.5 rounded bg-[#D98F35]" /> Hotels
         </span>
       </div>
 
@@ -299,27 +299,27 @@ function TrendCard() {
           <AreaChart data={spendTrend} margin={{ top: 6, right: 12, left: 16, bottom: 0 }}>
             <defs>
               <linearGradient id="fill-gold" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#C8902F" stopOpacity={0.28} />
-                <stop offset="100%" stopColor="#C8902F" stopOpacity={0.02} />
+                <stop offset="0%" stopColor="#02634E" stopOpacity={0.28} />
+                <stop offset="100%" stopColor="#02634E" stopOpacity={0.02} />
               </linearGradient>
               <linearGradient id="fill-blue" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#1E88E5" stopOpacity={0.22} />
-                <stop offset="100%" stopColor="#1E88E5" stopOpacity={0.02} />
+                <stop offset="0%" stopColor="#D98F35" stopOpacity={0.22} />
+                <stop offset="100%" stopColor="#D98F35" stopOpacity={0.02} />
               </linearGradient>
             </defs>
-            <CartesianGrid stroke="#EEE9E0" strokeDasharray="4 4" vertical={false} />
+            <CartesianGrid stroke="#EAF4F0" strokeDasharray="4 4" vertical={false} />
             <XAxis
               dataKey="month"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#8A93A6", fontSize: 10.5 }}
+              tick={{ fill: "#8FA19D", fontSize: 10.5 }}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
               width={62}
               tickMargin={6}
-              tick={{ fill: "#8A93A6", fontSize: 10 }}
+              tick={{ fill: "#8FA19D", fontSize: 10 }}
               domain={[0, 30000]}
               ticks={[0, 10000, 20000, 30000]}
               tickFormatter={(v: number) => (v === 0 ? "0" : `USD ${v / 1000}K`)}
@@ -328,14 +328,14 @@ function TrendCard() {
               content={({ active, payload, label }) => {
                 if (!active || !payload?.length) return null;
                 return (
-                  <div className="rounded-lg border border-white/20 bg-[#0B1730]/95 px-3 py-2 text-white shadow-xl backdrop-blur-md text-[11px]">
+                  <div className="rounded-lg border border-white/20 bg-[#082F27]/95 px-3 py-2 text-white shadow-xl backdrop-blur-md text-[11px]">
                     <p className="font-semibold text-white/90 mb-1 border-b border-white/10 pb-0.5">{label} 2026</p>
                     <div className="flex items-center justify-between gap-3 text-gold-400">
-                      <span className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-[#C8902F]" /> Flights:</span>
+                      <span className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-[#02634E]" /> Flights:</span>
                       <span className="font-bold text-white">USD {payload[0]?.value?.toLocaleString()}</span>
                     </div>
-                    <div className="flex items-center justify-between gap-3 text-blue-400 mt-0.5">
-                      <span className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-[#1E88E5]" /> Hotels:</span>
+                    <div className="flex items-center justify-between gap-3 text-emerald-300 mt-0.5">
+                      <span className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-[#D98F35]" /> Hotels:</span>
                       <span className="font-bold text-white">USD {payload[1]?.value?.toLocaleString()}</span>
                     </div>
                   </div>
@@ -345,21 +345,21 @@ function TrendCard() {
             <Area
               type="linear"
               dataKey="flights"
-              stroke="#C8902F"
+              stroke="#02634E"
               strokeWidth={2}
               fill="url(#fill-gold)"
-              dot={{ r: 2.5, fill: "#C8902F", strokeWidth: 0 }}
-              activeDot={{ r: 4.5, stroke: "#FFFFFF", strokeWidth: 2, fill: "#C8902F" }}
+              dot={{ r: 2.5, fill: "#02634E", strokeWidth: 0 }}
+              activeDot={{ r: 4.5, stroke: "#FFFFFF", strokeWidth: 2, fill: "#02634E" }}
               isAnimationActive={false}
             />
             <Area
               type="linear"
               dataKey="hotels"
-              stroke="#1E88E5"
+              stroke="#D98F35"
               strokeWidth={2}
               fill="url(#fill-blue)"
-              dot={{ r: 2.5, fill: "#1E88E5", strokeWidth: 0 }}
-              activeDot={{ r: 4.5, stroke: "#FFFFFF", strokeWidth: 2, fill: "#1E88E5" }}
+              dot={{ r: 2.5, fill: "#D98F35", strokeWidth: 0 }}
+              activeDot={{ r: 4.5, stroke: "#FFFFFF", strokeWidth: 2, fill: "#D98F35" }}
               isAnimationActive={false}
             />
           </AreaChart>
@@ -438,7 +438,7 @@ function BreakdownCard() {
                   if (!active || !payload?.length) return null;
                   const d = payload[0];
                   return (
-                    <div className="rounded-lg border border-white/20 bg-[#0B1730]/95 px-2.5 py-1.5 text-white shadow-xl backdrop-blur-md text-[11px]">
+                    <div className="rounded-lg border border-white/20 bg-[#082F27]/95 px-2.5 py-1.5 text-white shadow-xl backdrop-blur-md text-[11px]">
                       <span className="font-semibold text-white/90">{d.name}: </span>
                       <span className="font-bold text-gold-400">USD {d.value?.toLocaleString()}</span>
                     </div>
@@ -491,7 +491,7 @@ function BookingsCard() {
               className={cn(
                 "rounded px-2 2xl:px-2.5 py-0.5 font-medium transition-colors",
                 tab === "all"
-                  ? "bg-[#FDF8EF] border border-[#C9963B] text-[#8A5A12] font-semibold shadow-2xs"
+                  ? "bg-[#EAF4F0] border border-[#02634E] text-[#014536] font-semibold shadow-2xs"
                   : "bg-muted text-secondary-foreground hover:text-foreground",
               )}
             >
@@ -502,7 +502,7 @@ function BookingsCard() {
               className={cn(
                 "rounded px-2 2xl:px-2.5 py-0.5 font-medium transition-colors",
                 tab === "flights"
-                  ? "bg-[#FDF8EF] border border-[#C9963B] text-[#8A5A12] font-semibold shadow-2xs"
+                  ? "bg-[#EAF4F0] border border-[#02634E] text-[#014536] font-semibold shadow-2xs"
                   : "bg-muted text-secondary-foreground hover:text-foreground",
               )}
             >
@@ -513,7 +513,7 @@ function BookingsCard() {
               className={cn(
                 "rounded px-2 2xl:px-2.5 py-0.5 font-medium transition-colors",
                 tab === "hotels"
-                  ? "bg-[#FDF8EF] border border-[#C9963B] text-[#8A5A12] font-semibold shadow-2xs"
+                  ? "bg-[#EAF4F0] border border-[#02634E] text-[#014536] font-semibold shadow-2xs"
                   : "bg-muted text-secondary-foreground hover:text-foreground",
               )}
             >
@@ -547,7 +547,7 @@ function BookingsCard() {
                 <td className="py-1.5 px-2 whitespace-nowrap font-medium text-foreground">{b.id}</td>
                 <td className="py-1.5 px-2 whitespace-nowrap">
                   <span className="flex items-center gap-1.5 text-secondary-foreground">
-                    {b.type === "Flight" ? <Plane className="size-3 text-[#B8842F]" /> : <Building2 className="size-3 text-[#B8842F]" />}
+                    {b.type === "Flight" ? <Plane className="size-3 text-[#02634E]" /> : <Building2 className="size-3 text-[#02634E]" />}
                     {b.type}
                   </span>
                 </td>
@@ -564,7 +564,7 @@ function BookingsCard() {
                         "size-1.5 rounded-full shrink-0",
                         b.status === "Confirmed" && "bg-[#1FA45B] shadow-xs shadow-emerald-500/50",
                         b.status === "Pending Approval" && "bg-[#F08A24] shadow-xs shadow-orange-500/50",
-                        b.status === "On Hold" && "bg-[#8C94A6]",
+                        b.status === "On Hold" && "bg-[#90A29E]",
                       )}
                     />
                     <span
@@ -572,7 +572,7 @@ function BookingsCard() {
                         "font-medium whitespace-nowrap text-[10px] 2xl:text-[10.5px]",
                         b.status === "Confirmed" && "text-[#1FA45B]",
                         b.status === "Pending Approval" && "text-[#F08A24]",
-                        b.status === "On Hold" && "text-[#8C94A6]",
+                        b.status === "On Hold" && "text-[#90A29E]",
                       )}
                     >
                       {b.status}
@@ -653,7 +653,7 @@ function TopDestinationsCard() {
       </div>
       <ul className="space-y-0.5">
         {topDestinations.map((d) => (
-          <li key={d.city} className="group/item flex items-center gap-1.5 py-0.5 px-1 rounded-md transition-colors hover:bg-[#FDF8EF]/80">
+          <li key={d.city} className="group/item flex items-center gap-1.5 py-0.5 px-1 rounded-md transition-colors hover:bg-[#EAF4F0]/80">
             <img
               src={d.image}
               alt=""
@@ -665,7 +665,7 @@ function TopDestinationsCard() {
             </span>
             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted shadow-inner">
               <span
-                className="block h-full rounded-full bg-gradient-to-r from-[#DFB268] to-[#C9963B] transition-all duration-300 group-hover/item:from-[#E8C27E] group-hover/item:to-[#D4A35C]"
+                className="block h-full rounded-full bg-gradient-to-r from-[#2F8A72] to-[#02634E] transition-all duration-300 group-hover/item:from-[#8FC1B0] group-hover/item:to-[#2F8A72]"
                 style={{ width: `${(d.count / max) * 100}%` }}
               />
             </span>
@@ -711,7 +711,7 @@ function CalendarCard() {
                 className={cn(
                   "mx-auto flex size-5 2xl:size-5.5 items-center justify-center rounded-full text-[10px] 2xl:text-[10.5px] transition-all duration-150 cursor-pointer",
                   today
-                    ? "bg-gradient-to-br from-[#C9963B] to-[#A8741A] font-bold text-white shadow-xs shadow-gold-500/40 hover:scale-105"
+                    ? "bg-gradient-to-br from-[#02634E] to-[#014536] font-bold text-white shadow-xs shadow-gold-500/40 hover:scale-105"
                     : "hover:bg-gold-50 hover:text-gold-800 text-foreground",
                 )}
               >
@@ -721,7 +721,7 @@ function CalendarCard() {
                 <span
                   className={cn(
                     "absolute bottom-0 left-1/2 size-1 -translate-x-1/2 rounded-full",
-                    dot === "gold" ? "bg-[#C9963B] shadow-xs shadow-amber-500/50" : "bg-[#1E88E5] shadow-xs shadow-blue-500/50",
+                    dot === "gold" ? "bg-[#02634E] shadow-xs shadow-emerald-800/50" : "bg-[#D98F35] shadow-xs shadow-amber-500/50",
                   )}
                 />
               ) : null}
@@ -745,9 +745,9 @@ function UpcomingTripsCard() {
           <li key={trip.title}>
             <Link
               to="/trips"
-              className="group flex w-full items-center gap-2 rounded-lg p-1 text-left border border-transparent transition-all duration-200 hover:bg-[#FDF8EF] hover:border-[#F2DFBA]/60"
+              className="group flex w-full items-center gap-2 rounded-lg p-1 text-left border border-transparent transition-all duration-200 hover:bg-[#EAF4F0] hover:border-[#C6E0D6]/60"
             >
-              <span className="flex size-6.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FEF8ED] to-[#FDF1D8] text-[#B8842F] border border-[#FBE6C4]/60 shadow-2xs transition-transform duration-200 group-hover:scale-105">
+              <span className="flex size-6.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#EAF4F0] to-[#EAF4F0] text-[#02634E] border border-[#C6E0D6]/60 shadow-2xs transition-transform duration-200 group-hover:scale-105">
                 {trip.kind === "flight" ? <Plane className="size-3" /> : <Building2 className="size-3" />}
               </span>
               <span className="min-w-0 flex-1">
@@ -771,7 +771,7 @@ function UpdatesCard() {
     <Card className="p-2.5 2xl:p-3">
       <div className="mb-1.5 flex items-center justify-between">
         <h2 className="flex items-center gap-1.5 text-[12.5px] 2xl:text-[13.5px] font-bold text-foreground">
-          <Bell className="size-3.5 text-[#C9963B] fill-[#C9963B]" />
+          <Bell className="size-3.5 text-[#02634E] fill-[#02634E]" />
           Important Updates
         </h2>
         <ViewAllLink to="/notifications" />
@@ -781,8 +781,8 @@ function UpdatesCard() {
           const Icon = updateIcons[u.icon];
           const tone =
             u.icon === "doc"
-              ? "bg-[#EAF2FD] text-[#1E88E5] border border-blue-200/50"
-              : "bg-gradient-to-br from-[#FEF8ED] to-[#FDF1D8] text-[#B8842F] border border-[#FBE6C4]/60";
+              ? "bg-[#FCF1E3] text-[#D98F35] border border-amber-200/50"
+              : "bg-gradient-to-br from-[#EAF4F0] to-[#EAF4F0] text-[#02634E] border border-[#C6E0D6]/60";
           return (
             <li key={u.title} className="group flex gap-2 p-1 rounded-lg transition-colors hover:bg-muted/40">
               <span className={cn("flex size-6.5 shrink-0 items-center justify-center rounded-full shadow-2xs transition-transform duration-200 group-hover:scale-105", tone)}>
@@ -811,12 +811,12 @@ function DashboardPage() {
       <Sidebar />
 
       <div className="flex flex-1 min-w-0 flex-col lg:flex-row gap-2.5 p-2.5 xl:gap-3 xl:p-3">
-        <main className="flex flex-1 min-w-0 flex-col gap-2.5 xl:gap-3">
+        <main className="stagger flex flex-1 min-w-0 flex-col gap-2.5 xl:gap-3">
           {/* Top Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 flex-1 max-w-[480px]">
               <Link to="/dashboard" className="lg:hidden">
-                <Logo width={110} />
+                <Logo width={72} />
               </Link>
               <div className="flex h-8.5 w-full items-center gap-2 rounded-lg bg-card px-3 border border-border/70 shadow-xs transition-all duration-200 focus-within:border-gold-500/80 focus-within:ring-2 focus-within:ring-gold-500/15 focus-within:shadow-sm">
                 <Search className="size-3.5 text-muted-foreground shrink-0" />

@@ -1,6 +1,6 @@
-# TravGenie — Corporate Business Travel
+# nook — Your Private Escape
 
-TravGenie is an enterprise corporate travel platform for booking policy-compliant flights and hotels with negotiated company fares, travel policy approvals, and spend tracking.
+nook is an enterprise corporate travel platform for booking policy-compliant flights and hotels with negotiated company fares, travel policy approvals, and spend tracking.
 
 ## Tech Stack
 

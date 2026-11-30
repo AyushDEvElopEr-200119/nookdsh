@@ -23,13 +23,13 @@ import {
 export const Route = createFileRoute("/flights/book")({
   head: () => ({
     meta: [
-      { title: "Flight Booking — Traveller Details | TravGenie" },
+      { title: "Flight Booking — Traveller Details | nook" },
       {
         name: "description",
         content:
           "Review your Oman Air Muscat–Dubai itinerary, enter traveller details and confirm the in-policy fare of USD 254.40.",
       },
-      { property: "og:title", content: "Flight Booking | TravGenie" },
+      { property: "og:title", content: "Flight Booking | nook" },
       {
         property: "og:description",
         content: "Confirm flight details and traveller information in four steps.",
@@ -128,7 +128,7 @@ function FlightBookPage() {
     <div className="min-h-screen bg-background">
       <TopNav active="flight" user={{ initials: "RP", name: "Richard" }} />
 
-      <div className="mx-auto max-w-[1340px] px-4 pb-10">
+      <div className="stagger mx-auto max-w-[1340px] px-4 pb-10">
         <Stepper
           current={1}
           steps={[

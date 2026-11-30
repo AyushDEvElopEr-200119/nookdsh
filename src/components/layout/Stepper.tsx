@@ -18,7 +18,7 @@ export function Stepper({
               <span
                 className={cn(
                   "flex size-7 items-center justify-center rounded-full text-[13px] font-semibold text-white",
-                  active ? "bg-gold-600" : "bg-[#C3C9D4]",
+                  active ? "bg-gold-600" : "bg-[#C5D2C5]",
                 )}
               >
                 {i + 1}

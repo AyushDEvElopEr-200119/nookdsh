@@ -34,7 +34,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/notifications")({
   head: () => ({
     meta: [
-      { title: "Notifications | TravGenie — Corporate Business Travel" },
+      { title: "Notifications | nook — Your Private Escape" },
       {
         name: "description",
         content: "Stay updated on your flight schedules, approval requests, hotel confirmations, and corporate policy changes.",
@@ -72,7 +72,7 @@ const initialAllNotifications: FullNotificationItem[] = [
     id: "notif-1",
     category: "approvals",
     title: "Approval Required",
-    message: "Your flight booking TG264876 to Bangalore requires manager sign-off because it exceeds the standard domestic budget limit.",
+    message: "Your flight booking NK264876 to Bangalore requires manager sign-off because it exceeds the standard domestic budget limit.",
     time: "10 mins ago",
     group: "Today",
     unread: true,
@@ -83,7 +83,7 @@ const initialAllNotifications: FullNotificationItem[] = [
     link: "/trips",
     details: {
       description: "Flight reservation for MCT → BLR on 03 Dec 2026 with Air India AI972 ($680). Awaiting approval from Finance Manager.",
-      referenceCode: "TG264876",
+      referenceCode: "NK264876",
       date: "03 Dec 2026",
     },
   },
@@ -95,14 +95,14 @@ const initialAllNotifications: FullNotificationItem[] = [
     time: "1 hour ago",
     group: "Today",
     unread: true,
-    iconBg: "bg-[#EAF2FD]",
-    iconColor: "text-[#1E88E5]",
+    iconBg: "bg-[#F1F6F3]",
+    iconColor: "text-[#02634E]",
     icon: Plane,
     actionLabel: "View Itinerary",
     link: "/trips",
     details: {
       description: "Departure updated from 09:45 AM to 10:00 AM from Muscat International Airport (MCT) Terminal 1, Gate B14.",
-      referenceCode: "TG264875",
+      referenceCode: "NK264875",
       date: "12 Nov 2026",
     },
   },
@@ -133,8 +133,8 @@ const initialAllNotifications: FullNotificationItem[] = [
     time: "1 day ago",
     group: "Yesterday",
     unread: false,
-    iconBg: "bg-[#FEF8ED]",
-    iconColor: "text-[#BC8732]",
+    iconBg: "bg-[#EAF4F0]",
+    iconColor: "text-[#02634E]",
     icon: FileText,
     actionLabel: "Read Policy",
     link: "/policies",
@@ -151,8 +151,8 @@ const initialAllNotifications: FullNotificationItem[] = [
     time: "2 days ago",
     group: "Earlier This Week",
     unread: false,
-    iconBg: "bg-[#EEF2F6]",
-    iconColor: "text-[#5B6478]",
+    iconBg: "bg-[#F0F4F2]",
+    iconColor: "text-[#60736E]",
     icon: Info,
     actionLabel: "Explore Hotels",
     link: "/hotels",
@@ -169,8 +169,8 @@ const initialAllNotifications: FullNotificationItem[] = [
     time: "4 days ago",
     group: "Earlier This Week",
     unread: false,
-    iconBg: "bg-[#F3F5F9]",
-    iconColor: "text-[#475569]",
+    iconBg: "bg-[#F4F8F6]",
+    iconColor: "text-[#50605C]",
     icon: Lock,
     actionLabel: "Security Settings",
     link: "/profile",
@@ -229,35 +229,35 @@ export function NotificationsCenterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F4F0] font-sans antialiased text-[#0D1B3E]">
+    <div className="min-h-screen bg-[#F8F7F3] font-sans antialiased text-[#14221E]">
       {/* 1. TOP NAVBAR */}
-      <header className="sticky top-0 z-40 bg-white border-b border-[#EBE7DF]/80 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+      <header className="sticky top-0 z-40 bg-white border-b border-[#C6E0D6]/80 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
         <div className="mx-auto flex max-w-[1340px] items-center justify-between px-4 sm:px-6 h-[72px]">
           {/* Logo */}
           <Link
             to="/dashboard"
             search={{ variant: "A" }}
-            aria-label="TravGenie home"
+            aria-label="nook home"
             className="transition-opacity hover:opacity-90"
           >
-            <Logo width={155} />
+            <Logo width={96} />
           </Link>
 
           {/* Top Right Utilities */}
           <div className="flex items-center gap-5 sm:gap-7">
             <Link
               to="/policies"
-              className="hidden md:flex items-center gap-2 text-[14.5px] font-medium text-[#0D1B3E] transition-colors hover:text-[#C9963B]"
+              className="hidden md:flex items-center gap-2 text-[14.5px] font-medium text-[#14221E] transition-colors hover:text-[#02634E]"
             >
-              <ShieldCheck className="size-[19px] text-[#0D1B3E]" />
+              <ShieldCheck className="size-[19px] text-[#14221E]" />
               <span>Corporate Policies</span>
             </Link>
 
             <Link
               to="/trips"
-              className="flex items-center gap-2 text-[14.5px] font-medium text-[#0D1B3E] transition-colors hover:text-[#C9963B]"
+              className="flex items-center gap-2 text-[14.5px] font-medium text-[#14221E] transition-colors hover:text-[#02634E]"
             >
-              <TicketCheck className="size-[19px] text-[#0D1B3E]" />
+              <TicketCheck className="size-[19px] text-[#14221E]" />
               <span>My Trips</span>
             </Link>
 
@@ -270,43 +270,43 @@ export function NotificationsCenterPage() {
         </div>
 
         {/* Centered Service Tab Navigation Notch */}
-        <div className="relative border-t border-[#F2EEE6] bg-[#FCFBF8]/90 backdrop-blur-xs">
+        <div className="relative border-t border-[#EAF4F0] bg-[#FCFBF8]/90 backdrop-blur-xs">
           <div className="mx-auto flex max-w-[1340px] items-center justify-center overflow-x-auto no-scrollbar py-2 px-4">
-            <div className="flex items-center gap-6 sm:gap-10 text-[14px] font-medium text-[#1E293B]">
+            <div className="flex items-center gap-6 sm:gap-10 text-[14px] font-medium text-[#10241F]">
               <Link
                 to="/flights"
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all"
+                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all"
               >
                 <Plane className="size-4 -rotate-45" />
                 <span>Flight</span>
               </Link>
               <Link
                 to="/hotels"
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all"
+                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all"
               >
                 <Hotel className="size-4" />
                 <span>Hotel</span>
               </Link>
               <button
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all text-[#475569]"
+                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
               >
                 <TramFront className="size-4" />
                 <span>Train</span>
               </button>
               <button
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all text-[#475569]"
+                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
               >
                 <Bus className="size-4" />
                 <span>Bus</span>
               </button>
               <button
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all text-[#475569]"
+                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
               >
                 <Car className="size-4" />
                 <span>Car</span>
               </button>
               <button
-                className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all text-[#475569]"
+                className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
               >
                 <MoreHorizontal className="size-4" />
                 <span>More</span>
@@ -317,21 +317,21 @@ export function NotificationsCenterPage() {
       </header>
 
       {/* 2. MAIN NOTIFICATIONS CENTER */}
-      <main className="mx-auto max-w-[1080px] px-4 sm:px-6 py-8 sm:py-10">
+      <main className="rise mx-auto max-w-[1080px] px-4 sm:px-6 py-8 sm:py-10">
         {/* Title & Controls Bar */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-[#EBE7DF]">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-[#C6E0D6]">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-[28px] sm:text-[32px] font-bold text-[#0D1B3E] tracking-tight">
+              <h1 className="text-[28px] sm:text-[32px] font-bold text-[#14221E] tracking-tight">
                 Notifications Center
               </h1>
               {unreadCount > 0 && (
-                <span className="flex items-center justify-center rounded-full bg-[#E5382E] px-2.5 py-0.5 text-[12px] font-bold text-white shadow-2xs">
+                <span className="flex items-center justify-center rounded-full bg-[#DA383A] px-2.5 py-0.5 text-[12px] font-bold text-white shadow-2xs">
                   {unreadCount} Unread
                 </span>
               )}
             </div>
-            <p className="mt-1 text-[14px] sm:text-[15px] text-[#5B6478]">
+            <p className="mt-1 text-[14px] sm:text-[15px] text-[#60736E]">
               Stay updated on flight changes, approvals, vouchers, and corporate policies.
             </p>
           </div>
@@ -341,9 +341,9 @@ export function NotificationsCenterPage() {
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4A354] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#8A5A12] shadow-2xs transition-all hover:bg-[#FEF8EE] active:scale-98 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#2F8A72] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#014536] shadow-2xs transition-all hover:bg-[#EAF4F0] active:scale-98 cursor-pointer"
               >
-                <CheckCheck className="size-4 text-[#8A5A12]" />
+                <CheckCheck className="size-4 text-[#014536]" />
                 <span>Mark all as read</span>
               </button>
             )}
@@ -354,8 +354,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-[13.5px] font-semibold transition-all cursor-pointer",
                 onlyUnread
-                  ? "bg-[#0D1B3E] text-white shadow-xs"
-                  : "bg-white border border-[#EDE8E1] text-[#5B6478] hover:bg-[#FAF8F5]",
+                  ? "bg-[#14221E] text-white shadow-xs"
+                  : "bg-white border border-[#EAF4F0] text-[#60736E] hover:bg-[#FAF8F5]",
               )}
             >
               <Filter className="size-3.5" />
@@ -373,8 +373,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "rounded-xl px-4 py-2 text-[13.5px] sm:text-[14px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "all"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-white border border-[#EDE8E1] font-medium text-[#5B6478] hover:bg-[#FAF8F5]",
+                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
+                  : "bg-white border border-[#EAF4F0] font-medium text-[#60736E] hover:bg-[#FAF8F5]",
               )}
             >
               All ({notifications.length})
@@ -385,8 +385,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "rounded-xl px-4 py-2 text-[13.5px] sm:text-[14px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "travel"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-white border border-[#EDE8E1] font-medium text-[#5B6478] hover:bg-[#FAF8F5]",
+                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
+                  : "bg-white border border-[#EAF4F0] font-medium text-[#60736E] hover:bg-[#FAF8F5]",
               )}
             >
               Travel ({travelCount})
@@ -397,8 +397,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "rounded-xl px-4 py-2 text-[13.5px] sm:text-[14px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "approvals"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-white border border-[#EDE8E1] font-medium text-[#5B6478] hover:bg-[#FAF8F5]",
+                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
+                  : "bg-white border border-[#EAF4F0] font-medium text-[#60736E] hover:bg-[#FAF8F5]",
               )}
             >
               Approvals ({approvalsCount})
@@ -409,8 +409,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "rounded-xl px-4 py-2 text-[13.5px] sm:text-[14px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "policy"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-white border border-[#EDE8E1] font-medium text-[#5B6478] hover:bg-[#FAF8F5]",
+                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
+                  : "bg-white border border-[#EAF4F0] font-medium text-[#60736E] hover:bg-[#FAF8F5]",
               )}
             >
               Policy ({policyCount})
@@ -421,8 +421,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "rounded-xl px-4 py-2 text-[13.5px] sm:text-[14px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "system"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-white border border-[#EDE8E1] font-medium text-[#5B6478] hover:bg-[#FAF8F5]",
+                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
+                  : "bg-white border border-[#EAF4F0] font-medium text-[#60736E] hover:bg-[#FAF8F5]",
               )}
             >
               System ({systemCount})
@@ -431,13 +431,13 @@ export function NotificationsCenterPage() {
 
           {/* Quick Search */}
           <div className="relative w-full md:w-[260px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#8A93A6]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#8FA19D]" />
             <input
               type="text"
               placeholder="Search notifications..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-[#EDE8E1] bg-white pl-9 pr-3.5 py-2 text-[13.5px] text-[#0D1B3E] outline-none placeholder:text-[#8A93A6] focus:border-[#BC8732] shadow-2xs"
+              className="w-full rounded-xl border border-[#EAF4F0] bg-white pl-9 pr-3.5 py-2 text-[13.5px] text-[#14221E] outline-none placeholder:text-[#8FA19D] focus:border-[#02634E] shadow-2xs"
             />
           </div>
         </div>
@@ -445,10 +445,10 @@ export function NotificationsCenterPage() {
         {/* 3. GROUPED NOTIFICATIONS LIST */}
         <div className="mt-6 space-y-7">
           {filtered.length === 0 ? (
-            <div className="rounded-2xl border border-[#EDE8E1] bg-white p-12 text-center shadow-xs">
-              <Bell className="mx-auto size-10 text-[#C8CBD3]" />
-              <h3 className="mt-3 text-[16px] font-bold text-[#0D1B3E]">No notifications found</h3>
-              <p className="mt-1 text-[13.5px] text-[#5B6478]">
+            <div className="rounded-2xl border border-[#EAF4F0] bg-white p-12 text-center shadow-xs">
+              <Bell className="mx-auto size-10 text-[#C8D3C8]" />
+              <h3 className="mt-3 text-[16px] font-bold text-[#14221E]">No notifications found</h3>
+              <p className="mt-1 text-[13.5px] text-[#60736E]">
                 {onlyUnread
                   ? "You have no unread notifications right now."
                   : "Try clearing your search query or switching tabs."}
@@ -462,12 +462,12 @@ export function NotificationsCenterPage() {
               return (
                 <div key={grp} className="space-y-3">
                   {/* Group Header */}
-                  <h3 className="text-[13px] font-bold uppercase tracking-wider text-[#8A93A6] px-1">
+                  <h3 className="text-[13px] font-bold uppercase tracking-wider text-[#8FA19D] px-1">
                     {grp}
                   </h3>
 
                   {/* Group Items Card */}
-                  <div className="rounded-2xl border border-[#EDE8E1] bg-white shadow-[0_4px_20px_rgba(13,27,62,0.04)] divide-y divide-[#F0ECE4] overflow-hidden">
+                  <div className="rounded-2xl border border-[#EAF4F0] bg-white shadow-[0_4px_20px_rgba(16,36,31,0.04)] divide-y divide-[#EAF4F0] overflow-hidden">
                     {grpItems.map((item) => {
                       const ItemIcon = item.icon;
                       return (
@@ -496,21 +496,21 @@ export function NotificationsCenterPage() {
                           {/* Message Body */}
                           <div className="flex-1 min-w-0 pr-2">
                             <div className="flex items-baseline gap-2">
-                              <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[#0D1B3E] group-hover:text-[#8A5A12] transition-colors truncate">
+                              <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[#14221E] group-hover:text-[#014536] transition-colors truncate">
                                 {item.title}
                               </h4>
                               {item.unread && (
-                                <span className="size-2 rounded-full bg-[#E5382E] shrink-0" />
+                                <span className="size-2 rounded-full bg-[#DA383A] shrink-0" />
                               )}
                             </div>
-                            <p className="mt-1 text-[13px] sm:text-[13.5px] text-[#5B6478] leading-relaxed">
+                            <p className="mt-1 text-[13px] sm:text-[13.5px] text-[#60736E] leading-relaxed">
                               {item.message}
                             </p>
 
                             {/* Direct Action Link if any */}
                             {item.actionLabel && (
                               <div className="mt-2.5">
-                                <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#BC8732] group-hover:text-[#8A5A12] transition-colors">
+                                <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#02634E] group-hover:text-[#014536] transition-colors">
                                   <span>{item.actionLabel}</span>
                                   <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
                                 </span>
@@ -520,18 +520,18 @@ export function NotificationsCenterPage() {
 
                           {/* Meta & Delete Button */}
                           <div className="flex flex-col items-end gap-2 shrink-0 pt-0.5">
-                            <span className="text-[12px] text-[#8A93A6] whitespace-nowrap">
+                            <span className="text-[12px] text-[#8FA19D] whitespace-nowrap">
                               {item.time}
                             </span>
                             <div className="flex items-center gap-2">
                               <button
                                 onClick={(e) => deleteNotification(item.id, e)}
                                 title="Dismiss notification"
-                                className="opacity-0 group-hover:opacity-100 p-1 rounded-lg text-[#8A93A6] hover:bg-[#F3F5F8] hover:text-[#DC2626] transition-all"
+                                className="opacity-0 group-hover:opacity-100 p-1 rounded-lg text-[#8FA19D] hover:bg-[#F4F7F5] hover:text-[#DA383A] transition-all"
                               >
                                 <Trash2 className="size-3.5" />
                               </button>
-                              <ChevronRight className="size-4 text-[#8A93A6] group-hover:text-[#0D1B3E] group-hover:translate-x-0.5 transition-all" />
+                              <ChevronRight className="size-4 text-[#8FA19D] group-hover:text-[#14221E] group-hover:translate-x-0.5 transition-all" />
                             </div>
                           </div>
                         </div>
@@ -548,16 +548,16 @@ export function NotificationsCenterPage() {
       {/* 4. MODAL: DETAILED NOTIFICATION VIEWER */}
       {selectedNotif && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl border border-[#EDE8E1] animate-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-lg rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl border border-[#EAF4F0] animate-in zoom-in-95 duration-200">
             <button
               onClick={() => setSelectedNotif(null)}
-              className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-[#F3F5F8] text-[#5B6478] hover:bg-[#E6EAF0] transition-colors"
+              className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-[#F4F7F5] text-[#60736E] hover:bg-[#E7EFEB] transition-colors"
             >
               <X className="size-4" />
             </button>
 
             {/* Header */}
-            <div className="flex items-center gap-3.5 pb-4 border-b border-[#F0ECE4]">
+            <div className="flex items-center gap-3.5 pb-4 border-b border-[#EAF4F0]">
               <div
                 className={cn(
                   "flex size-12 shrink-0 items-center justify-center rounded-2xl",
@@ -568,26 +568,26 @@ export function NotificationsCenterPage() {
                 <selectedNotif.icon className="size-6" />
               </div>
               <div>
-                <h3 className="text-[18px] font-bold text-[#0D1B3E]">{selectedNotif.title}</h3>
-                <span className="text-[12.5px] text-[#8A93A6]">{selectedNotif.time}</span>
+                <h3 className="text-[18px] font-bold text-[#14221E]">{selectedNotif.title}</h3>
+                <span className="text-[12.5px] text-[#8FA19D]">{selectedNotif.time}</span>
               </div>
             </div>
 
             {/* Body */}
             <div className="mt-5 space-y-4 text-[13.5px]">
-              <p className="leading-relaxed text-[#5B6478]">{selectedNotif.message}</p>
+              <p className="leading-relaxed text-[#60736E]">{selectedNotif.message}</p>
 
               {selectedNotif.details && (
-                <div className="rounded-xl bg-[#FAF8F5] p-4 border border-[#ECE6DC] space-y-2">
-                  <span className="text-[11.5px] font-bold uppercase tracking-wider text-[#8A5A12] block">
+                <div className="rounded-xl bg-[#FAF8F5] p-4 border border-[#C6E0D6] space-y-2">
+                  <span className="text-[11.5px] font-bold uppercase tracking-wider text-[#014536] block">
                     Event Particulars
                   </span>
-                  <p className="text-[#0D1B3E] font-medium leading-relaxed">
+                  <p className="text-[#14221E] font-medium leading-relaxed">
                     {selectedNotif.details.description}
                   </p>
                   {selectedNotif.details.referenceCode && (
-                    <div className="pt-1 text-[12px] text-[#5B6478]">
-                      Reference Code: <strong className="text-[#0D1B3E]">{selectedNotif.details.referenceCode}</strong>
+                    <div className="pt-1 text-[12px] text-[#60736E]">
+                      Reference Code: <strong className="text-[#14221E]">{selectedNotif.details.referenceCode}</strong>
                     </div>
                   )}
                 </div>
@@ -597,7 +597,7 @@ export function NotificationsCenterPage() {
               <div className="pt-2 flex gap-3">
                 <button
                   onClick={() => setSelectedNotif(null)}
-                  className="flex-1 rounded-xl border border-[#D9CFBE] bg-white py-2.5 font-semibold text-[#5B6478] hover:bg-[#F8F6F2] transition-colors"
+                  className="flex-1 rounded-xl border border-[#8FC1B0] bg-white py-2.5 font-semibold text-[#60736E] hover:bg-[#F8F6F2] transition-colors"
                 >
                   Dismiss
                 </button>
@@ -608,7 +608,7 @@ export function NotificationsCenterPage() {
                       setSelectedNotif(null);
                       navigate({ to: dest as any });
                     }}
-                    className="flex-1 rounded-xl bg-[#BC8732] py-2.5 font-semibold text-white shadow-xs hover:bg-[#A37123] transition-colors inline-flex items-center justify-center gap-1.5"
+                    className="flex-1 rounded-xl bg-[#02634E] py-2.5 font-semibold text-white shadow-xs hover:bg-[#014536] transition-colors inline-flex items-center justify-center gap-1.5"
                   >
                     <span>{selectedNotif.actionLabel || "View Page"}</span>
                     <ArrowRight className="size-4" />

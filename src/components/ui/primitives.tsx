@@ -28,6 +28,7 @@ export function Button({
       className={cn(
         "inline-flex items-center justify-center gap-2 font-semibold transition-[filter,transform,box-shadow,background-color] duration-150 ease-out",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500",
+        "[&>svg:last-child]:transition-[translate] [&>svg:last-child]:duration-200 enabled:hover:[&>svg:last-child]:translate-x-1",
         "disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none",
         size === "lg" && "h-[52px] rounded-xl px-7 text-base",
         size === "md" && "h-[46px] rounded-md px-5 text-[15px]",
@@ -82,7 +83,7 @@ export function TextInput({
       className={cn(
         "flex h-12 items-center gap-3 rounded-md border bg-card px-4 transition-shadow duration-150",
         invalid ? "border-destructive" : "border-border",
-        "focus-within:border-gold-500 focus-within:shadow-[0_0_0_3px_rgba(201,150,59,0.2)]",
+        "focus-within:border-gold-500 focus-within:shadow-[0_0_0_3px_rgba(2,99,78,0.2)]",
         className,
       )}
     >
@@ -132,7 +133,7 @@ export function FormInput({
       className={cn(
         "h-[46px] w-full rounded-md border bg-card px-3.5 text-[15px] outline-none transition-shadow duration-150",
         invalid ? "border-destructive" : "border-border",
-        "focus:border-gold-500 focus:shadow-[0_0_0_3px_rgba(201,150,59,0.2)]",
+        "focus:border-gold-500 focus:shadow-[0_0_0_3px_rgba(2,99,78,0.2)]",
         className,
       )}
     />
@@ -149,7 +150,7 @@ export function Select({
       <select
         {...rest}
         className={cn(
-          "h-[46px] w-full appearance-none rounded-md border border-border bg-card pr-9 pl-3.5 text-[15px] outline-none transition-shadow duration-150 focus:border-gold-500 focus:shadow-[0_0_0_3px_rgba(201,150,59,0.2)]",
+          "h-[46px] w-full appearance-none rounded-md border border-border bg-card pr-9 pl-3.5 text-[15px] outline-none transition-shadow duration-150 focus:border-gold-500 focus:shadow-[0_0_0_3px_rgba(2,99,78,0.2)]",
           className,
         )}
       >

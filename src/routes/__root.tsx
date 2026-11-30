@@ -73,14 +73,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "TravGenie — Corporate Business Travel" },
+      { title: "nook — Your Private Escape" },
       {
         name: "description",
         content:
-          "TravGenie is the corporate travel platform for booking policy-compliant flights and hotels with negotiated company fares.",
+          "nook is the corporate travel platform for booking policy-compliant flights and hotels with negotiated company fares.",
       },
       { name: "author", content: "CWS Group of Companies" },
-      { property: "og:title", content: "TravGenie — Corporate Business Travel" },
+      { property: "og:title", content: "nook — Your Private Escape" },
       {
         property: "og:description",
         content: "Book corporate flights and hotels, track spend and stay within travel policy.",
@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },

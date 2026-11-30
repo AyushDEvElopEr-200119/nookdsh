@@ -35,13 +35,13 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/hotels/results")({
   head: () => ({
     meta: [
-      { title: "Dubai Hotels | TravGenie Corporate Travel" },
+      { title: "Dubai Hotels | nook" },
       {
         name: "description",
         content:
           "Company-preferred Dubai hotels for 12–15 Nov 2026 with nightly corporate rates, policy badges and amenities.",
       },
-      { property: "og:title", content: "Dubai Hotels | TravGenie" },
+      { property: "og:title", content: "Dubai Hotels | nook" },
       {
         property: "og:description",
         content: "In-policy Dubai stays from USD 75 per night.",
@@ -150,7 +150,7 @@ function HotelResultsPage() {
     <div className="min-h-screen bg-background">
       <TopNav active="hotel" user={{ initials: "AZ", name: "Azim" }} />
 
-      <div className="mx-auto max-w-[1340px] px-4 py-5">
+      <div className="stagger mx-auto max-w-[1340px] px-4 py-5">
         <Card className="flex flex-wrap items-center gap-6 px-6 py-4">
           <span className="flex items-center gap-3">
             <MapPin className="size-6 text-foreground" />

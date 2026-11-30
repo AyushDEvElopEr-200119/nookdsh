@@ -18,13 +18,13 @@ import { Button, Checkbox, PillTabs } from "@/components/ui/primitives";
 export const Route = createFileRoute("/flights/")({
   head: () => ({
     meta: [
-      { title: "Flight Search | TravGenie Corporate Travel" },
+      { title: "Flight Search | nook" },
       {
         name: "description",
         content:
           "Search corporate flights with negotiated fares, policy checks and flexible booking between Muscat, Dubai and beyond.",
       },
-      { property: "og:title", content: "Flight Search | TravGenie" },
+      { property: "og:title", content: "Flight Search | nook" },
       {
         property: "og:description",
         content: "Business travel made simple: better choices, greater control.",
