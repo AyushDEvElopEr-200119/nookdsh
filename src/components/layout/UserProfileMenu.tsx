@@ -1,11 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import {
-  ChevronDown,
-  User,
-  LogOut,
-  X,
-} from "lucide-react";
+import { ChevronDown, User, LogOut, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface UserProfileMenuProps {
@@ -32,19 +27,14 @@ export function UserProfileMenu({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  // Close dropdown on click outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     }
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    if (isOpen) document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isOpen]);
 
   const handleLogout = () => {
@@ -55,77 +45,72 @@ export function UserProfileMenu({
 
   return (
     <div className={cn("relative inline-block text-left", className)} ref={dropdownRef}>
-      {/* Trigger Button: AZ Azim v */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2.5 p-1 rounded-xl transition-all duration-150 hover:bg-black/5 active:scale-98 cursor-pointer"
+        className={cn(
+          "flex items-center gap-2.5 rounded-full py-1 pr-2.5 pl-1 transition-colors hover:bg-muted",
+          isOpen && "bg-muted",
+        )}
         aria-expanded={isOpen}
         aria-haspopup="true"
         aria-label="User account menu"
       >
-        <span className="flex size-9.5 items-center justify-center rounded-full bg-gradient-to-br from-[#02634E] to-[#014536] text-[14px] font-bold text-white shadow-xs">
+        <span className="flex size-8 items-center justify-center rounded-full bg-navy-solid text-[12px] font-semibold tracking-wide text-white">
           {user.initials}
         </span>
-        <span className="text-[14.5px] font-semibold text-[#14221E]">{user.name}</span>
+        <span className="hidden text-[13.5px] font-semibold text-foreground sm:inline">
+          {user.name}
+        </span>
         <ChevronDown
           className={cn(
-            "size-4 text-[#60736E] transition-transform duration-200",
+            "hidden size-3.5 text-muted-foreground transition-transform duration-200 sm:block",
             isOpen && "rotate-180",
           )}
         />
       </button>
 
-      {/* Dropdown Menu (Image 1) */}
       {isOpen && (
-        <div className="animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 absolute right-0 top-full mt-2 w-[240px] rounded-2xl bg-white p-3 shadow-[0_12px_36px_rgba(16,36,31,0.14)] border border-[#EAF4F0] z-50 animate-in fade-in zoom-in-95 duration-150 origin-top-right">
-          {/* Top User Info Section */}
-          <div className="flex items-center gap-3 px-1 py-1">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#02634E] to-[#014536] text-[15px] font-bold text-white shadow-xs">
+        <div className="animate-in fade-in slide-in-from-top-1 absolute top-full right-0 z-50 mt-3 w-[260px] origin-top-right overflow-hidden rounded-2xl border border-border bg-card shadow-float duration-150">
+          <div className="flex items-center gap-3 bg-surface-tint px-5 py-5">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-navy-solid text-[14px] font-semibold text-white">
               {user.initials}
             </span>
             <div className="min-w-0 flex-1">
-              <h4 className="text-[15px] font-bold text-[#14221E] leading-tight truncate">
+              <h4 className="truncate text-[15px] leading-tight font-semibold text-foreground">
                 {user.name}
               </h4>
-              <p className="text-[12px] text-[#60736E] font-medium leading-tight mt-0.5">
+              <p className="mt-1 text-[12px] leading-tight text-secondary-foreground">
                 {user.empId || "EMP001"}
               </p>
-              <p className="text-[11.5px] text-[#8FA19D] truncate leading-tight mt-0.5">
+              <p className="mt-0.5 truncate text-[12px] leading-tight text-muted-foreground">
                 {user.email || "azim@dcbank.com"}
               </p>
             </div>
           </div>
 
-          <div className="my-2.5 h-px bg-[#EAF4F0]" />
-
-          {/* Menu Items */}
-          <div className="space-y-1">
-            {/* 1. My Profile */}
+          <div className="border-t border-border p-2">
             <Link
               to="/profile"
               onClick={() => setIsOpen(false)}
-              className="group flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-semibold text-[#14221E] transition-all duration-150 hover:bg-[#F4F7F5] cursor-pointer"
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium text-foreground transition-colors hover:bg-muted"
             >
-              <User className="size-4.5 text-[#14221E] transition-transform group-hover:scale-105" />
+              <User className="size-4 text-secondary-foreground" />
               <span>My Profile</span>
             </Link>
-
-            {/* 2. Log Out */}
             <button
               onClick={() => {
                 setIsOpen(false);
                 setIsLogoutModalOpen(true);
               }}
-              className="group flex w-full items-center gap-2.5 rounded-xl bg-[#EAF4F0] px-3 py-2 text-[14px] font-semibold text-[#014536] border border-[#C6E0D6]/60 transition-all duration-150 hover:bg-[#EAF4F0] cursor-pointer"
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium text-foreground transition-colors hover:bg-muted"
             >
-              <LogOut className="size-4.5 text-[#014536] transition-transform group-hover:translate-x-0.5" />
+              <LogOut className="size-4 text-secondary-foreground" />
               <span>Log Out</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* Logout Confirmation Modal (Image 3) */}
       {isLogoutModalOpen && (
         <LogoutConfirmationModal
           onClose={() => setIsLogoutModalOpen(false)}
@@ -136,7 +121,6 @@ export function UserProfileMenu({
   );
 }
 
-/** Logout Confirmation Modal matching Image 3 */
 export function LogoutConfirmationModal({
   onClose,
   onConfirm,
@@ -145,43 +129,37 @@ export function LogoutConfirmationModal({
   onConfirm: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-[400px] rounded-[24px] bg-white p-6 sm:p-7 shadow-[0_20px_60px_rgba(16,36,31,0.22)] border border-[#EAF4F0] text-center animate-in zoom-in-95 duration-200">
-        {/* Top Close 'x' Button */}
+    <div className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-[#082F27]/45 p-4 backdrop-blur-[3px] duration-200">
+      <div className="animate-in zoom-in-95 relative w-full max-w-[400px] rounded-3xl border border-border bg-card p-8 text-center shadow-float duration-200">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 flex size-8 items-center justify-center rounded-full text-[#8FA19D] hover:bg-[#F4F7F5] hover:text-[#14221E] transition-colors"
+          className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           aria-label="Close"
         >
-          <X className="size-4.5" />
+          <X className="size-4" />
         </button>
 
-        {/* Circular Coral / Orange Logout Icon */}
-        <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-[#FEF0EA] border border-[#FDDCD0] shadow-xs">
-          <LogOut className="size-7 text-[#E54D2E] stroke-[2.2]" />
+        <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-[#FDECEC] text-destructive">
+          <LogOut className="size-6" />
         </div>
 
-        {/* Headline */}
-        <h3 className="mt-4 text-[19px] sm:text-[20px] font-bold text-[#14221E] tracking-tight">
+        <h3 className="display mt-5 text-[26px] text-foreground">
           Are you sure you want to log out?
         </h3>
-
-        {/* Subtext */}
-        <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#60736E]">
+        <p className="mt-2 text-[14px] leading-relaxed text-secondary-foreground">
           You will be signed out from your nook account.
         </p>
 
-        {/* Bottom Actions */}
-        <div className="mt-6 flex items-center gap-3">
+        <div className="mt-7 flex items-center gap-3">
           <button
             onClick={onClose}
-            className="flex-1 rounded-xl bg-[#F4F7F5] py-2.5 px-4 text-[14.5px] font-semibold text-[#14221E] hover:bg-[#EDF2F0] transition-colors cursor-pointer"
+            className="h-11 flex-1 rounded-full border border-border text-[14px] font-semibold text-foreground transition-colors hover:bg-muted"
           >
             Cancel
           </button>
           <button
             onClick={onConfirm}
-            className="flex-1 rounded-xl bg-gradient-to-r from-[#02634E] to-[#014536] py-2.5 px-4 text-[14.5px] font-semibold text-white shadow-xs hover:from-[#02634E] hover:to-[#014536] transition-all cursor-pointer"
+            className="h-11 flex-1 rounded-full bg-gold-500 text-[14px] font-semibold text-white transition-colors hover:bg-gold-700"
           >
             Log Out
           </button>
@@ -190,4 +168,3 @@ export function LogoutConfirmationModal({
     </div>
   );
 }
-

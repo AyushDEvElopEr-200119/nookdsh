@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   Bell,
@@ -10,25 +10,14 @@ import {
   Building2,
   FileText,
   Info,
-  CheckCircle2,
   Lock,
   Search,
   Trash2,
   ArrowRight,
-  ExternalLink,
-  ShieldCheck,
-  TicketCheck,
-  TramFront,
-  Bus,
-  Car,
-  MoreHorizontal,
-  Hotel,
-  Calendar,
   X,
 } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
-import { NotificationDropdown } from "@/components/layout/NotificationDropdown";
-import { UserProfileMenu } from "@/components/layout/UserProfileMenu";
+import { AppShell } from "@/components/layout/AppShell";
+import { IconBadge, PageHeader } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/notifications")({
@@ -37,7 +26,8 @@ export const Route = createFileRoute("/notifications")({
       { title: "Notifications | nook — Your Private Escape" },
       {
         name: "description",
-        content: "Stay updated on your flight schedules, approval requests, hotel confirmations, and corporate policy changes.",
+        content:
+          "Stay updated on your flight schedules, approval requests, hotel confirmations, and corporate policy changes.",
       },
     ],
   }),
@@ -54,8 +44,7 @@ interface FullNotificationItem {
   time: string;
   group: "Today" | "Yesterday" | "Earlier This Week";
   unread: boolean;
-  iconBg: string;
-  iconColor: string;
+  tone: "brand" | "sun" | "muted" | "success";
   icon: typeof Bell;
   actionLabel?: string;
   link?: string;
@@ -72,17 +61,18 @@ const initialAllNotifications: FullNotificationItem[] = [
     id: "notif-1",
     category: "approvals",
     title: "Approval Required",
-    message: "Your flight booking NK264876 to Bangalore requires manager sign-off because it exceeds the standard domestic budget limit.",
+    message:
+      "Your flight booking NK264876 to Bangalore requires manager sign-off because it exceeds the standard domestic budget limit.",
     time: "10 mins ago",
     group: "Today",
     unread: true,
-    iconBg: "bg-[#FEF2E6]",
-    iconColor: "text-[#E07A1A]",
+    tone: "sun",
     icon: HandCoins,
     actionLabel: "Review Booking",
     link: "/trips",
     details: {
-      description: "Flight reservation for MCT → BLR on 03 Dec 2026 with Air India AI972 ($680). Awaiting approval from Finance Manager.",
+      description:
+        "Flight reservation for MCT → BLR on 03 Dec 2026 with Air India AI972 ($680). Awaiting approval from Finance Manager.",
       referenceCode: "NK264876",
       date: "03 Dec 2026",
     },
@@ -91,17 +81,18 @@ const initialAllNotifications: FullNotificationItem[] = [
     id: "notif-2",
     category: "travel",
     title: "Flight Schedule Change",
-    message: "Your flight to Dubai (Oman Air WY611) has been rescheduled by 15 minutes. Check updated boarding schedule.",
+    message:
+      "Your flight to Dubai (Oman Air WY611) has been rescheduled by 15 minutes. Check updated boarding schedule.",
     time: "1 hour ago",
     group: "Today",
     unread: true,
-    iconBg: "bg-[#F1F6F3]",
-    iconColor: "text-[#02634E]",
+    tone: "brand",
     icon: Plane,
     actionLabel: "View Itinerary",
     link: "/trips",
     details: {
-      description: "Departure updated from 09:45 AM to 10:00 AM from Muscat International Airport (MCT) Terminal 1, Gate B14.",
+      description:
+        "Departure updated from 09:45 AM to 10:00 AM from Muscat International Airport (MCT) Terminal 1, Gate B14.",
       referenceCode: "NK264875",
       date: "12 Nov 2026",
     },
@@ -110,17 +101,18 @@ const initialAllNotifications: FullNotificationItem[] = [
     id: "notif-3",
     category: "travel",
     title: "Hotel Booking Confirmed",
-    message: "Your corporate hotel reservation at Rove Downtown Dubai has been confirmed with complimentary breakfast and free cancellation.",
+    message:
+      "Your corporate hotel reservation at Rove Downtown Dubai has been confirmed with complimentary breakfast and free cancellation.",
     time: "3 hours ago",
     group: "Today",
     unread: false,
-    iconBg: "bg-[#E7F7ED]",
-    iconColor: "text-[#1FA45B]",
+    tone: "success",
     icon: Building2,
     actionLabel: "View Voucher",
     link: "/trips",
     details: {
-      description: "Check-in: 12 Nov 2026, 2:00 PM. Room: Rover King Room (City View). Confirmation Voucher Code: RD-998241.",
+      description:
+        "Check-in: 12 Nov 2026, 2:00 PM. Room: Rover King Room (City View). Confirmation Voucher Code: RD-998241.",
       referenceCode: "RD-998241",
       date: "12 Nov – 15 Nov 2026",
     },
@@ -129,17 +121,18 @@ const initialAllNotifications: FullNotificationItem[] = [
     id: "notif-4",
     category: "policy",
     title: "Travel Policy Reminder",
-    message: "Advance booking is required for international travel. Please book international sectors at least 14 days in advance.",
+    message:
+      "Advance booking is required for international travel. Please book international sectors at least 14 days in advance.",
     time: "1 day ago",
     group: "Yesterday",
     unread: false,
-    iconBg: "bg-[#EAF4F0]",
-    iconColor: "text-[#02634E]",
+    tone: "brand",
     icon: FileText,
     actionLabel: "Read Policy",
     link: "/policies",
     details: {
-      description: "Bookings created under 7 days before departure now require automated VP approval per Q4 2026 corporate travel policy.",
+      description:
+        "Bookings created under 7 days before departure now require automated VP approval per Q4 2026 corporate travel policy.",
       referenceCode: "POL-ADV-26",
     },
   },
@@ -147,17 +140,18 @@ const initialAllNotifications: FullNotificationItem[] = [
     id: "notif-5",
     category: "policy",
     title: "New Corporate Hotel Rates Effective",
-    message: "New negotiated partner rates for Taj MG Road and Hilton London have been loaded into your corporate booking engine.",
+    message:
+      "New negotiated partner rates for Taj MG Road and Hilton London have been loaded into your corporate booking engine.",
     time: "2 days ago",
     group: "Earlier This Week",
     unread: false,
-    iconBg: "bg-[#F0F4F2]",
-    iconColor: "text-[#60736E]",
+    tone: "muted",
     icon: Info,
     actionLabel: "Explore Hotels",
     link: "/hotels",
     details: {
-      description: "Save up to 25% on standard flexible rates with executive lounge access included for business travellers.",
+      description:
+        "Save up to 25% on standard flexible rates with executive lounge access included for business travellers.",
       referenceCode: "CORP-HTL-2026",
     },
   },
@@ -169,8 +163,7 @@ const initialAllNotifications: FullNotificationItem[] = [
     time: "4 days ago",
     group: "Earlier This Week",
     unread: false,
-    iconBg: "bg-[#F4F8F6]",
-    iconColor: "text-[#50605C]",
+    tone: "muted",
     icon: Lock,
     actionLabel: "Security Settings",
     link: "/profile",
@@ -183,30 +176,33 @@ const initialAllNotifications: FullNotificationItem[] = [
 
 export function NotificationsCenterPage() {
   const [activeTab, setActiveTab] = useState<NotificationCategory>("all");
-  const [notifications, setNotifications] = useState<FullNotificationItem[]>(initialAllNotifications);
+  const [notifications, setNotifications] =
+    useState<FullNotificationItem[]>(initialAllNotifications);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedNotif, setSelectedNotif] = useState<FullNotificationItem | null>(null);
   const [onlyUnread, setOnlyUnread] = useState(false);
   const navigate = useNavigate();
 
-  // Counts
   const unreadCount = notifications.filter((n) => n.unread).length;
-  const travelCount = notifications.filter((n) => n.category === "travel").length;
-  const approvalsCount = notifications.filter((n) => n.category === "approvals").length;
-  const policyCount = notifications.filter((n) => n.category === "policy").length;
-  const systemCount = notifications.filter((n) => n.category === "system").length;
+  const count = (c: FullNotificationItem["category"]) =>
+    notifications.filter((n) => n.category === c).length;
 
-  // Filtered
+  const tabs: { key: NotificationCategory; label: string; n: number }[] = [
+    { key: "all", label: "All", n: notifications.length },
+    { key: "travel", label: "Travel", n: count("travel") },
+    { key: "approvals", label: "Approvals", n: count("approvals") },
+    { key: "policy", label: "Policy", n: count("policy") },
+    { key: "system", label: "System", n: count("system") },
+  ];
+
   const filtered = notifications.filter((n) => {
     const matchesTab = activeTab === "all" || n.category === activeTab;
-    const matchesSearch =
-      n.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      n.message.toLowerCase().includes(searchQuery.toLowerCase());
+    const q = searchQuery.toLowerCase();
+    const matchesSearch = n.title.toLowerCase().includes(q) || n.message.toLowerCase().includes(q);
     const matchesUnread = !onlyUnread || n.unread;
     return matchesTab && matchesSearch && matchesUnread;
   });
 
-  // Group by timeline
   const groups: ("Today" | "Yesterday" | "Earlier This Week")[] = [
     "Today",
     "Yesterday",
@@ -218,9 +214,7 @@ export function NotificationsCenterPage() {
   };
 
   const markItemAsRead = (id: string) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, unread: false } : n)),
-    );
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, unread: false } : n)));
   };
 
   const deleteNotification = (id: string, e: React.MouseEvent) => {
@@ -229,226 +223,88 @@ export function NotificationsCenterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F7F3] font-sans antialiased text-[#14221E]">
-      {/* 1. TOP NAVBAR */}
-      <header className="sticky top-0 z-40 bg-white border-b border-[#C6E0D6]/80 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-        <div className="mx-auto flex max-w-[1340px] items-center justify-between px-4 sm:px-6 h-[72px]">
-          {/* Logo */}
-          <Link
-            to="/dashboard"
-            search={{ variant: "A" }}
-            aria-label="nook home"
-            className="transition-opacity hover:opacity-90"
-          >
-            <Logo width={96} />
-          </Link>
-
-          {/* Top Right Utilities */}
-          <div className="flex items-center gap-5 sm:gap-7">
-            <Link
-              to="/policies"
-              className="hidden md:flex items-center gap-2 text-[14.5px] font-medium text-[#14221E] transition-colors hover:text-[#02634E]"
-            >
-              <ShieldCheck className="size-[19px] text-[#14221E]" />
-              <span>Corporate Policies</span>
-            </Link>
-
-            <Link
-              to="/trips"
-              className="flex items-center gap-2 text-[14.5px] font-medium text-[#14221E] transition-colors hover:text-[#02634E]"
-            >
-              <TicketCheck className="size-[19px] text-[#14221E]" />
-              <span>My Trips</span>
-            </Link>
-
-            {/* Notification Bell Dropdown */}
-            <NotificationDropdown />
-
-            {/* User Profile Menu */}
-            <UserProfileMenu />
-          </div>
-        </div>
-
-        {/* Centered Service Tab Navigation Notch */}
-        <div className="relative border-t border-[#EAF4F0] bg-[#FCFBF8]/90 backdrop-blur-xs">
-          <div className="mx-auto flex max-w-[1340px] items-center justify-center overflow-x-auto no-scrollbar py-2 px-4">
-            <div className="flex items-center gap-6 sm:gap-10 text-[14px] font-medium text-[#10241F]">
-              <Link
-                to="/flights"
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all"
-              >
-                <Plane className="size-4 -rotate-45" />
-                <span>Flight</span>
-              </Link>
-              <Link
-                to="/hotels"
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all"
-              >
-                <Hotel className="size-4" />
-                <span>Hotel</span>
-              </Link>
-              <button
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
-              >
-                <TramFront className="size-4" />
-                <span>Train</span>
-              </button>
-              <button
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
-              >
-                <Bus className="size-4" />
-                <span>Bus</span>
-              </button>
-              <button
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
-              >
-                <Car className="size-4" />
-                <span>Car</span>
-              </button>
-              <button
-                className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
-              >
-                <MoreHorizontal className="size-4" />
-                <span>More</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* 2. MAIN NOTIFICATIONS CENTER */}
-      <main className="rise mx-auto max-w-[1080px] px-4 sm:px-6 py-8 sm:py-10">
-        {/* Title & Controls Bar */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-[#C6E0D6]">
-          <div>
-            <div className="flex items-center gap-3">
-              <h1 className="text-[28px] sm:text-[32px] font-bold text-[#14221E] tracking-tight">
-                Notifications Center
-              </h1>
+    <AppShell>
+      <div className="rise mx-auto max-w-[1040px]">
+        <PageHeader
+          eyebrow={
+            unreadCount > 0 ? (
+              <span className="inline-flex items-center gap-2">
+                <span className="size-1.5 rounded-full bg-sun" />
+                {unreadCount} Unread
+              </span>
+            ) : (
+              "Inbox"
+            )
+          }
+          title="Notifications Center"
+          lead="Stay updated on flight changes, approvals, vouchers, and corporate policies."
+          action={
+            <div className="flex flex-wrap items-center gap-2">
               {unreadCount > 0 && (
-                <span className="flex items-center justify-center rounded-full bg-[#DA383A] px-2.5 py-0.5 text-[12px] font-bold text-white shadow-2xs">
-                  {unreadCount} Unread
-                </span>
+                <button
+                  onClick={markAllAsRead}
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-gold-500/40 px-4 text-[13px] font-semibold text-gold-700 transition-colors hover:bg-gold-50"
+                >
+                  <CheckCheck className="size-4" />
+                  Mark all as read
+                </button>
               )}
-            </div>
-            <p className="mt-1 text-[14px] sm:text-[15px] text-[#60736E]">
-              Stay updated on flight changes, approvals, vouchers, and corporate policies.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Mark All As Read */}
-            {unreadCount > 0 && (
               <button
-                onClick={markAllAsRead}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#2F8A72] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#014536] shadow-2xs transition-all hover:bg-[#EAF4F0] active:scale-98 cursor-pointer"
+                onClick={() => setOnlyUnread(!onlyUnread)}
+                className={cn(
+                  "inline-flex h-10 items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-colors",
+                  onlyUnread
+                    ? "bg-navy-solid text-white"
+                    : "border border-border text-secondary-foreground hover:bg-muted",
+                )}
               >
-                <CheckCheck className="size-4 text-[#014536]" />
-                <span>Mark all as read</span>
+                <Filter className="size-3.5" />
+                {onlyUnread ? "Showing Unread" : "Filter Unread"}
               </button>
-            )}
+            </div>
+          }
+        />
 
-            {/* Unread Only Toggle */}
-            <button
-              onClick={() => setOnlyUnread(!onlyUnread)}
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-[13.5px] font-semibold transition-all cursor-pointer",
-                onlyUnread
-                  ? "bg-[#14221E] text-white shadow-xs"
-                  : "bg-white border border-[#EAF4F0] text-[#60736E] hover:bg-[#FAF8F5]",
-              )}
-            >
-              <Filter className="size-3.5" />
-              <span>{onlyUnread ? "Showing Unread" : "Filter Unread"}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Search & Category Tabs Bar */}
-        <div className="mt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-            <button
-              onClick={() => setActiveTab("all")}
-              className={cn(
-                "rounded-xl px-4 py-2 text-[13.5px] sm:text-[14px] transition-all cursor-pointer whitespace-nowrap",
-                activeTab === "all"
-                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
-                  : "bg-white border border-[#EAF4F0] font-medium text-[#60736E] hover:bg-[#FAF8F5]",
-              )}
-            >
-              All ({notifications.length})
-            </button>
-
-            <button
-              onClick={() => setActiveTab("travel")}
-              className={cn(
-                "rounded-xl px-4 py-2 text-[13.5px] sm:text-[14px] transition-all cursor-pointer whitespace-nowrap",
-                activeTab === "travel"
-                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
-                  : "bg-white border border-[#EAF4F0] font-medium text-[#60736E] hover:bg-[#FAF8F5]",
-              )}
-            >
-              Travel ({travelCount})
-            </button>
-
-            <button
-              onClick={() => setActiveTab("approvals")}
-              className={cn(
-                "rounded-xl px-4 py-2 text-[13.5px] sm:text-[14px] transition-all cursor-pointer whitespace-nowrap",
-                activeTab === "approvals"
-                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
-                  : "bg-white border border-[#EAF4F0] font-medium text-[#60736E] hover:bg-[#FAF8F5]",
-              )}
-            >
-              Approvals ({approvalsCount})
-            </button>
-
-            <button
-              onClick={() => setActiveTab("policy")}
-              className={cn(
-                "rounded-xl px-4 py-2 text-[13.5px] sm:text-[14px] transition-all cursor-pointer whitespace-nowrap",
-                activeTab === "policy"
-                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
-                  : "bg-white border border-[#EAF4F0] font-medium text-[#60736E] hover:bg-[#FAF8F5]",
-              )}
-            >
-              Policy ({policyCount})
-            </button>
-
-            <button
-              onClick={() => setActiveTab("system")}
-              className={cn(
-                "rounded-xl px-4 py-2 text-[13.5px] sm:text-[14px] transition-all cursor-pointer whitespace-nowrap",
-                activeTab === "system"
-                  ? "border border-[#2F8A72] bg-[#EAF4F0] font-semibold text-[#014536] shadow-2xs"
-                  : "bg-white border border-[#EAF4F0] font-medium text-[#60736E] hover:bg-[#FAF8F5]",
-              )}
-            >
-              System ({systemCount})
-            </button>
+        <div className="mt-10 flex flex-col gap-4 border-b border-border md:flex-row md:items-end md:justify-between">
+          <div className="no-scrollbar -mb-px flex items-center gap-6 overflow-x-auto">
+            {tabs.map((t) => (
+              <button
+                key={t.key}
+                onClick={() => setActiveTab(t.key)}
+                className={cn(
+                  "relative h-11 shrink-0 text-[14px] whitespace-nowrap transition-colors",
+                  activeTab === t.key
+                    ? "font-semibold text-foreground"
+                    : "text-secondary-foreground hover:text-foreground",
+                )}
+              >
+                {t.label}
+                <span className="ml-1.5 text-[12px] text-muted-foreground">{t.n}</span>
+                {activeTab === t.key ? (
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-gold-500" />
+                ) : null}
+              </button>
+            ))}
           </div>
 
-          {/* Quick Search */}
-          <div className="relative w-full md:w-[260px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#8FA19D]" />
+          <label className="relative mb-3 w-full md:w-[260px]">
+            <Search className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
               type="text"
               placeholder="Search notifications..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-[#EAF4F0] bg-white pl-9 pr-3.5 py-2 text-[13.5px] text-[#14221E] outline-none placeholder:text-[#8FA19D] focus:border-[#02634E] shadow-2xs"
+              className="h-10 w-full rounded-full border border-border bg-card pr-4 pl-10 text-[13.5px] outline-none placeholder:text-muted-foreground focus:border-gold-500"
             />
-          </div>
+          </label>
         </div>
 
-        {/* 3. GROUPED NOTIFICATIONS LIST */}
-        <div className="mt-6 space-y-7">
+        <div className="mt-8 space-y-10">
           {filtered.length === 0 ? (
-            <div className="rounded-2xl border border-[#EAF4F0] bg-white p-12 text-center shadow-xs">
-              <Bell className="mx-auto size-10 text-[#C8D3C8]" />
-              <h3 className="mt-3 text-[16px] font-bold text-[#14221E]">No notifications found</h3>
-              <p className="mt-1 text-[13.5px] text-[#60736E]">
+            <div className="rounded-3xl border border-dashed border-border p-14 text-center">
+              <Bell className="mx-auto size-8 text-muted-foreground" strokeWidth={1.5} />
+              <h3 className="display mt-4 text-[24px]">No notifications found</h3>
+              <p className="mt-1 text-[13.5px] text-secondary-foreground">
                 {onlyUnread
                   ? "You have no unread notifications right now."
                   : "Try clearing your search query or switching tabs."}
@@ -460,14 +316,9 @@ export function NotificationsCenterPage() {
               if (grpItems.length === 0) return null;
 
               return (
-                <div key={grp} className="space-y-3">
-                  {/* Group Header */}
-                  <h3 className="text-[13px] font-bold uppercase tracking-wider text-[#8FA19D] px-1">
-                    {grp}
-                  </h3>
-
-                  {/* Group Items Card */}
-                  <div className="rounded-2xl border border-[#EAF4F0] bg-white shadow-[0_4px_20px_rgba(16,36,31,0.04)] divide-y divide-[#EAF4F0] overflow-hidden">
+                <section key={grp}>
+                  <h3 className="eyebrow mb-3 px-1">{grp}</h3>
+                  <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
                     {grpItems.map((item) => {
                       const ItemIcon = item.icon;
                       return (
@@ -477,149 +328,124 @@ export function NotificationsCenterPage() {
                             markItemAsRead(item.id);
                             setSelectedNotif(item);
                           }}
-                          className={cn(
-                            "group flex items-start gap-4 p-4 sm:p-5 transition-all duration-200 hover:bg-[#FAF8F5] cursor-pointer",
-                            item.unread && "bg-[#FDFBF7]",
-                          )}
+                          className="group relative flex cursor-pointer items-start gap-4 p-5 transition-colors hover:bg-row-hover sm:p-6"
                         >
-                          {/* Circular Icon */}
-                          <div
-                            className={cn(
-                              "flex size-11 shrink-0 items-center justify-center rounded-full transition-transform group-hover:scale-108",
-                              item.iconBg,
-                              item.iconColor,
-                            )}
-                          >
-                            <ItemIcon className={cn("size-5.5", item.id === "notif-2" && "-rotate-45")} />
-                          </div>
+                          {item.unread && (
+                            <span className="absolute top-0 bottom-0 left-0 w-[3px] bg-sun" />
+                          )}
+                          <IconBadge tone={item.tone}>
+                            <ItemIcon />
+                          </IconBadge>
 
-                          {/* Message Body */}
-                          <div className="flex-1 min-w-0 pr-2">
+                          <div className="min-w-0 flex-1 pr-2">
                             <div className="flex items-baseline gap-2">
-                              <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[#14221E] group-hover:text-[#014536] transition-colors truncate">
+                              <h4 className="truncate text-[15px] font-semibold text-foreground">
                                 {item.title}
                               </h4>
                               {item.unread && (
-                                <span className="size-2 rounded-full bg-[#DA383A] shrink-0" />
+                                <span className="size-1.5 shrink-0 rounded-full bg-sun" />
                               )}
                             </div>
-                            <p className="mt-1 text-[13px] sm:text-[13.5px] text-[#60736E] leading-relaxed">
+                            <p className="mt-1 text-[13.5px] leading-relaxed text-secondary-foreground">
                               {item.message}
                             </p>
-
-                            {/* Direct Action Link if any */}
                             {item.actionLabel && (
-                              <div className="mt-2.5">
-                                <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#02634E] group-hover:text-[#014536] transition-colors">
-                                  <span>{item.actionLabel}</span>
-                                  <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-                                </span>
-                              </div>
+                              <span className="mt-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-gold-500 transition-colors group-hover:text-gold-700">
+                                {item.actionLabel}
+                                <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
+                              </span>
                             )}
                           </div>
 
-                          {/* Meta & Delete Button */}
-                          <div className="flex flex-col items-end gap-2 shrink-0 pt-0.5">
-                            <span className="text-[12px] text-[#8FA19D] whitespace-nowrap">
+                          <div className="flex shrink-0 flex-col items-end gap-2 pt-0.5">
+                            <span className="text-[12px] whitespace-nowrap text-muted-foreground">
                               {item.time}
                             </span>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-1">
                               <button
                                 onClick={(e) => deleteNotification(item.id, e)}
                                 title="Dismiss notification"
-                                className="opacity-0 group-hover:opacity-100 p-1 rounded-lg text-[#8FA19D] hover:bg-[#F4F7F5] hover:text-[#DA383A] transition-all"
+                                className="rounded-full p-1.5 text-muted-foreground opacity-0 transition-all group-hover:opacity-100 hover:bg-muted hover:text-destructive"
                               >
                                 <Trash2 className="size-3.5" />
                               </button>
-                              <ChevronRight className="size-4 text-[#8FA19D] group-hover:text-[#14221E] group-hover:translate-x-0.5 transition-all" />
+                              <ChevronRight className="size-4 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-foreground" />
                             </div>
                           </div>
                         </div>
                       );
                     })}
                   </div>
-                </div>
+                </section>
               );
             })
           )}
         </div>
-      </main>
+      </div>
 
-      {/* 4. MODAL: DETAILED NOTIFICATION VIEWER */}
       {selectedNotif && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl border border-[#EAF4F0] animate-in zoom-in-95 duration-200">
+        <div className="animate-in fade-in fixed inset-0 z-50 flex items-center justify-center bg-[#082F27]/45 p-4 backdrop-blur-[3px] duration-200">
+          <div className="animate-in zoom-in-95 relative w-full max-w-lg rounded-3xl border border-border bg-card p-8 shadow-float duration-200">
             <button
               onClick={() => setSelectedNotif(null)}
-              className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-[#F4F7F5] text-[#60736E] hover:bg-[#E7EFEB] transition-colors"
+              className="absolute top-5 right-5 flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <X className="size-4" />
             </button>
 
-            {/* Header */}
-            <div className="flex items-center gap-3.5 pb-4 border-b border-[#EAF4F0]">
-              <div
-                className={cn(
-                  "flex size-12 shrink-0 items-center justify-center rounded-2xl",
-                  selectedNotif.iconBg,
-                  selectedNotif.iconColor,
-                )}
-              >
-                <selectedNotif.icon className="size-6" />
-              </div>
-              <div>
-                <h3 className="text-[18px] font-bold text-[#14221E]">{selectedNotif.title}</h3>
-                <span className="text-[12.5px] text-[#8FA19D]">{selectedNotif.time}</span>
-              </div>
-            </div>
+            <IconBadge tone={selectedNotif.tone} size="lg">
+              <selectedNotif.icon />
+            </IconBadge>
+            <h3 className="display mt-5 text-[28px] text-foreground">{selectedNotif.title}</h3>
+            <span className="mt-1 block text-[12.5px] text-muted-foreground">
+              {selectedNotif.time}
+            </span>
 
-            {/* Body */}
-            <div className="mt-5 space-y-4 text-[13.5px]">
-              <p className="leading-relaxed text-[#60736E]">{selectedNotif.message}</p>
+            <p className="mt-5 text-[14px] leading-relaxed text-secondary-foreground">
+              {selectedNotif.message}
+            </p>
 
-              {selectedNotif.details && (
-                <div className="rounded-xl bg-[#FAF8F5] p-4 border border-[#C6E0D6] space-y-2">
-                  <span className="text-[11.5px] font-bold uppercase tracking-wider text-[#014536] block">
-                    Event Particulars
-                  </span>
-                  <p className="text-[#14221E] font-medium leading-relaxed">
-                    {selectedNotif.details.description}
+            {selectedNotif.details && (
+              <div className="mt-5 rounded-2xl border border-border bg-surface-tint p-5">
+                <span className="eyebrow block">Event Particulars</span>
+                <p className="mt-2 text-[13.5px] leading-relaxed font-medium text-foreground">
+                  {selectedNotif.details.description}
+                </p>
+                {selectedNotif.details.referenceCode && (
+                  <p className="mt-3 text-[12px] text-secondary-foreground">
+                    Reference Code:{" "}
+                    <strong className="font-semibold text-foreground">
+                      {selectedNotif.details.referenceCode}
+                    </strong>
                   </p>
-                  {selectedNotif.details.referenceCode && (
-                    <div className="pt-1 text-[12px] text-[#60736E]">
-                      Reference Code: <strong className="text-[#14221E]">{selectedNotif.details.referenceCode}</strong>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Actions */}
-              <div className="pt-2 flex gap-3">
-                <button
-                  onClick={() => setSelectedNotif(null)}
-                  className="flex-1 rounded-xl border border-[#8FC1B0] bg-white py-2.5 font-semibold text-[#60736E] hover:bg-[#F8F6F2] transition-colors"
-                >
-                  Dismiss
-                </button>
-                {selectedNotif.link && (
-                  <button
-                    onClick={() => {
-                      const dest = selectedNotif.link;
-                      setSelectedNotif(null);
-                      navigate({ to: dest as any });
-                    }}
-                    className="flex-1 rounded-xl bg-[#02634E] py-2.5 font-semibold text-white shadow-xs hover:bg-[#014536] transition-colors inline-flex items-center justify-center gap-1.5"
-                  >
-                    <span>{selectedNotif.actionLabel || "View Page"}</span>
-                    <ArrowRight className="size-4" />
-                  </button>
                 )}
               </div>
+            )}
+
+            <div className="mt-7 flex gap-3">
+              <button
+                onClick={() => setSelectedNotif(null)}
+                className="h-11 flex-1 rounded-full border border-border text-[14px] font-semibold text-foreground transition-colors hover:bg-muted"
+              >
+                Dismiss
+              </button>
+              {selectedNotif.link && (
+                <button
+                  onClick={() => {
+                    const dest = selectedNotif.link;
+                    setSelectedNotif(null);
+                    navigate({ to: dest as any });
+                  }}
+                  className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-gold-500 text-[14px] font-semibold text-white transition-colors hover:bg-gold-700"
+                >
+                  {selectedNotif.actionLabel || "View Page"}
+                  <ArrowRight className="size-4" />
+                </button>
+              )}
             </div>
           </div>
         </div>
       )}
-    </div>
+    </AppShell>
   );
 }
-

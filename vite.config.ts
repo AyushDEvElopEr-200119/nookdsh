@@ -20,7 +20,8 @@ export default defineConfig(({ command }) => ({
     ...(command === "build"
       ? [
           nitro({
-            defaultPreset: "cloudflare-module",
+            // Vercel sets VERCEL=1 during builds; elsewhere keep the Cloudflare default.
+            defaultPreset: process.env.VERCEL ? "vercel" : "cloudflare-module",
           }),
         ]
       : []),

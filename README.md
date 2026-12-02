@@ -43,3 +43,15 @@ Preview production build:
 ```bash
 npm run preview
 ```
+
+## Deploying to Vercel
+
+1. Import the repository in Vercel (New Project → select this repo).
+2. Keep the defaults: Install Command `npm install`, Build Command `npm run build`. Leave Output Directory empty.
+3. Deploy. On Vercel the build uses the Nitro `vercel` preset automatically (see `vite.config.ts`) and writes `.vercel/output`, which Vercel serves as static files plus one server function.
+
+To try the Vercel build locally:
+
+```bash
+VERCEL=1 npm run build
+```

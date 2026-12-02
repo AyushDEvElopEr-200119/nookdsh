@@ -1,30 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import {
-  Bell,
-  Building2,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  Edit2,
-  Hotel,
-  Lock,
-  MoreHorizontal,
-  Pencil,
-  Plane,
-  ShieldCheck,
-  TicketCheck,
-  TramFront,
-  Bus,
-  Car,
-  User,
-  X,
-  Smartphone,
-  Laptop,
-} from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
-import { NotificationDropdown } from "@/components/layout/NotificationDropdown";
-import { UserProfileMenu } from "@/components/layout/UserProfileMenu";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
+import { Bell, CheckCircle2, Laptop, Lock, Pencil, Plane } from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
+import { Button, Card, PageHeader } from "@/components/ui/primitives";
+import { Modal, ModalActions, ModalLabel, Toast, modalInput } from "@/components/ui/Modal";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/profile")({
@@ -40,8 +19,49 @@ export const Route = createFileRoute("/profile")({
   component: MyProfilePage,
 });
 
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-6 py-3.5">
+      <dt className="text-[13.5px] text-secondary-foreground">{label}</dt>
+      <dd className="text-right text-[14px] font-medium text-foreground">{children}</dd>
+    </div>
+  );
+}
+
+function SectionCard({
+  icon: Icon,
+  title,
+  onEdit,
+  children,
+  footer,
+}: {
+  icon: typeof Bell;
+  title: string;
+  onEdit: () => void;
+  children: ReactNode;
+  footer?: ReactNode;
+}) {
+  return (
+    <Card className="flex flex-col p-7 sm:p-8">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Icon className="size-[18px] text-gold-500" strokeWidth={1.75} />
+          <h2 className="display text-[24px] text-foreground">{title}</h2>
+        </div>
+        <button
+          onClick={onEdit}
+          className="rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-gold-500 transition-colors hover:bg-gold-50 hover:text-gold-700"
+        >
+          Edit
+        </button>
+      </div>
+      <dl className="mt-4 flex-1 divide-y divide-border">{children}</dl>
+      {footer}
+    </Card>
+  );
+}
+
 export function MyProfilePage() {
-  // Profile state
   const [profile, setProfile] = useState({
     initials: "AZ",
     name: "Azim",
@@ -54,7 +74,6 @@ export function MyProfilePage() {
     company: "DCB Bank",
   });
 
-  // Preferences state
   const [preferences, setPreferences] = useState({
     cabinClass: "Economy",
     airlines: "Emirates, Qatar Airways",
@@ -63,7 +82,6 @@ export function MyProfilePage() {
     frequentFlyer: "Not Added",
   });
 
-  // Notification toggles state
   const [notifications, setNotifications] = useState({
     bookingConfirmations: true,
     approvalUpdates: true,
@@ -71,7 +89,6 @@ export function MyProfilePage() {
     specialOffers: true,
   });
 
-  // Modal states
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
   const [isEditPreferencesOpen, setIsEditPreferencesOpen] = useState(false);
   const [isManageSessionsOpen, setIsManageSessionsOpen] = useState(false);
@@ -87,345 +104,131 @@ export function MyProfilePage() {
     showToast("Notification preferences updated");
   };
 
+  const notificationRows: { key: keyof typeof notifications; label: string; channel: string }[] = [
+    { key: "bookingConfirmations", label: "Booking Confirmations", channel: "Email & In-App" },
+    { key: "approvalUpdates", label: "Approval Updates", channel: "Email & In-App" },
+    { key: "policyAlerts", label: "Policy Alerts", channel: "Email Only" },
+    { key: "specialOffers", label: "Special Offers", channel: "Email Only" },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#F8F7F3] font-sans antialiased text-[#14221E]">
-      {/* 1. TOP NAVBAR */}
-      <header className="sticky top-0 z-40 bg-white border-b border-[#C6E0D6]/80 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-        <div className="mx-auto flex max-w-[1340px] items-center justify-between px-4 sm:px-6 h-[72px]">
-          {/* Logo */}
-          <Link
-            to="/dashboard"
-            search={{ variant: "A" }}
-            aria-label="nook home"
-            className="transition-opacity hover:opacity-90"
-          >
-            <Logo width={96} />
-          </Link>
-
-          {/* Top Right Utilities */}
-          <div className="flex items-center gap-5 sm:gap-7">
-            <Link
-              to="/policies"
-              className="hidden md:flex items-center gap-2 text-[14.5px] font-medium text-[#14221E] transition-colors hover:text-[#02634E]"
+    <AppShell
+      user={{
+        initials: profile.initials,
+        name: profile.name,
+        empId: profile.empId,
+        email: profile.email,
+      }}
+    >
+      <div className="stagger mx-auto max-w-[1240px]">
+        <PageHeader
+          eyebrow="Account"
+          title="My Profile"
+          lead="Manage your personal information and travel preferences."
+          action={
+            <Button
+              icon={<Pencil className="size-3.5" />}
+              onClick={() => setIsEditProfileOpen(true)}
             >
-              <ShieldCheck className="size-[19px] text-[#14221E]" />
-              <span>Corporate Policies</span>
-            </Link>
+              Edit Profile
+            </Button>
+          }
+        />
 
-            <Link
-              to="/trips"
-              className="flex items-center gap-2 text-[14.5px] font-medium text-[#14221E] transition-colors hover:text-[#02634E]"
-            >
-              <TicketCheck className="size-[19px] text-[#14221E]" />
-              <span>My Trips</span>
-            </Link>
-
-            {/* Notification Bell Dropdown */}
-            <NotificationDropdown />
-
-            {/* Interactive User Profile Dropdown Menu (Image 1) */}
-            <UserProfileMenu
-              user={{
-                initials: profile.initials,
-                name: profile.name,
-                empId: profile.empId,
-                email: profile.email,
-              }}
-            />
-          </div>
-        </div>
-
-        {/* Centered Service Tab Navigation Notch */}
-        <div className="relative border-t border-[#EAF4F0] bg-[#FCFBF8]/90 backdrop-blur-xs">
-          <div className="mx-auto flex max-w-[1340px] items-center justify-center overflow-x-auto no-scrollbar py-2 px-4">
-            <div className="flex items-center gap-6 sm:gap-10 text-[14px] font-medium text-[#10241F]">
-              <Link
-                to="/flights"
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all"
-              >
-                <Plane className="size-4 -rotate-45" />
-                <span>Flight</span>
-              </Link>
-              <Link
-                to="/hotels"
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all"
-              >
-                <Hotel className="size-4" />
-                <span>Hotel</span>
-              </Link>
-              <button
-                onClick={() => showToast("Train bookings coming soon")}
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
-              >
-                <TramFront className="size-4" />
-                <span>Train</span>
-              </button>
-              <button
-                onClick={() => showToast("Bus bookings coming soon")}
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
-              >
-                <Bus className="size-4" />
-                <span>Bus</span>
-              </button>
-              <button
-                onClick={() => showToast("Car rentals coming soon")}
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
-              >
-                <Car className="size-4" />
-                <span>Car</span>
-              </button>
-              <button
-                className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#02634E] transition-all text-[#50605C]"
-              >
-                <MoreHorizontal className="size-4" />
-                <span>More</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* 2. MAIN PROFILE CONTENT */}
-      <main className="rise mx-auto max-w-[1260px] px-4 sm:px-6 py-8 sm:py-10">
-        {/* Header Title & Edit Profile Button */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 sm:pb-8 animate-in fade-in slide-in-from-top-3 duration-400">
-          <div>
-            <h1 className="text-[28px] sm:text-[34px] font-bold text-[#14221E] tracking-tight">
-              My Profile
-            </h1>
-            <p className="mt-1 text-[14.5px] sm:text-[15.5px] text-[#60736E]">
-              Manage your personal information and travel preferences.
-            </p>
-          </div>
-
-          <button
-            onClick={() => setIsEditProfileOpen(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#02634E] to-[#014536] px-5 py-2.5 text-[14px] sm:text-[14.5px] font-semibold text-white shadow-sm transition-all duration-200 hover:from-[#02634E] hover:to-[#014536] hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-98 cursor-pointer self-start sm:self-auto"
-          >
-            <Pencil className="size-4" />
-            <span>Edit Profile</span>
-          </button>
-        </div>
-
-        {/* 4-Card 2x2 Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-          {/* Card 1: Profile Summary (Top-Left) */}
-          <div className="rounded-2xl border border-[#EAF4F0] bg-white p-6 sm:p-7 shadow-[0_4px_20px_rgba(16,36,31,0.04)] transition-all duration-300 hover:border-[#8FC1B0] hover:shadow-[0_8px_28px_rgba(16,36,31,0.07)] hover:-translate-y-0.5 animate-in fade-in slide-in-from-bottom-3 duration-400">
-            {/* Top Avatar & Name Info */}
-            <div className="flex items-center gap-4 sm:gap-5 pb-6 border-b border-[#EAF4F0]">
-              <span className="flex size-16 sm:size-18 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#02634E] to-[#014536] text-[22px] font-bold text-white shadow-xs">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          {/* Identity */}
+          <Card className="overflow-hidden lg:row-span-2">
+            <div className="relative overflow-hidden bg-navy-solid px-8 pt-10 pb-8 text-white">
+              <span className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full border border-white/10" />
+              <span className="pointer-events-none absolute -top-4 -right-4 size-32 rounded-full border border-white/10" />
+              <span className="flex size-20 items-center justify-center rounded-full bg-white/10 text-[26px] font-semibold ring-1 ring-white/20">
                 {profile.initials}
               </span>
-              <div>
-                <h2 className="text-[20px] sm:text-[22px] font-bold text-[#14221E]">
-                  {profile.name}
-                </h2>
-                <div className="flex items-center gap-2.5 mt-1">
-                  <span className="text-[13.5px] text-[#60736E]">
-                    Employee ID: <strong className="font-semibold text-[#14221E]">{profile.empId}</strong>
-                  </span>
-                  <span className="rounded-full bg-[#E7F7ED] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#187D43] border border-[#BCE8CB]/60">
-                    {profile.status}
-                  </span>
-                </div>
+              <h2 className="display mt-6 text-[40px]">{profile.name}</h2>
+              <div className="mt-2 flex flex-wrap items-center gap-3 text-[13px] text-white/70">
+                <span>
+                  Employee ID: <strong className="font-semibold text-white">{profile.empId}</strong>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11.5px] font-semibold text-white">
+                  <span className="size-1.5 rounded-full bg-[#5FB89C]" />
+                  {profile.status}
+                </span>
               </div>
+              <span className="sun-rule mt-6" />
             </div>
+            <dl className="divide-y divide-border px-8 py-3">
+              <Row label="Department">{profile.department}</Row>
+              <Row label="Designation">{profile.designation}</Row>
+              <Row label="Email">{profile.email}</Row>
+              <Row label="Phone">{profile.phone}</Row>
+              <Row label="Company">{profile.company}</Row>
+            </dl>
+          </Card>
 
-            {/* Field Rows */}
-            <div className="mt-5 space-y-3.5 text-[14px]">
-              <div className="flex justify-between items-center py-1">
-                <span className="text-[#60736E]">Department</span>
-                <span className="font-semibold text-[#14221E]">{profile.department}</span>
-              </div>
-              <div className="flex justify-between items-center py-1">
-                <span className="text-[#60736E]">Designation</span>
-                <span className="font-semibold text-[#14221E]">{profile.designation}</span>
-              </div>
-              <div className="flex justify-between items-center py-1">
-                <span className="text-[#60736E]">Email</span>
-                <span className="font-semibold text-[#14221E]">{profile.email}</span>
-              </div>
-              <div className="flex justify-between items-center py-1">
-                <span className="text-[#60736E]">Phone</span>
-                <span className="font-semibold text-[#14221E]">{profile.phone}</span>
-              </div>
-              <div className="flex justify-between items-center py-1">
-                <span className="text-[#60736E]">Company</span>
-                <span className="font-semibold text-[#14221E]">{profile.company}</span>
-              </div>
-            </div>
-          </div>
+          <SectionCard
+            icon={Plane}
+            title="Travel Preferences"
+            onEdit={() => setIsEditPreferencesOpen(true)}
+          >
+            <Row label="Preferred Cabin Class">{preferences.cabinClass}</Row>
+            <Row label="Preferred Airlines">{preferences.airlines}</Row>
+            <Row label="Preferred Seat">{preferences.seat}</Row>
+            <Row label="Meal Preference">{preferences.meal}</Row>
+            <Row label="Frequent Flyer No.">{preferences.frequentFlyer}</Row>
+          </SectionCard>
 
-          {/* Card 2: Travel Preferences (Top-Right) */}
-          <div className="rounded-2xl border border-[#EAF4F0] bg-white p-6 sm:p-7 shadow-[0_4px_20px_rgba(16,36,31,0.04)] transition-all duration-300 hover:border-[#8FC1B0] hover:shadow-[0_8px_28px_rgba(16,36,31,0.07)] hover:-translate-y-0.5 animate-in fade-in slide-in-from-bottom-3 duration-400 delay-100">
-            {/* Header */}
-            <div className="flex items-center justify-between pb-5 border-b border-[#EAF4F0]">
-              <div className="flex items-center gap-2.5">
-                <Plane className="size-5 text-[#02634E] -rotate-45" />
-                <h2 className="text-[17px] sm:text-[18px] font-bold text-[#14221E]">
-                  Travel Preferences
-                </h2>
-              </div>
-              <button
-                onClick={() => setIsEditPreferencesOpen(true)}
-                className="text-[13.5px] font-semibold text-[#02634E] hover:text-[#014536] transition-colors cursor-pointer"
-              >
-                Edit
-              </button>
-            </div>
-
-            {/* Field Rows */}
-            <div className="mt-5 space-y-3.5 text-[14px]">
-              <div className="flex justify-between items-center py-1">
-                <span className="text-[#60736E]">Preferred Cabin Class</span>
-                <span className="font-semibold text-[#14221E]">{preferences.cabinClass}</span>
-              </div>
-              <div className="flex justify-between items-center py-1">
-                <span className="text-[#60736E]">Preferred Airlines</span>
-                <span className="font-semibold text-[#14221E]">{preferences.airlines}</span>
-              </div>
-              <div className="flex justify-between items-center py-1">
-                <span className="text-[#60736E]">Preferred Seat</span>
-                <span className="font-semibold text-[#14221E]">{preferences.seat}</span>
-              </div>
-              <div className="flex justify-between items-center py-1">
-                <span className="text-[#60736E]">Meal Preference</span>
-                <span className="font-semibold text-[#14221E]">{preferences.meal}</span>
-              </div>
-              <div className="flex justify-between items-center py-1">
-                <span className="text-[#60736E]">Frequent Flyer No.</span>
-                <span className="font-semibold text-[#14221E]">{preferences.frequentFlyer}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Card 3: Notification Preferences (Bottom-Left) */}
-          <div className="rounded-2xl border border-[#EAF4F0] bg-white p-6 sm:p-7 shadow-[0_4px_20px_rgba(16,36,31,0.04)] transition-all duration-300 hover:border-[#8FC1B0] hover:shadow-[0_8px_28px_rgba(16,36,31,0.07)] hover:-translate-y-0.5 animate-in fade-in slide-in-from-bottom-3 duration-400 delay-200">
-            {/* Header */}
-            <div className="flex items-center justify-between pb-5 border-b border-[#EAF4F0]">
-              <div className="flex items-center gap-2.5">
-                <Bell className="size-5 text-[#02634E]" />
-                <h2 className="text-[17px] sm:text-[18px] font-bold text-[#14221E]">
-                  Notification Preferences
-                </h2>
-              </div>
-              <button
-                onClick={() => showToast("Click individual toggles to update preferences")}
-                className="text-[13.5px] font-semibold text-[#02634E] hover:text-[#014536] transition-colors cursor-pointer"
-              >
-                Edit
-              </button>
-            </div>
-
-            {/* Toggle Rows */}
-            <div className="mt-5 space-y-4 text-[14px]">
-              {/* Row 1 */}
-              <div className="flex items-center justify-between py-1">
-                <span className="text-[#60736E]">Booking Confirmations</span>
-                <div className="flex items-center gap-3">
-                  <span className="text-[13px] font-medium text-[#14221E]">Email & In-App</span>
+          <SectionCard
+            icon={Bell}
+            title="Notification Preferences"
+            onEdit={() => showToast("Click individual toggles to update preferences")}
+          >
+            {notificationRows.map((r) => (
+              <div key={r.key} className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="text-[13.5px] text-secondary-foreground">{r.label}</dt>
+                <dd className="flex items-center gap-4">
+                  <span className="text-[12.5px] font-medium text-foreground">{r.channel}</span>
                   <Switch
-                    checked={notifications.bookingConfirmations}
-                    onChange={() => toggleNotification("bookingConfirmations")}
+                    checked={notifications[r.key]}
+                    onChange={() => toggleNotification(r.key)}
                   />
-                </div>
+                </dd>
               </div>
+            ))}
+          </SectionCard>
 
-              {/* Row 2 */}
-              <div className="flex items-center justify-between py-1">
-                <span className="text-[#60736E]">Approval Updates</span>
-                <div className="flex items-center gap-3">
-                  <span className="text-[13px] font-medium text-[#14221E]">Email & In-App</span>
-                  <Switch
-                    checked={notifications.approvalUpdates}
-                    onChange={() => toggleNotification("approvalUpdates")}
-                  />
+          <div className="lg:col-span-2">
+            <SectionCard
+              icon={Lock}
+              title="Security & Login"
+              onEdit={() => setIsManageSessionsOpen(true)}
+              footer={
+                <div className="mt-4 flex justify-end border-t border-border pt-5">
+                  <Button variant="outline" size="sm" onClick={() => setIsManageSessionsOpen(true)}>
+                    Manage Sessions
+                  </Button>
                 </div>
+              }
+            >
+              <div className="grid gap-x-12 sm:grid-cols-2">
+                <dl className="divide-y divide-border">
+                  <Row label="Login Email">{profile.email}</Row>
+                  <Row label="Last Login">10 Oct 2026, 10:24 AM</Row>
+                </dl>
+                <dl className="divide-y divide-border border-t border-border sm:border-t-0">
+                  <Row label="Two-Factor Authentication">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-3 py-1 text-[12px] font-semibold text-success-text">
+                      <CheckCircle2 className="size-3.5" />
+                      Enabled
+                    </span>
+                  </Row>
+                  <Row label="Active Sessions">1 Device</Row>
+                </dl>
               </div>
-
-              {/* Row 3 */}
-              <div className="flex items-center justify-between py-1">
-                <span className="text-[#60736E]">Policy Alerts</span>
-                <div className="flex items-center gap-3">
-                  <span className="text-[13px] font-medium text-[#14221E]">Email Only</span>
-                  <Switch
-                    checked={notifications.policyAlerts}
-                    onChange={() => toggleNotification("policyAlerts")}
-                  />
-                </div>
-              </div>
-
-              {/* Row 4 */}
-              <div className="flex items-center justify-between py-1">
-                <span className="text-[#60736E]">Special Offers</span>
-                <div className="flex items-center gap-3">
-                  <span className="text-[13px] font-medium text-[#14221E]">Email Only</span>
-                  <Switch
-                    checked={notifications.specialOffers}
-                    onChange={() => toggleNotification("specialOffers")}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Card 4: Security & Login (Bottom-Right) */}
-          <div className="rounded-2xl border border-[#EAF4F0] bg-white p-6 sm:p-7 shadow-[0_4px_20px_rgba(16,36,31,0.04)] transition-all duration-300 hover:border-[#8FC1B0] hover:shadow-[0_8px_28px_rgba(16,36,31,0.07)] hover:-translate-y-0.5 animate-in fade-in slide-in-from-bottom-3 duration-400 delay-300 flex flex-col justify-between">
-            <div>
-              {/* Header */}
-              <div className="flex items-center justify-between pb-5 border-b border-[#EAF4F0]">
-                <div className="flex items-center gap-2.5">
-                  <Lock className="size-5 text-[#02634E]" />
-                  <h2 className="text-[17px] sm:text-[18px] font-bold text-[#14221E]">
-                    Security & Login
-                  </h2>
-                </div>
-                <button
-                  onClick={() => setIsManageSessionsOpen(true)}
-                  className="text-[13.5px] font-semibold text-[#02634E] hover:text-[#014536] transition-colors cursor-pointer"
-                >
-                  Edit
-                </button>
-              </div>
-
-              {/* Fields */}
-              <div className="mt-5 space-y-3.5 text-[14px]">
-                <div className="flex justify-between items-center py-1">
-                  <span className="text-[#60736E]">Login Email</span>
-                  <span className="font-semibold text-[#14221E]">{profile.email}</span>
-                </div>
-                <div className="flex justify-between items-center py-1">
-                  <span className="text-[#60736E]">Last Login</span>
-                  <span className="font-semibold text-[#14221E]">10 Oct 2026, 10:24 AM</span>
-                </div>
-                <div className="flex justify-between items-center py-1">
-                  <span className="text-[#60736E]">Two-Factor Authentication</span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E7F7ED] px-3 py-0.5 text-[12px] font-semibold text-[#187D43] border border-[#BCE8CB]/60">
-                    <CheckCircle2 className="size-3.5" />
-                    <span>Enabled</span>
-                  </span>
-                </div>
-                <div className="flex justify-between items-center py-1">
-                  <span className="text-[#60736E]">Active Sessions</span>
-                  <span className="font-semibold text-[#14221E]">1 Device</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Manage Sessions Button */}
-            <div className="mt-6 pt-4 border-t border-[#EAF4F0] flex justify-end">
-              <button
-                onClick={() => setIsManageSessionsOpen(true)}
-                className="rounded-xl border border-[#2F8A72] bg-white px-5 py-2 text-[13.5px] font-semibold text-[#014536] transition-all duration-200 hover:bg-[#EAF4F0] hover:border-[#02634E] hover:shadow-xs active:scale-97 cursor-pointer"
-              >
-                Manage Sessions
-              </button>
-            </div>
+            </SectionCard>
           </div>
         </div>
-      </main>
+      </div>
 
-      {/* MODAL 1: EDIT PROFILE */}
       {isEditProfileOpen && (
         <EditProfileModal
           profile={profile}
@@ -438,7 +241,6 @@ export function MyProfilePage() {
         />
       )}
 
-      {/* MODAL 2: EDIT TRAVEL PREFERENCES */}
       {isEditPreferencesOpen && (
         <EditPreferencesModal
           preferences={preferences}
@@ -451,29 +253,48 @@ export function MyProfilePage() {
         />
       )}
 
-      {/* MODAL 3: MANAGE SESSIONS */}
       {isManageSessionsOpen && (
-        <ManageSessionsModal
+        <Modal
+          size="sm"
+          title="Active Device Sessions"
+          description="Manage where your corporate account is currently signed in."
           onClose={() => setIsManageSessionsOpen(false)}
-          onTerminateOthers={() => {
-            setIsManageSessionsOpen(false);
-            showToast("Terminated other active sessions.");
-          }}
-        />
+        >
+          <div className="flex items-center justify-between rounded-2xl border border-border bg-surface-tint p-4">
+            <div className="flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-full bg-success-bg text-success-text">
+                <Laptop className="size-[18px]" />
+              </span>
+              <div>
+                <span className="block text-[13.5px] font-semibold text-foreground">
+                  Windows PC • Chrome
+                </span>
+                <span className="text-[12px] text-secondary-foreground">
+                  Current Session • Muscat, Oman
+                </span>
+              </div>
+            </div>
+            <span className="rounded-full bg-success-bg px-2.5 py-0.5 text-[11.5px] font-semibold text-success-text">
+              Active
+            </span>
+          </div>
+          <ModalActions
+            cancelLabel="Close"
+            confirmLabel="Log Out Other Devices"
+            onCancel={() => setIsManageSessionsOpen(false)}
+            onConfirm={() => {
+              setIsManageSessionsOpen(false);
+              showToast("Terminated other active sessions.");
+            }}
+          />
+        </Modal>
       )}
 
-      {/* Toast Notification */}
-      {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-xl bg-[#14221E] px-4 py-3 text-[13.5px] font-semibold text-white shadow-xl animate-in slide-in-from-bottom-4 duration-200">
-          <CheckCircle2 className="size-4 text-[#1FA45B]" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
-    </div>
+      {toastMessage && <Toast message={toastMessage} />}
+    </AppShell>
   );
 }
 
-/** Simple Toggle Switch component */
 function Switch({ checked, onChange }: { checked: boolean; onChange: () => void }) {
   return (
     <button
@@ -482,21 +303,20 @@ function Switch({ checked, onChange }: { checked: boolean; onChange: () => void 
       aria-checked={checked}
       onClick={onChange}
       className={cn(
-        "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none",
-        checked ? "bg-[#02634E]" : "bg-[#D1DBD1]",
+        "relative inline-flex h-6 w-10 shrink-0 cursor-pointer rounded-full p-0.5 transition-colors duration-200",
+        checked ? "bg-gold-500" : "bg-[#D9D6CC]",
       )}
     >
       <span
         className={cn(
-          "pointer-events-none inline-block size-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out",
-          checked ? "translate-x-5" : "translate-x-0",
+          "pointer-events-none inline-block size-5 rounded-full bg-white shadow-sm transition-transform duration-200",
+          checked ? "translate-x-4" : "translate-x-0",
         )}
       />
     </button>
   );
 }
 
-/** Modal to Edit Profile Info */
 function EditProfileModal({
   profile,
   onClose,
@@ -508,100 +328,74 @@ function EditProfileModal({
 }) {
   const [formData, setFormData] = useState({ ...profile });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onSave(formData);
-  };
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl border border-[#EAF4F0] animate-in zoom-in-95 duration-200">
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-[#F4F7F5] text-[#60736E] hover:bg-[#E7EFEB] transition-colors"
-        >
-          <X className="size-4" />
-        </button>
-
-        <h3 className="text-[20px] font-bold text-[#14221E]">Edit Profile Details</h3>
-        <p className="mt-1 text-[13px] text-[#60736E]">Update your personal and contact information.</p>
-
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4 text-[13.5px]">
+    <Modal
+      title="Edit Profile Details"
+      description="Update your personal and contact information."
+      onClose={onClose}
+    >
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSave(formData);
+        }}
+        className="space-y-4"
+      >
+        <div>
+          <ModalLabel>Full Name</ModalLabel>
+          <input
+            type="text"
+            required
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            className={modalInput}
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block font-semibold text-[#14221E] mb-1">Full Name</label>
+            <ModalLabel>Department</ModalLabel>
             <input
               type="text"
-              required
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full rounded-xl border border-[#8FC1B0] bg-white px-3.5 py-2 text-[#14221E] outline-none focus:border-[#02634E]"
+              value={formData.department}
+              onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+              className={modalInput}
             />
           </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block font-semibold text-[#14221E] mb-1">Department</label>
-              <input
-                type="text"
-                value={formData.department}
-                onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                className="w-full rounded-xl border border-[#8FC1B0] bg-white px-3.5 py-2 text-[#14221E] outline-none focus:border-[#02634E]"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#14221E] mb-1">Designation</label>
-              <input
-                type="text"
-                value={formData.designation}
-                onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
-                className="w-full rounded-xl border border-[#8FC1B0] bg-white px-3.5 py-2 text-[#14221E] outline-none focus:border-[#02634E]"
-              />
-            </div>
-          </div>
-
           <div>
-            <label className="block font-semibold text-[#14221E] mb-1">Email Address</label>
+            <ModalLabel>Designation</ModalLabel>
             <input
-              type="email"
-              required
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full rounded-xl border border-[#8FC1B0] bg-white px-3.5 py-2 text-[#14221E] outline-none focus:border-[#02634E]"
+              type="text"
+              value={formData.designation}
+              onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
+              className={modalInput}
             />
           </div>
-
-          <div>
-            <label className="block font-semibold text-[#14221E] mb-1">Phone Number</label>
-            <input
-              type="tel"
-              value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full rounded-xl border border-[#8FC1B0] bg-white px-3.5 py-2 text-[#14221E] outline-none focus:border-[#02634E]"
-            />
-          </div>
-
-          <div className="pt-3 flex gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 rounded-xl border border-[#8FC1B0] bg-white py-2.5 font-semibold text-[#60736E] hover:bg-[#F8F6F2] transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="flex-1 rounded-xl bg-[#02634E] py-2.5 font-semibold text-white shadow-xs hover:bg-[#014536] transition-colors"
-            >
-              Save Changes
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+        </div>
+        <div>
+          <ModalLabel>Email Address</ModalLabel>
+          <input
+            type="email"
+            required
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className={modalInput}
+          />
+        </div>
+        <div>
+          <ModalLabel>Phone Number</ModalLabel>
+          <input
+            type="tel"
+            value={formData.phone}
+            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+            className={modalInput}
+          />
+        </div>
+        <ModalActions confirmLabel="Save Changes" confirmType="submit" onCancel={onClose} />
+      </form>
+    </Modal>
   );
 }
 
-/** Modal to Edit Travel Preferences */
 function EditPreferencesModal({
   preferences,
   onClose,
@@ -613,151 +407,71 @@ function EditPreferencesModal({
 }) {
   const [formData, setFormData] = useState({ ...preferences });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onSave(formData);
-  };
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl border border-[#EAF4F0] animate-in zoom-in-95 duration-200">
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-[#F4F7F5] text-[#60736E] hover:bg-[#E7EFEB] transition-colors"
-        >
-          <X className="size-4" />
-        </button>
-
-        <h3 className="text-[20px] font-bold text-[#14221E]">Edit Travel Preferences</h3>
-        <p className="mt-1 text-[13px] text-[#60736E]">Update your seating, meal, and airline priorities.</p>
-
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4 text-[13.5px]">
-          <div>
-            <label className="block font-semibold text-[#14221E] mb-1">Preferred Cabin Class</label>
-            <select
-              value={formData.cabinClass}
-              onChange={(e) => setFormData({ ...formData, cabinClass: e.target.value })}
-              className="w-full rounded-xl border border-[#8FC1B0] bg-white px-3.5 py-2 text-[#14221E] outline-none focus:border-[#02634E]"
-            >
-              <option value="Economy">Economy</option>
-              <option value="Premium Economy">Premium Economy</option>
-              <option value="Business">Business</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block font-semibold text-[#14221E] mb-1">Preferred Seat</label>
-            <select
-              value={formData.seat}
-              onChange={(e) => setFormData({ ...formData, seat: e.target.value })}
-              className="w-full rounded-xl border border-[#8FC1B0] bg-white px-3.5 py-2 text-[#14221E] outline-none focus:border-[#02634E]"
-            >
-              <option value="Aisle">Aisle</option>
-              <option value="Window">Window</option>
-              <option value="Middle">Middle (No preference)</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block font-semibold text-[#14221E] mb-1">Meal Preference</label>
-            <select
-              value={formData.meal}
-              onChange={(e) => setFormData({ ...formData, meal: e.target.value })}
-              className="w-full rounded-xl border border-[#8FC1B0] bg-white px-3.5 py-2 text-[#14221E] outline-none focus:border-[#02634E]"
-            >
-              <option value="Regular">Regular</option>
-              <option value="Vegetarian">Vegetarian</option>
-              <option value="Vegan">Vegan</option>
-              <option value="Halal">Halal</option>
-              <option value="Gluten-Free">Gluten-Free</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block font-semibold text-[#14221E] mb-1">Frequent Flyer Number</label>
-            <input
-              type="text"
-              placeholder="e.g. EK 123456789"
-              value={formData.frequentFlyer === "Not Added" ? "" : formData.frequentFlyer}
-              onChange={(e) => setFormData({ ...formData, frequentFlyer: e.target.value || "Not Added" })}
-              className="w-full rounded-xl border border-[#8FC1B0] bg-white px-3.5 py-2 text-[#14221E] outline-none focus:border-[#02634E]"
-            />
-          </div>
-
-          <div className="pt-3 flex gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 rounded-xl border border-[#8FC1B0] bg-white py-2.5 font-semibold text-[#60736E] hover:bg-[#F8F6F2] transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="flex-1 rounded-xl bg-[#02634E] py-2.5 font-semibold text-white shadow-xs hover:bg-[#014536] transition-colors"
-            >
-              Save Preferences
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+    <Modal
+      title="Edit Travel Preferences"
+      description="Update your seating, meal, and airline priorities."
+      onClose={onClose}
+    >
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSave(formData);
+        }}
+        className="space-y-4"
+      >
+        <div>
+          <ModalLabel>Preferred Cabin Class</ModalLabel>
+          <select
+            value={formData.cabinClass}
+            onChange={(e) => setFormData({ ...formData, cabinClass: e.target.value })}
+            className={modalInput}
+          >
+            <option value="Economy">Economy</option>
+            <option value="Premium Economy">Premium Economy</option>
+            <option value="Business">Business</option>
+          </select>
+        </div>
+        <div>
+          <ModalLabel>Preferred Seat</ModalLabel>
+          <select
+            value={formData.seat}
+            onChange={(e) => setFormData({ ...formData, seat: e.target.value })}
+            className={modalInput}
+          >
+            <option value="Aisle">Aisle</option>
+            <option value="Window">Window</option>
+            <option value="Middle">Middle (No preference)</option>
+          </select>
+        </div>
+        <div>
+          <ModalLabel>Meal Preference</ModalLabel>
+          <select
+            value={formData.meal}
+            onChange={(e) => setFormData({ ...formData, meal: e.target.value })}
+            className={modalInput}
+          >
+            <option value="Regular">Regular</option>
+            <option value="Vegetarian">Vegetarian</option>
+            <option value="Vegan">Vegan</option>
+            <option value="Halal">Halal</option>
+            <option value="Gluten-Free">Gluten-Free</option>
+          </select>
+        </div>
+        <div>
+          <ModalLabel>Frequent Flyer Number</ModalLabel>
+          <input
+            type="text"
+            placeholder="e.g. EK 123456789"
+            value={formData.frequentFlyer === "Not Added" ? "" : formData.frequentFlyer}
+            onChange={(e) =>
+              setFormData({ ...formData, frequentFlyer: e.target.value || "Not Added" })
+            }
+            className={modalInput}
+          />
+        </div>
+        <ModalActions confirmLabel="Save Preferences" confirmType="submit" onCancel={onClose} />
+      </form>
+    </Modal>
   );
 }
-
-/** Manage Sessions Modal */
-function ManageSessionsModal({
-  onClose,
-  onTerminateOthers,
-}: {
-  onClose: () => void;
-  onTerminateOthers: () => void;
-}) {
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl border border-[#EAF4F0] animate-in zoom-in-95 duration-200">
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-[#F4F7F5] text-[#60736E] hover:bg-[#E7EFEB] transition-colors"
-        >
-          <X className="size-4" />
-        </button>
-
-        <h3 className="text-[20px] font-bold text-[#14221E]">Active Device Sessions</h3>
-        <p className="mt-1 text-[13px] text-[#60736E]">Manage where your corporate account is currently signed in.</p>
-
-        <div className="mt-5 space-y-3">
-          {/* Current device */}
-          <div className="flex items-center justify-between p-3.5 rounded-xl border border-[#BCE8CB] bg-[#F4FBF6]">
-            <div className="flex items-center gap-3">
-              <Laptop className="size-5 text-[#1FA45B]" />
-              <div>
-                <span className="font-bold text-[13.5px] text-[#14221E] block">Windows PC • Chrome</span>
-                <span className="text-[12px] text-[#60736E]">Current Session • Muscat, Oman</span>
-              </div>
-            </div>
-            <span className="text-[11.5px] font-bold text-[#187D43] bg-white px-2 py-0.5 rounded-md border border-[#BCE8CB]">
-              Active
-            </span>
-          </div>
-        </div>
-
-        <div className="mt-6 pt-3 flex gap-3">
-          <button
-            onClick={onClose}
-            className="flex-1 rounded-xl border border-[#8FC1B0] bg-white py-2.5 font-semibold text-[#60736E] hover:bg-[#F8F6F2] transition-colors text-[13.5px]"
-          >
-            Close
-          </button>
-          <button
-            onClick={onTerminateOthers}
-            className="flex-1 rounded-xl bg-[#02634E] py-2.5 font-semibold text-white shadow-xs hover:bg-[#014536] transition-colors text-[13.5px]"
-          >
-            Log Out Other Devices
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
